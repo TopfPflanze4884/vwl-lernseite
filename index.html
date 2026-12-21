@@ -82,6 +82,12 @@ svg.dg{width:100%;height:auto;max-width:520px;display:block;background:var(--bg)
 svg.dg text{font:13px Inter,sans-serif;fill:var(--ink)}
 svg.dg .ax{stroke:var(--ink);stroke-width:1.5;fill:none}
 svg.dg .d{stroke:var(--ink);stroke-width:2.5;fill:none}
+#drq svg{touch-action:pan-y;user-select:none;-webkit-user-select:none;max-width:520px}
+#drq .drg{cursor:ew-resize;outline:none}#drq .drg .hitl{stroke:transparent;stroke-width:26;fill:none}
+#drq .drg:hover .d,#drq .drg:hover .s,#drq .drg:focus-visible .d,#drq .drg:focus-visible .s{stroke:var(--mintink);stroke-width:4}
+#drq .drg.on .d,#drq .drg.on .s{stroke:var(--mintink);stroke-width:4.5}
+#drq .ghost{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4;fill:none;opacity:.55}
+#drq.done .drg{cursor:default;pointer-events:none}
 svg.dg .s{stroke:var(--mute);stroke-width:2.5;fill:none}
 svg.dg .new{stroke:var(--mintink);stroke-width:3;fill:none;stroke-dasharray:7 5}
 svg.dg .guide{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4;fill:none}
@@ -427,6 +433,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  <p>Ein Szenario nach dem anderen: erst Kurve und Richtung wählen, dann prüfen. Szenarien aus allen fünf Altklausuren plus eigene. Dein Stand wird gespeichert.</p>
  <div class="card" id="anquiz"></div>
 
+ <div id="drwrap">
+ <h3>Training: Kurve im Diagramm ziehen <span class="tag neu">neu</span></h3>
+ <p>Wie in der Klausur skizzieren, nur mit der Maus: Zieh die Kurve, die sich verschiebt, nach links oder rechts. Das neue Gleichgewicht wandert live mit. Verschiebt sich keine Kurve, lässt du beide stehen und klickst „Prüfen“.</p>
+ <div class="card" id="drq"></div>
+ </div>
+
  <h3>Verständnisfragen</h3>
  <div id="anvf"></div>
 </div></section>
@@ -696,6 +708,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  <h2>Nachfrage- und Angebots-Shifter</h2>
  <p><span class="tag ex">3 von 5 Klausuren</span> <span class="tag">4–5 Punkte, je 1 Punkt</span> <span class="tag">KE3</span></p>
  <p>„Nennen Sie vier der fünf Haupteinflüsse (nicht: der Preis!), die die Nachfrage beeinflussen und zu einer Verschiebung der Nachfragekurve führen.“ Die Aufgabe sagt „fünf“, das Skript listet sechs; jede der sechs zählt.</p>
+ <details class="vid"><summary>Kurzvideo: Alle Shifter von Angebot und Nachfrage (Quiz)</summary><div><video controls preload="none" playsinline src="videos/shifter.mp4" style="max-width:360px;display:block"></video><p class="kbd">Von dir erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div class="card">
    <h3 style="margin-top:0">Nachfrage verschiebt sich bei Veränderungen …</h3>
@@ -947,7 +960,7 @@ subkom:['Sinkt der Preis eines verwandten Gutes und senkt das die Nachfrage nach
 };
 function mkOpts(c,rev){const pool=C.filter(x=>x[0]!==c[0]);const same=shuffle(pool.filter(x=>x[3]===c[3])),other=shuffle(pool.filter(x=>x[3]!==c[3]));
  let wrong;if(rev){wrong=[...same,...other].slice(0,3).map(x=>x[1])}
- else{wrong=shuffle(WR[c[0]]||[]).slice(0,3);for(const x of [...same,...other]){if(wrong.length>=3)break;wrong.push(x[2])}}
+ else{wrong=[...new Set(shuffle(WR[c[0]]||[]).filter(t=>t!==c[2]))].slice(0,3);for(const x of [...same,...other]){if(wrong.length>=3)break;if(x[2]!==c[2]&&!wrong.includes(x[2]))wrong.push(x[2])}}
  return shuffle([{t:rev?c[1]:c[2],ok:true},...wrong.map(t=>({t,ok:false}))])}
 function head(){return `<div class="meta">${cur[3]} · Fach ${box(cur[0])}${cur[4]?' · <span class="tag ex">Klausur '+cur[4]+'</span>':''}</div>`}
 function showCard(){revealed=false;answered=false;cur=queue[0];
@@ -981,7 +994,7 @@ addEventListener('keydown',e=>{if($('#karten').hidden||e.target.matches('textare
 $('#freset').onclick=()=>{$('#dlgt').textContent='Lernstand aller Karten auf Fach 1 zurücksetzen?';$('#dlg').hidden=false;$('#dlgn').focus()};
 $('#dlgn').onclick=()=>$('#dlg').hidden=true;
 $$('[data-allreset]').forEach(b=>b.onclick=()=>{$('#dlgt').textContent='Vorsicht: Wirklich ALLES zurücksetzen? Karteikarten-Fächer, Fehlerstatistik und Simulationsverlauf werden gelöscht. Das lässt sich nicht rückgängig machen.';$('#dlg').hidden=false;$('#dlg').dataset.what='all';$('#dlgn').focus()});
-$('#dlgy').onclick=()=>{const w=$('#dlg').dataset.what;if(w==='all'){FS={};LS.set(FKEY,FS);LS.set('vwl-mine-v1',{});SNK.best=0;LS.set('vwl-snake-v1',0);$('#snkbest').textContent=0;pcN=pcR=tcN=tcR=0;pcQ=[];tcQ=[];LS.set(PCKEY,{n:0,r:0});LS.set(TCKEY,{n:0,r:0});Object.values(C1).forEach(x=>x.reset());anRound();anSel={k:null,r:null};anDraw();TRS={sh:[]};LS.set(TRKEY,TRS);gqRound();gqDraw();SIMS={hist:[],wrong:[]};LS.set(SKEY,SIMS);simHist();st={};LS.set(KEY,st);clearInterval(simT);simQs=[];$('#simrun').hidden=true;$('#simrun').innerHTML='';$('#simintro').hidden=false;['#simpool','#simfb','#fset','#fmode','#wktopic'].forEach(x=>$(x).selectedIndex=0);queue=[];cur=null;fcard.innerHTML='<div class="term">Wähle einen Stapel und starte.</div>';$('#fprog').textContent='';$('#wkrun').innerHTML='';drawWeak();drawBoxes();drawList()}else if(w==='fs'){FS={};LS.set(FKEY,FS);drawWeak()}else{st={};LS.set(KEY,st);drawBoxes();drawList()}if(w==='all'){if(!$('#training').hidden)drawTrain();playBurn()}$('#dlg').dataset.what='';$('#dlg').hidden=true};
+$('#dlgy').onclick=()=>{const w=$('#dlg').dataset.what;if(w==='all'){FS={};LS.set(FKEY,FS);LS.set('vwl-mine-v1',{});SNK.best=0;LS.set('vwl-snake-v1',0);$('#snkbest').textContent=0;pcN=pcR=tcN=tcR=0;pcQ=[];tcQ=[];LS.set(PCKEY,{n:0,r:0});LS.set(TCKEY,{n:0,r:0});Object.values(C1).forEach(x=>x.reset());anRound();anSel={k:null,r:null};anDraw();drRound();drS={N:0,A:0};drDraw();TRS={sh:[]};LS.set(TRKEY,TRS);gqRound();gqDraw();SIMS={hist:[],wrong:[]};LS.set(SKEY,SIMS);simHist();st={};LS.set(KEY,st);clearInterval(simT);simQs=[];$('#simrun').hidden=true;$('#simrun').innerHTML='';$('#simintro').hidden=false;['#simpool','#simfb','#fset','#fmode','#wktopic'].forEach(x=>$(x).selectedIndex=0);queue=[];cur=null;fcard.innerHTML='<div class="term">Wähle einen Stapel und starte.</div>';$('#fprog').textContent='';$('#wkrun').innerHTML='';drawWeak();drawBoxes();drawList()}else if(w==='fs'){FS={};LS.set(FKEY,FS);drawWeak()}else{st={};LS.set(KEY,st);drawBoxes();drawList()}if(w==='all'){if(!$('#training').hidden)drawTrain();playBurn()}$('#dlg').dataset.what='';$('#dlg').hidden=true};
 drawBoxes();drawList();
 
 $('#top4').innerHTML=[['opp','4× gefragt: 2021, 2022, 2023, 2024'],['markt','2024, 2025'],['wtp','2024, 2025'],['ext','2022, 2024']].map(([id,n])=>{const c=C.find(x=>x[0]===id);return `<div class="tile"><span class="n">${n}</span><h3>${c[1]}</h3><p style="margin:0">${c[2]}</p></div>`}).join('');
@@ -1121,6 +1134,61 @@ function anDraw(){const el=$('#anquiz'),N=AS.order.length;
  const ck=$('#anchk');if(ck)ck.onclick=()=>{const k=anSel.k,r=anSel.r;const ok=k===s[3]&&(s[3]==='0'||r===s[4]);log('an:'+i,ok);AS.ans={ok,k,r};AS.n++;if(ok)AS.r++;else reAdd(AS);LS.set(AKEY,AS);anDraw()}}
 $('#anquiz').addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-r]');if(!b||b.disabled||AS.ans)return;if(b.dataset.k){anSel.k=b.dataset.k;if(anSel.k==='0')anSel.r=null}else if(anSel.k!=='0')anSel.r=b.dataset.r;anDraw()});
 anDraw();
+
+/* ---------- Training: Kurve ziehen ---------- */
+const DRAG_ON=!/github\.io$/.test(location.hostname);
+const DRKEY='vwl-dr-v1';let DR=LS.get(DRKEY,null);
+function drRound(){DR={order:shuffle(S.map((_,i)=>i)).slice(0,24),pos:0,r:0,c:0,ans:null,rep:[]};LS.set(DRKEY,DR)}
+if(!DR||!Array.isArray(DR.order)||DR.order.length<Math.min(24,S.length))drRound();
+const DW=420,DH=320,DL=46,DB=36,DT=14,DR_=14,DX=q=>DL+q/10*(DW-DL-DR_),DY=p=>DH-DB-p/10*(DH-DB-DT),PXU=(DW-DL-DR_)/10;
+let drS={N:0,A:0};
+function drSvg(){const L=(x1,y1,x2,y2,c)=>`<line class="${c}" x1="${DX(x1)}" y1="${DY(y1)}" x2="${DX(x2)}" y2="${DY(y2)}"/>`;
+ return `<svg class="dg" viewBox="0 0 ${DW} ${DH}" role="application" aria-label="Diagramm: Kurven mit Maus, Finger oder Pfeiltasten verschieben"><defs><clipPath id="drclip"><rect x="${DL}" y="${DT}" width="${DW-DL-DR_}" height="${DH-DB-DT}"/></clipPath></defs>
+ <path class="ax" d="M${DL},${DT} V${DH-DB} H${DW-DR_}"/><text x="${DW-DR_}" y="${DH-10}" text-anchor="end">Menge q</text><text x="8" y="${DT+10}">Preis p</text>
+ <g clip-path="url(#drclip)">${L(0,10,10,0,'ghost')}${L(0,0,10,10,'ghost')}
+ <polyline id="drgd" class="guide" points=""/>
+ <g class="drg" id="drgN" data-c="N" tabindex="0" role="slider" aria-label="Nachfragekurve verschieben">${L(-4,14,14,-4,'hitl')}${L(-4,14,14,-4,'d')}</g>
+ <g class="drg" id="drgA" data-c="A" tabindex="0" role="slider" aria-label="Angebotskurve verschieben">${L(-4,-4,14,14,'hitl')}${L(-4,-4,14,14,'s')}</g><text id="drlN" font-weight="700">N</text><text id="drlA" font-weight="700">A</text>
+ <circle id="dreq" class="pt" r="6"/><circle cx="${DX(5)}" cy="${DY(5)}" r="3.5" fill="var(--mute)"/></g>
+ <text id="drp" x="${DL-6}" text-anchor="end" font-size="13">p</text><text id="drqq" y="${DH-DB+16}" text-anchor="middle" font-size="13">q</text></svg>`}
+function drUpd(){const el=$('#drq');if(!el.querySelector('#drgN'))return;
+ el.querySelector('#drgN').setAttribute('transform',`translate(${drS.N*PXU},0)`);el.querySelector('#drgA').setAttribute('transform',`translate(${drS.A*PXU},0)`);
+ {const qn=Math.min(9.2,8.5+drS.N),qa=Math.min(9.2,8.8+drS.A),ln=el.querySelector('#drlN'),la=el.querySelector('#drlA');ln.setAttribute('x',DX(qn)+6);ln.setAttribute('y',DY(10-qn+drS.N)+4);la.setAttribute('x',DX(qa)+6);la.setAttribute('y',DY(qa-drS.A)+12)}
+ const q=(10+drS.N+drS.A)/2,p=q-drS.A;const e=el.querySelector('#dreq');e.setAttribute('cx',DX(q));e.setAttribute('cy',DY(p));
+ el.querySelector('#drgd').setAttribute('points',`${DX(0)},${DY(p)} ${DX(q)},${DY(p)} ${DX(q)},${DY(0)}`);
+ const tp=el.querySelector('#drp');tp.setAttribute('y',DY(p)+4);tp.textContent=Math.abs(p-5)<.05?'p₁':p>5?'p₂ ↑':'p₂ ↓';
+ const tq=el.querySelector('#drqq');tq.setAttribute('x',DX(q));tq.textContent=Math.abs(q-5)<.05?'q₁':q>5?'q₂ ↑':'q₂ ↓';
+ const st=el.querySelector('#drstate');if(st){const f=v=>Math.abs(v)<.4?'bleibt':v>0?'nach rechts':'nach links';st.textContent=`Nachfrage ${f(drS.N)} · Angebot ${f(drS.A)}`}}
+function drDraw(){const el=$('#drq');if(!DRAG_ON){$('#drwrap').hidden=true;return}const N=DR.order.length;
+ if(DR.pos>=N){const pct=Math.round(DR.r/N*100);el.classList.remove('done');el.innerHTML=`<p class="kbd">Runde fertig</p><h3 style="margin:0 0 6px">${DR.r} von ${N} richtig (${pct} %)</h3><p>${pct>=80?'Sitzt gut. Genau so skizzierst du das in der Klausur.':'Die falschen kommen unter „Schwächen üben“ häufiger dran.'}</p><button class="pri" data-dra>Neue Runde</button>`;return}
+ const i=DR.order[DR.pos],s=S[i],a=DR.ans,src=s[2]==='neu'?'<span class="tag neu">neu</span>':`<span class="tag">${s[2]}</span>`;
+ if(a)drS={N:a.dN,A:a.dA};
+ el.classList.toggle('done',!!a);
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="kbd">Szenario ${DR.pos+1} von ${N}</span><span class="kbd">${DR.r} von ${DR.c} richtig</span></div>
+ <div class="trbar" style="margin:6px 0 12px"><span class="b" style="width:${DR.pos/N*100}%"></span></div>
+ ${a?`<p class="${a.ok?'ok':'no'}" style="font-size:20px;font-weight:700;margin:0 0 6px">${a.ok?'Richtig':'Falsch'}</p>`:''}
+ <div class="kbd">${isRep(DR)?REPTAG:''}Markt für ${s[0]} ${src}</div><p class="q" style="font-size:18px;font-weight:600">${s[1]}</p>
+ <div class="grid2"><div>${drSvg()}<p class="kbd" id="drstate" style="margin:4px 0 0"></p></div><div>
+ ${a?`<p style="margin-top:0"><b>Lösung: ${kN[s[3]]}${s[3]!=='0'?(s[4]==='r'?' nach rechts':' nach links'):''} → ${res(s[3],s[4])}.</b> ${s[5]}</p>${a.both?'<p class="note warn" style="margin:8px 0">Du hast beide Kurven verschoben. In den Klausurszenarien ändert sich immer nur eine Kurve (oder keine).</p>':''}${s[6]?`<p class="note warn" style="margin:8px 0">${s[6]}</p>`:''}<button class="pri" data-drn style="margin-top:10px">${DR.pos+1<N?'Weiter':'Auswertung'}</button>`
+  :`<p class="kbd" style="margin-top:0">Gestrichelt: Ausgangslage. Der graue Punkt ist das alte Gleichgewicht.</p><div class="row"><button data-drz>Zurücksetzen</button><button class="pri" data-drc>Prüfen</button></div>`}
+ </div></div>`;
+ drUpd();const nx=el.querySelector('[data-drn]');if(nx)nx.focus({preventScroll:true})}
+function drCheck(){if(DR.ans||DR.pos>=DR.order.length)return;const i=DR.order[DR.pos],s=S[i];const mv=v=>Math.abs(v)>=.4;
+ const both=mv(drS.N)&&mv(drS.A);const uk=both?'both':mv(drS.N)?'N':mv(drS.A)?'A':'0';const ur=uk==='N'?(drS.N>0?'r':'l'):uk==='A'?(drS.A>0?'r':'l'):null;
+ const ok=uk===s[3]&&(s[3]==='0'||ur===s[4]);log('an:'+i,ok);DR.ans={ok,dN:drS.N,dA:drS.A,both};DR.c++;if(ok)DR.r++;else reAdd(DR);LS.set(DRKEY,DR);drDraw()}
+{let drag=null;const box=$('#drq');
+ const sx=e=>{const sv=box.querySelector('svg');const r=sv.getBoundingClientRect();return (e.clientX-r.left)*DW/r.width};
+ box.addEventListener('pointerdown',e=>{const g=e.target.closest('.drg');if(!g||DR.ans)return;e.preventDefault();drag={c:g.dataset.c,x0:sx(e),v0:drS[g.dataset.c],g};g.classList.add('on');box.querySelector('svg').setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!drag)return;drS[drag.c]=Math.max(-3,Math.min(3,drag.v0+(sx(e)-drag.x0)/PXU));drUpd()});
+ const up=()=>{if(!drag)return;drag.g.classList.remove('on');drS[drag.c]=Math.round(drS[drag.c]*4)/4;drag=null;drUpd()};
+ box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+ box.addEventListener('keydown',e=>{const g=e.target.closest('.drg');if(!g||DR.ans)return;const d=e.key==='ArrowRight'?.5:e.key==='ArrowLeft'?-.5:0;if(!d)return;e.preventDefault();drS[g.dataset.c]=Math.max(-3,Math.min(3,drS[g.dataset.c]+d));drUpd()});
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-drz')){drS={N:0,A:0};drUpd()}
+  else if(b.hasAttribute('data-drc'))drCheck();
+  else if(b.hasAttribute('data-drn')){DR.pos++;DR.ans=null;drS={N:0,A:0};LS.set(DRKEY,DR);drDraw();if(DR.pos>=DR.order.length)celebrate(DR.r,DR.order.length)}
+  else if(b.hasAttribute('data-dra')){drRound();drS={N:0,A:0};drDraw()}})}
+drDraw();
 vf('#anvf',[
 ['Was ist der Unterschied zwischen „die Nachfrage sinkt“ und „die nachgefragte Menge sinkt“?','„Nachfragemenge sinkt“ = Bewegung auf der Kurve, ausgelöst nur durch eine Änderung des eigenen Preises (ceteris paribus). „Nachfrage sinkt“ = die ganze Kurve verschiebt sich nach links, ausgelöst durch einen der sechs Shifter. In der Klausur ist das ein klassischer Punktabzug.'],
 ['Warum führt eine Steuer auf Zigaretten laut Skript nicht zu einer Verschiebung der Nachfragekurve, ein Werbeverbot aber schon?','Die Steuer erhöht den Preis → Bewegung auf der Nachfragekurve (10 % Preiserhöhung senkt die Nachfragemenge um 4 %). Verbote oder Informationskampagnen ändern Präferenzen/Information → Verschiebung nach links bei jedem Preis.'],
@@ -1603,7 +1671,7 @@ function devDemo(){const nf={};ALLKEYS.forEach(k=>{if(Math.random()<.45){const w
  const ns={};C.forEach(c=>{if(Math.random()<.6)ns[c[0]]={b:1+Math.floor(Math.random()*5)}});st=ns;LS.set(KEY,st);
  const wrong=Object.keys(nf).filter(k=>nf[k].w>nf[k].r).slice(0,12);const hist=[0,1,2].map(d=>{const tot=53,got=Math.round(tot*(.35+Math.random()*.6));return{d:Date.now()-d*86400000,got,tot,note:grade(got/tot*100),pool:d%2?'all':'ex',used:40+Math.floor(Math.random()*30)}});SIMS={hist,wrong};LS.set(SKEY,SIMS);simHist();drawBoxes();drawList();devLS()}
 function devToEnd(){const r=[];const set1=k=>{const v=LS.get(k,null);if(v&&Array.isArray(v.order)){v.pos=v.order.length-1;v.ans=null;LS.set(k,v);r.push(k)}};
- ['ppf','inz','ext','sh'].forEach(p=>set1('vwl-c1-'+p));set1(AKEY);set1(GKEY);LS.set(PCKEY,{n:23,r:20});LS.set(TCKEY,{n:23,r:12});
+ ['ppf','inz','ext','sh'].forEach(p=>set1('vwl-c1-'+p));set1(AKEY);set1(GKEY);set1(DRKEY);LS.set(PCKEY,{n:23,r:20});LS.set(TCKEY,{n:23,r:12});
  $('#devend').textContent='Gesetzt. Seite lädt neu …';setTimeout(()=>location.reload(),600)}
 $('#devbody').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const a=b.dataset.dv;
  if(a==='burn')playBurn();
