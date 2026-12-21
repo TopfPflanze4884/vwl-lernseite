@@ -140,17 +140,18 @@ svg.dg .area.on{fill:var(--mint);stroke:#0b2e1c}
 @keyframes smoke{0%{opacity:0;transform:translateY(20px)}40%{opacity:.5}100%{opacity:0;transform:translateY(-30px)}}
 @keyframes grin{to{d:path("M66 156 Q80 174 94 156")}}
 #nav a.devtab{color:var(--mute);opacity:.75;font-size:14px}#nav a.devtab[aria-current]{background:var(--mute);color:var(--bg);opacity:1}.btnlike{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:10px;cursor:pointer;font-size:15px}
-#devnope{position:relative;max-width:300px;margin:6px auto 0;text-align:center}#devnope svg{width:200px;height:auto}
-#devnope .nopebub{display:inline-block;position:relative;background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font:700 18px/1.2 "Space Grotesk",Inter,sans-serif;margin-bottom:10px;animation:bub .35s cubic-bezier(.2,1.6,.4,1)}
-#devnope .nopebub::after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
-#devnope .pc{transform-box:fill-box;transform-origin:center bottom;animation:nope .5s ease-in-out 2}
-#devnope .face{animation:blink 2.5s steps(1) infinite}
+.devnope{position:relative;max-width:300px;margin:6px auto 0;text-align:center}.devnope svg{width:200px;height:auto}
+.devnope .nopebub{display:inline-block;position:relative;background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font:700 18px/1.2 "Space Grotesk",Inter,sans-serif;margin-bottom:10px;animation:bub .35s cubic-bezier(.2,1.6,.4,1)}
+.devnope .nopebub::after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+.devnope .pc{transform-box:fill-box;transform-origin:center bottom;animation:nope .5s ease-in-out 2}
+.devnope .face{animation:blink 2.5s steps(1) infinite}
 #devform.shake{animation:shake .4s}
+#msgrid button.devhint{outline:3px solid var(--acc,#e67e22);outline-offset:-3px}
 @keyframes bub{from{transform:scale(.3);opacity:0}}
 @keyframes nope{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes blink{0%,92%{opacity:1}93%,97%{opacity:.15}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){#devnope *,#devform{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.devnope *,#devform{animation:none!important}}
 .gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
 .gcard{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);min-height:0;transition:transform .15s,border-color .15s}
 .gcard:hover{transform:translateY(-3px);border-color:var(--mintink)}.gcard svg{width:100%;height:auto;margin-bottom:6px}.gcard b{font-size:18px}
@@ -175,6 +176,13 @@ svg.dg .area.on{fill:var(--mint);stroke:#0b2e1c}
 .snkwrap.hurt{animation:hurt .5s}.snkwrap.yum{animation:yum .45s}
 @keyframes hurt{20%,60%{transform:translateX(-10px);border-color:var(--bad)}40%,80%{transform:translateX(10px);border-color:var(--bad)}}
 @keyframes yum{50%{transform:scale(1.03);border-color:var(--mintink)}}
+.gq{background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:gqin .25s ease-out}
+.gq[hidden]{display:none!important}.gq .mc{display:flex;flex-direction:column;gap:6px}.gq .mc button{text-align:left;min-height:40px;padding:6px 10px;font-size:15px}
+.gq .mc button.right{background:var(--mint);color:#0b2e1c;border-color:#0b2e1c;opacity:1}.gq .mc button.wrong{border-color:var(--bad);color:var(--bad);opacity:1}
+.gq .gqh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}.gq .joke{font-style:italic;margin:2px 0 8px}
+.gpaused{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;pointer-events:none}
+@keyframes gqin{from{opacity:0;transform:translateX(12px)}}
+@media(max-width:900px){.gq{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;max-height:62vh;overflow:auto;margin:0;box-shadow:0 -6px 30px rgba(0,0,0,.35)}}
 .snkbig{font:700 22px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 6px}
 @media(max-width:900px){.snk{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.snkwrap{animation:none!important}}
@@ -297,10 +305,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
   <div class="snkboard">
    <div class="row" style="justify-content:space-between;margin-bottom:6px"><span>Länge <b id="snklen">3</b> · Punkte <b id="snkpts">0</b></span><span class="kbd">Rekord <b id="snkbest">0</b></span></div>
    <div class="snkwrap" tabindex="0" aria-label="Spielfeld, mit Pfeiltasten steuern"><canvas id="snkc" width="400" height="400" aria-label="Spielfeld"></canvas>
-    <div id="snkov" class="snkov"><div class="snkcard" id="snkcard"></div></div></div>
+    <div id="snkpz" class="gpaused" hidden>⏸ Frage beantworten</div><div id="snkov" class="snkov"><div class="snkcard" id="snkcard"></div></div></div>
    <div class="snkpad" aria-label="Steuerung"><span></span><button data-d="u" aria-label="hoch">▲</button><span></span><button data-d="l" aria-label="links">◀</button><button data-d="p" id="snkpause" aria-label="Pause">❚❚</button><button data-d="r" aria-label="rechts">▶</button><span></span><button data-d="d" aria-label="runter">▼</button><span></span></div>
   </div>
-  <div><label for="snktopic" class="kbd">Fragen aus</label> <select id="snktopic"><option value="">Allen Themen</option></select>
+  <div><div id="snkq" class="gq" hidden aria-live="polite"></div><label for="snktopic" class="kbd">Fragen aus</label> <select id="snktopic"><option value="">Allen Themen</option></select>
    <p class="kbd" style="margin-top:10px">Tempo</p><div class="row"><button data-sp="190">Gemütlich</button><button data-sp="140" aria-pressed="true">Normal</button><button data-sp="95">Schnell</button></div>
    <div id="snklog" class="kbd" style="margin-top:14px"></div></div>
  </div>
@@ -311,10 +319,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  <div class="snk">
   <div>
    <div class="row" style="justify-content:space-between;margin-bottom:6px"><span>💣 <b id="msleft">10</b> · ⏱ <b id="mstime">0</b> s · 🛡 <b id="msdef">0</b></span><span class="kbd">Bestzeit <b id="msbest">–</b></span></div>
-   <div class="mswrap"><div id="msgrid" class="msgrid" role="grid" aria-label="Minenfeld"></div><div id="msov" class="snkov" hidden><div class="snkcard" id="mscard"></div></div></div>
+   <div class="mswrap"><div id="msgrid" class="msgrid" role="grid" aria-label="Minenfeld"></div><div id="mspz" class="gpaused" hidden>⏸ Frage beantworten</div><div id="msov" class="snkov" hidden><div class="snkcard" id="mscard"></div></div></div>
    <div class="row" style="margin-top:10px"><button id="msflag" aria-pressed="false">🚩 Flaggen-Modus</button><button id="msnew" class="pri">Neues Spiel</button></div>
   </div>
-  <div><p class="kbd">Schwierigkeit</p><div class="row"><button data-ml="9,10" aria-pressed="true">Leicht 9×9</button><button data-ml="12,22">Mittel 12×12</button><button data-ml="14,35">Schwer 14×14</button></div>
+  <div><div id="msq" class="gq" hidden aria-live="polite"></div><p class="kbd">Schwierigkeit</p><div class="row"><button data-ml="9,10" aria-pressed="true">Leicht 9×9</button><button data-ml="12,22">Mittel 12×12</button><button data-ml="14,35">Schwer 14×14</button></div>
    <label for="mstopic" class="kbd" style="display:block;margin-top:12px">Fragen aus</label><select id="mstopic"><option value="">Allen Themen</option></select>
    <div id="mslog" class="kbd" style="margin-top:14px"></div></div>
  </div>
@@ -747,7 +755,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
   <p>Passwortgeschützter Testbereich.</p>
   <form id="devform" class="row"><label for="devpw" class="kbd">Passwort</label><input id="devpw" type="password" autocomplete="off" style="flex:1;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit"><button class="pri">Öffnen</button></form>
   <p id="devmsg" class="no"></p>
-  <div id="devnope" hidden aria-live="polite"><div class="nopebub">Ich denke nicht!</div>
+  <div id="devnope" class="devnope" hidden aria-live="polite"><div class="nopebub">Ich denke nicht!</div>
   <svg viewBox="0 0 200 170" role="img" aria-label="Ein alter Computer schüttelt den Kopf">
    <g class="pc"><rect x="30" y="10" width="140" height="110" rx="10" fill="#e8dfc8" stroke="#8c8371" stroke-width="3"/>
    <rect x="45" y="22" width="110" height="78" rx="6" fill="#20302a" stroke="#5c5545" stroke-width="3"/>
@@ -762,13 +770,17 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
   <div class="row" style="justify-content:space-between"><p class="kbd" style="margin:0">Entsperrt bis zum Schließen des Tabs.</p><button id="devlockbtn">Wieder sperren</button></div>
   <div class="trgrid">
    <div class="trc"><h3>Animationen</h3><p class="kbd">Nur ansehen, es wird nichts gelöscht.</p><div class="row"><button data-dv="burn">Reset-Animation</button><button data-dv="yayhi">Abschluss ≥ 90 %</button><button data-dv="yaymid">Abschluss 60–89 %</button><button data-dv="yaylo">Abschluss &lt; 60 %</button></div></div>
+   <div class="trc"><h3>Passwort-Computer</h3><p class="kbd">Zeigt den alten Computer mit jeder Sorte Antwort, ohne dich auszusperren.</p><div class="row"><button data-dv="nope0">Falsches Passwort</button><button data-dv="nope1">Zweimal dasselbe</button><button data-dv="nope2">Knapp daneben</button><button data-dv="nope3">Großschreibung</button><button data-dv="nope4">„Challenger“</button></div><div id="devnope2" class="devnope" hidden></div></div>
    <div class="trc"><h3>Rundenende testen</h3><p class="kbd">Setzt alle Trainings auf die letzte Frage. Eine Frage beantworten, Weiter klicken, dann kommen Auswertung und Animation.</p><div class="row"><button data-dv="toend">Alle Trainings auf Frage 24</button></div><div id="devend" class="kbd"></div></div>
    <div class="trc"><h3>Klausursimulation</h3><p class="kbd">Startet eine Simulation und manipuliert sie: Timer, Knopf „Aufgeben“ oder „Abgeben“, Notenschätzer, Speichern der Fehler.</p><div class="row"><button data-dv="simstart">Simulation starten</button><button data-dv="sim31">Timer auf 31:00</button><button data-dv="sim29">Timer auf 29:00</button><button data-dv="sim0">Timer auf 00:05 (ins Minus)</button><button data-dv="simfill">Alles zufällig ankreuzen</button><button data-dv="simright">Alles richtig ankreuzen</button><button data-dv="simsubmit">Abgeben</button></div></div>
    <div class="trc"><h3>Demo-Lernstand</h3><p class="kbd">Füllt Karteikarten, Fehlerstatistik und Simulationsverlauf mit Zufallsdaten, damit Trainings-Reiter und Schwächen-Modus etwas anzeigen. Überschreibt deinen Lernstand.</p><div class="row"><button data-dv="demo" style="border-color:var(--bad);color:var(--bad)">Demo-Daten erzeugen</button><button data-dv="export">Lernstand exportieren (JSON)</button><label class="btnlike"><input type="file" id="devimp" accept="application/json" hidden>Lernstand importieren</label></div></div>
-   <div class="trc"><h3>Minigame</h3><p class="kbd">Startet Snake und legt den Apfel direkt vor den Kopf, so kommt sofort eine Frage. Auch nochmal klicken, während Snake läuft.</p><div class="row"><button data-dv="snkapple">Apfel vor die Schlange</button><button data-dv="snkrec">Rekord zurücksetzen</button></div></div>
+   <div class="trc"><h3>Minigame</h3><p class="kbd">Startet Snake und legt den Apfel direkt vor den Kopf, so kommt sofort eine Frage. Auch nochmal klicken, während Snake läuft.</p><div class="row"><button data-dv="snkapple">Apfel vor die Schlange</button><button data-dv="snkok">Richtig-Animation</button><button data-dv="snkbad">Falsch-Animation</button><button data-dv="snkover">Game over</button><button data-dv="snkrec">Rekord zurücksetzen</button></div><p class="kbd">Die Dev-Antworten zählen nicht in deine Fehlerstatistik.</p></div>
+   <div class="trc"><h3>Minesweeper</h3><p class="kbd">Startet ein Feld der gewählten Stufe und springt direkt zur Szene. Dev-Siege zählen nicht als Bestzeit.</p><div class="row"><button data-dv="msq">Mine erwischt (Frage)</button><button data-dv="msdef">Entschärfen</button><button data-dv="msboom">Explosion</button><button data-dv="mswin">Fast gewonnen (1 Feld übrig, markiert)</button><button data-dv="msrec">Bestzeiten zurücksetzen</button></div></div>
+   <div class="trc"><h3>Karteikarten</h3><p class="kbd">Verteilt alle Karten auf ein Fach. Überschreibt den Karteikarten-Stand.</p><div class="row"><button data-dv="fc1" style="border-color:var(--bad);color:var(--bad)">Alle in Fach 1</button><button data-dv="fc5" style="border-color:var(--bad);color:var(--bad)">Alle in Fach 5</button><button data-dv="fcmix" style="border-color:var(--bad);color:var(--bad)">Zufällig verteilen</button></div></div>
    <div class="trc"><h3>Darstellung</h3><div class="row"><button data-dv="light">Hell</button><button data-dv="dark">Dunkel</button><button data-dv="auto">System</button></div><p class="kbd">Wird gespeichert. „System“ folgt wieder der Einstellung von Gerät bzw. Claude-App. Handy-Ansicht: Browserfenster schmal ziehen (unter 900 px).</p></div>
    <div class="trc"><h3>Selbsttest</h3><p class="kbd">Prüft die Fragendatenbank: Gibt es zu jeder Frage eine Lösung unter den Optionen? Hat jedes Training 24 Fragen? Gibt es doppelte Optionen?</p><div class="row"><button data-dv="test" class="pri">Selbsttest starten</button></div><div id="devtest" class="kbd" style="max-height:260px;overflow:auto"></div></div>
-   <div class="trc"><h3>Direkt zu</h3><div class="row"><a href="#ext"><button tabindex="-1">Scroll-Diagramm</button></a><a href="#ppf"><button tabindex="-1">PMK-Klicktraining</button></a><a href="#steuer"><button tabindex="-1">Steuer-Klicktraining</button></a><a href="#training"><button tabindex="-1">Trainings-Übersicht</button></a></div></div>
+   <div class="trc"><h3>Direkt zu</h3><div class="row" id="devjump"></div></div>
+   <div class="trc"><h3>Info</h3><div id="devinfo" class="kbd"></div></div>
    <div class="trc"><h3>Gespeicherte Daten</h3><div id="devls" class="kbd"></div><button data-dv="ls">Aktualisieren</button></div>
   </div>
  </div>
@@ -1570,7 +1582,7 @@ function playBurn(){const o=$('#burn');const rm=matchMedia('(prefers-reduced-mot
 let DLNS=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(n=>{DLNS=n}).catch(()=>{});
 const devH=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const DEVH=513826920,DEVL=atob('Y2hhbGxhbmdlcg==');let devLast=null;
-function devOpen(){const ok=sessionStorage.getItem('vwl-dev')==='1';$('#devlock').hidden=ok;$('#devbody').hidden=!ok;if(ok)devLS()}
+function devOpen(){const ok=sessionStorage.getItem('vwl-dev')==='1';$('#devlock').hidden=ok;$('#devbody').hidden=!ok;if(ok){devLS();devInfo()}}
 $('#devform').onsubmit=e=>{e.preventDefault();if(devH($('#devpw').value.trim())===DEVH){sessionStorage.setItem('vwl-dev','1');$('#devnope').hidden=true;$('#devpw').value='';$('#devmsg').textContent='';devOpen()}else{const pw=$('#devpw').value;const SAME=['Gleiches Passwort, anderes Ergebnis erwartet? Das ist kein Gleichgewicht, das ist Wahnsinn.','Ceteris paribus: immer noch nein.','Dein Grenznutzen bei diesem Passwort ist exakt null.','Opportunitätskosten dieses Versuchs: deine Würde.','Das hatten wir schon. Ich bin alt, aber nicht vergesslich.','Bewegung auf der Kurve? Nein. Du stehst still.'];const lv=(x,y)=>{const d=Array.from({length:x.length+1},(_,i)=>[i,...Array(y.length).fill(0)]);for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]};
  const pl=pw.trim().toLowerCase(),dist=lv(pl,DEVL);const pick=L=>L[Math.floor(Math.random()*L.length)];
  const ROAST=['So nah dran. Wie ein Punkt knapp unter der Produktionsmöglichkeitenkurve: realisierbar, aber ineffizient.','Ein Buchstabe daneben. Das ist kein Tippfehler, das ist ein Nettowohlfahrtsverlust.','Du kennst das Passwort, kannst es aber nicht schreiben. Klassisches Marktversagen.','Fast. Deine Tastatur hat offenbar negative externe Effekte.','Knapp vorbei ist auch vorbei. Frag die Opportunitätskosten.','Beeindruckend: Du hast die Information, aber nicht die Fähigkeit. Asymmetrie mal anders.'];
@@ -1607,7 +1619,24 @@ $('#devbody').addEventListener('click',e=>{const b=e.target.closest('[data-dv]')
  else if(a==='light'||a==='dark'||a==='auto'){if(a==='auto'){delete document.documentElement.dataset.vwltheme;localStorage.removeItem('vwl-theme')}else{document.documentElement.dataset.vwltheme=a;localStorage.setItem('vwl-theme',a)}}
  else if(a==='snkapple'){location.hash='#game';setTimeout(()=>{gShow('snake');if(SNK.state!=='run')snkStart();const[h0,h1]=SNK.body[0];let ax=h0+SNK.dir[0]*2,ay=h1+SNK.dir[1]*2;if(ax<0||ay<0||ax>=SNK.N||ay>=SNK.N){ax=h0+SNK.dir[0];ay=h1+SNK.dir[1]}SNK.apple=[ax,ay];snkDraw()},80)}
  else if(a==='snkrec'){SNK.best=0;LS.set('vwl-snake-v1',0);$('#snkbest').textContent=0}
+ else if(a.startsWith('nope'))devNope(+a.slice(4));
+ else if(a==='snkok'||a==='snkbad'||a==='snkover')devSnake(a);
+ else if(a.startsWith('ms'))devMine(a);
+ else if(a==='fc1'||a==='fc5'||a==='fcmix'){if(confirm('Karteikarten-Stand überschreiben?')){const ns={};C.forEach(c=>{ns[c[0]]={b:a==='fc1'?1:a==='fc5'?5:1+Math.floor(Math.random()*5)}});st=ns;LS.set(KEY,st);drawBoxes();drawList();devLS()}}
  else if(a==='test')devTest();else if(a==='ls')devLS()});
+const DEVMSG=['Ich denke nicht!','Ceteris paribus: immer noch nein.','Ein Buchstabe daneben. Das ist kein Tippfehler, das ist ein Nettowohlfahrtsverlust.','Groß- und Kleinschreibung sind keine Präferenzen, sondern Pflicht.','Ausgerechnet richtig geschrieben? Hier gilt die Hausordnung, nicht der Duden.'];
+function devNope(k){const n=$('#devnope2');n.innerHTML=$('#devnope').innerHTML;n.querySelector('.nopebub').textContent=DEVMSG[k];n.hidden=true;void n.offsetWidth;n.hidden=false}
+function devQuiet(f){const bk=JSON.stringify(FS);f();FS=JSON.parse(bk);LS.set(FKEY,FS)}
+function devSnake(a){location.hash='#game';setTimeout(()=>{gShow('snake');if(SNK.state!=='run')snkStart();
+ if(a==='snkover'){const ob=SNK.best;SNK.pts=3;snkOver();SNK.best=ob;LS.set('vwl-snake-v1',ob);$('#snkbest').textContent=ob;return}
+ devQuiet(()=>{snkAsk();const q=SNK.q;const i=a==='snkok'?q.opts.indexOf(q.ans):q.opts.findIndex(o=>o!==q.ans);snkAnswer(i)})},80)}
+function devMine(a){if(a==='msrec'){LS.set('vwl-mine-v1',{});$('#msbest').textContent='–';return}
+ location.hash='#game';setTimeout(()=>{gShow('mine');msNew();const n=MS.n,mid=Math.floor(n/2)*n+Math.floor(n/2);msOpen(mid);
+  if(a==='mswin'){const safe=MS.cells.map((c,i)=>i).filter(i=>!MS.cells[i].mine&&!MS.cells[i].open);safe.slice(0,-1).forEach(i=>{MS.cells[i].open=true});MS.dev=true;msDraw();$('#msgrid [data-i="'+safe[safe.length-1]+'"]').classList.add('devhint');return}
+  const mi=MS.cells.findIndex(c=>c.mine);msAsk(mi);
+  if(a!=='msq')devQuiet(()=>{const q=MS.q;msAnswer(a==='msdef'?q.opts.indexOf(q.ans):q.opts.findIndex(o=>o!==q.ans))})},80)}
+function devInfo(){$('#devinfo').innerHTML=`Fragen gesamt: ${ALLKEYS.length} · Karteikarten: ${C.length}<br>Fenster: ${innerWidth} × ${innerHeight} px (${innerWidth<900?'Handy-Ansicht':'Desktop-Ansicht'})<br>Läuft als: ${window.claude&&window.claude.use?'Claude-Artifact':location.hostname||'lokale Datei'}<br>Darstellung: ${document.documentElement.dataset.vwltheme||'System'}`}
+$('#devjump').innerHTML=[...$$('#nav a'),...$$('#subnav a')].filter(x=>x.getAttribute('href')!=='#dev').map(x=>`<a href="${x.getAttribute('href')}"><button tabindex="-1">${x.textContent}</button></a>`).join('');
 $('#devimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());Object.entries(d).forEach(([k,v])=>{if(k.startsWith('vwl-'))localStorage.setItem(k,v)});location.reload()}catch(err){alert('Datei konnte nicht gelesen werden.')}};
 
 /* ---------- Minigame Snake ---------- */
@@ -1623,35 +1652,40 @@ function snkDraw(){const c=snkCtx,W=400,S=W/SNK.N;c.clearRect(0,0,W,W);
  if(SNK.body.length){const[x,y]=SNK.body[0];const[dx,dy]=SNK.dir;c.fillStyle='#fff';const ex=x*S+S/2+dx*4,ey=y*S+S/2+dy*4;[[-dy,dx],[dy,-dx]].forEach(([ox,oy])=>{c.beginPath();c.arc(ex+ox*4,ey+oy*4,2.6,0,7);c.fill()});c.fillStyle='#111';[[-dy,dx],[dy,-dx]].forEach(([ox,oy])=>{c.beginPath();c.arc(ex+ox*4+dx,ey+oy*4+dy,1.3,0,7);c.fill()})}
  $('#snklen').textContent=SNK.body.length;$('#snkpts').textContent=SNK.pts}
 function snkPlace(){const free=[];for(let x=0;x<SNK.N;x++)for(let y=0;y<SNK.N;y++)if(!SNK.body.some(b=>b[0]===x&&b[1]===y))free.push([x,y]);SNK.apple=free[Math.floor(Math.random()*free.length)]}
+const SNKJ=['Die Schlange wächst schneller als das BIP in einem Lehrbuch-Boom.','Grenznutzen dieses Apfels: maximal.','Angebot an Wissen trifft Nachfrage nach Punkten. Gleichgewicht erreicht.','Prof. Binder würde nicken. Vermutlich.','Das war effizient. Pareto wäre stolz.','Mehr Schlange, gleiche Inputs: technischer Fortschritt!','Positive externe Effekte: Dein Hirn hat gerade mitgelernt.','Konsumentenrente für dich, Produzentenrente für die Schlange.','Opportunitätskosten dieser Antwort: null. Perfekt.','Das sitzt wie ein Höchstpreis unter dem Gleichgewicht: bindend.','Mankiw hat gerade eine Träne der Rührung verdrückt.','Die Schlange bedankt sich mit einer Rechtsverschiebung ihrer Länge.'];
+const MSJ=['Entschärft. Coase hätte nicht besser verhandeln können.','Mine neutralisiert. Negative Externalität internalisiert.','Kein Knall, kein Nettowohlfahrtsverlust.','Diese Mine war ein öffentliches Übel. Jetzt nicht mehr.','Sauber! Das Risiko wurde vollständig auf die Mine überwälzt.','Bombe entschärft, Lernkurve nach außen verschoben.','Staatsversagen? Nicht mit dir.','Die Mine war nicht rival, nicht ausschließbar und jetzt auch nicht mehr gefährlich.','Ceteris paribus: Du lebst noch.','Glück? Nein. Humankapital.'];
+const gPick=L=>L[Math.floor(Math.random()*L.length)];
+function gqShow(sel,pz,h){const g=$(sel);g.innerHTML=h;g.hidden=false;$(pz).hidden=false;g.scrollTop=0}
+function gqHide(sel,pz){$(sel).hidden=true;$(pz).hidden=true}
 function snkCard(h){$('#snkcard').innerHTML=h;$('#snkov').hidden=false}
 function snkIntro(){SNK.state='idle';snkCard(`<p class="snkbig">VWL-Snake</p><p>Jeder Apfel = eine Frage. Richtig: wachsen. Falsch: nicht wachsen.</p><button class="pri" data-sg="start">Spiel starten</button>`)}
-function snkStart(){$('.snkwrap').focus({preventScroll:true});SNK.body=[[9,10],[8,10],[7,10]];SNK.dir=[1,0];SNK.next=[1,0];SNK.pts=0;SNK.bad=null;snkPlace();$('#snkov').hidden=true;SNK.state='run';snkDraw();snkLoop()}
+function snkStart(){$('.snkwrap').focus({preventScroll:true});SNK.body=[[9,10],[8,10],[7,10]];SNK.dir=[1,0];SNK.next=[1,0];SNK.pts=0;SNK.bad=null;snkPlace();$('#snkov').hidden=true;gqHide('#snkq','#snkpz');SNK.state='run';snkDraw();snkLoop()}
 function snkLoop(){clearInterval(SNK.t);SNK.t=setInterval(snkStep,SNK.sp)}
 function snkStep(){if(SNK.state!=='run')return;SNK.dir=SNK.next;const[h0,h1]=SNK.body[0];const nh=[h0+SNK.dir[0],h1+SNK.dir[1]];
  if(nh[0]<0||nh[1]<0||nh[0]>=SNK.N||nh[1]>=SNK.N||SNK.body.slice(0,-1).some(b=>b[0]===nh[0]&&b[1]===nh[1]))return snkOver();
  SNK.body.unshift(nh);const ate=SNK.apple&&nh[0]===SNK.apple[0]&&nh[1]===SNK.apple[1];SNK.body.pop();
  if(ate){SNK.apple=null;snkDraw();snkAsk();return}snkDraw()}
 function snkAsk(){SNK.state='q';clearInterval(SNK.t);const tp=$('#snktopic').value;const pool=ALLKEYS.filter(k=>!tp||TOP[k.split(':')[0]]===tp);let q=null;for(let i=0;i<20&&!q;i++)q=Q(pool[Math.floor(Math.random()*pool.length)]);SNK.q=q;
- snkCard(`<p class="kbd">Apfel gefressen! ${q.topic||''}</p>${q.fig?`<div style="max-width:260px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600">${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-sa="${i}">${o}</button>`).join('')}</div><div id="snkfb"></div>`)}
+ $('#snkov').hidden=true;gqShow('#snkq','#snkpz',`<p class="kbd gqh"><span>🍎 Apfel gefressen! ${q.topic||''}</span><span>Zifferntasten 1, 2, 3 …</span></p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600;margin:4px 0 8px">${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-sa="${i}">${o}</button>`).join('')}</div><div id="snkfb"></div>`)}
 function snkAnswer(i){const q=SNK.q;if(!q||SNK.state!=='q')return;SNK.state='fb';const ch=q.opts[i],ok=ch===q.ans;log(q.key,ok);
- $$('#snkcard [data-sa]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.sa];if(t===q.ans)b.classList.add('right');else if(t===ch)b.classList.add('wrong')});
+ $$('#snkq [data-sa]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.sa];if(t===q.ans)b.classList.add('right');else if(t===ch)b.classList.add('wrong')});
  const w=$('.snkwrap');w.classList.remove('hurt','yum');void w.offsetWidth;
  if(ok){const t=SNK.body[SNK.body.length-1];SNK.body.push([t[0],t[1]]);SNK.pts++;w.classList.add('yum')}else{SNK.bad=1;w.classList.add('hurt');setTimeout(()=>{SNK.bad=null;snkDraw()},600)}
  snkDraw();$('#snklog').innerHTML=`<p class="${ok?'ok':'no'}" style="margin:0">${ok?'✓':'✗'} ${q.text.slice(0,90)}</p>`+$('#snklog').innerHTML;
- $('#snkfb').innerHTML=`<p class="${ok?'ok':'no'}" style="font-weight:700;margin:8px 0 4px">${ok?'Richtig! Die Schlange wächst.':'Falsch! Kein Wachstum. Richtig: '+q.ans}</p>${q.why&&q.why!==q.ans?`<p class="kbd">${q.why}</p>`:''}<button class="pri" data-sg="go">Weiter (Leertaste)</button>`;$('#snkfb [data-sg]').focus({preventScroll:true})}
-function snkResume(){if(SNK.state!=='fb'&&SNK.state!=='pause')return;$('.snkwrap').focus({preventScroll:true});$('#snkov').hidden=true;if(!SNK.apple)snkPlace();SNK.state='run';snkDraw();snkLoop()}
+ $('#snkfb').innerHTML=`<p class="${ok?'ok':'no'}" style="font-weight:700;margin:8px 0 4px">${ok?'Richtig! Die Schlange wächst.':'Falsch! Kein Wachstum. Richtig: '+q.ans}</p>${ok?`<p class="joke">${gPick(SNKJ)}</p>`:''}${!ok&&q.why&&q.why!==q.ans?`<p class="kbd">${q.why}</p>`:''}<button class="pri" data-sg="go">Weiter (Leertaste)</button>`;$('#snkfb [data-sg]').focus({preventScroll:true})}
+function snkResume(){if(SNK.state!=='fb'&&SNK.state!=='pause')return;gqHide('#snkq','#snkpz');$('.snkwrap').focus({preventScroll:true});$('#snkov').hidden=true;if(!SNK.apple)snkPlace();SNK.state='run';snkDraw();snkLoop()}
 function snkOver(){clearInterval(SNK.t);SNK.state='over';const nb=SNK.pts>SNK.best;if(nb){SNK.best=SNK.pts;LS.set('vwl-snake-v1',SNK.best);$('#snkbest').textContent=SNK.best}
  const w=$('.snkwrap');w.classList.remove('hurt');void w.offsetWidth;w.classList.add('hurt');
  snkCard(`<p class="snkbig">Game over</p><p>${SNK.pts} ${SNK.pts===1?'Frage':'Fragen'} richtig, Länge ${SNK.body.length}.${nb?' <b>Neuer Rekord!</b>':''}</p><p class="kbd">${SNK.pts>=10?'Wachstum wie im Lehrbuch: Kurve nach außen verschoben.':SNK.pts>=4?'Solides Wachstum, aber da ist noch Luft nach oben.':'Rezession. Die Schlange braucht dringend ein Konjunkturprogramm.'}</p><button class="pri" data-sg="start">Nochmal</button>`)}
 function snkTurn(d){const m={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[d];if(!m)return;if(m[0]===-SNK.dir[0]&&m[1]===-SNK.dir[1])return;SNK.next=m}
 function snkPause(){if(SNK.state==='run'){SNK.state='pause';clearInterval(SNK.t);snkCard(`<p class="snkbig">Pause</p><button class="pri" data-sg="go">Weiter (Leertaste)</button>`)}else if(SNK.state==='pause')snkResume()}
-$('#snkov').addEventListener('click',e=>{const a=e.target.closest('[data-sa]');if(a)return snkAnswer(+a.dataset.sa);const g=e.target.closest('[data-sg]');if(!g)return;if(g.dataset.sg==='start')snkStart();else snkResume()});
+['#snkov','#snkq'].forEach(id=>$(id).addEventListener('click',e=>{const a=e.target.closest('[data-sa]');if(a)return snkAnswer(+a.dataset.sa);const g=e.target.closest('[data-sg]');if(!g)return;if(g.dataset.sg==='start')snkStart();else snkResume()}));
 $('.snkpad').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.d==='p')snkPause();else snkTurn(b.dataset.d)});
 $$('[data-sp]').forEach(b=>b.onclick=()=>{SNK.sp=+b.dataset.sp;$$('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(SNK.state==='run')snkLoop()});
 const snkKey=e=>{if($('#game').hidden||$('#gsnake').hidden)return;const k=e.key;const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'}[k];
  if(m&&SNK.state==='run'){e.preventDefault();snkTurn(m)}
  else if(k===' '||k==='Enter'){if(SNK.state==='fb'||SNK.state==='pause'){e.preventDefault();snkResume()}else if(SNK.state==='run'&&k===' '){e.preventDefault();snkPause()}else if((SNK.state==='idle'||SNK.state==='over')&&k===' '){e.preventDefault();snkStart()}}
- else if(SNK.state==='q'&&/^[1-4]$/.test(k)){const b=$$('#snkcard [data-sa]')[+k-1];if(b)snkAnswer(+b.dataset.sa)}};
+ else if(SNK.state==='q'&&/^[1-9]$/.test(k)){const b=$$('#snkq [data-sa]')[+k-1];if(b)snkAnswer(+b.dataset.sa)}};
 document.addEventListener('keydown',snkKey,true);
 {let sx=0,sy=0;$('.snkwrap').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});$('.snkwrap').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;snkTurn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))},{passive:true})}
 snkDraw();snkIntro();
@@ -1665,7 +1699,7 @@ const MS={n:9,m:10,cells:[],first:true,state:'idle',flag:false,t0:0,tm:null,def:
 $('#mstopic').innerHTML+=[...new Set(Object.values(TOP))].map(t=>`<option>${t}</option>`).join('');
 const msLvl=()=>MS.n===9?'Leicht':MS.n===12?'Mittel':'Schwer';
 function msNb(i){const n=MS.n,x=i%n,y=Math.floor(i/n),r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<n&&b<n)r.push(b*n+a)}return r}
-function msNew(){clearInterval(MS.tm);MS.cells=Array.from({length:MS.n*MS.n},()=>({mine:false,open:false,flag:false,c:0,def:false}));MS.first=true;MS.state='run';MS.def=0;$('#mstime').textContent=0;$('#msov').hidden=true;$('.mswrap').style.maxWidth=MS.n===9?'400px':'480px';
+function msNew(){clearInterval(MS.tm);MS.cells=Array.from({length:MS.n*MS.n},()=>({mine:false,open:false,flag:false,c:0,def:false}));MS.first=true;MS.state='run';MS.def=0;MS.dev=false;$('#mstime').textContent=0;$('#msov').hidden=true;gqHide('#msq','#mspz');$('.mswrap').style.maxWidth=MS.n===9?'400px':'480px';
  const best=LS.get('vwl-mine-v1',{})[msLvl()];$('#msbest').textContent=best?best+' s':'–';msDraw()}
 function msPlant(safe){const no=new Set([safe,...msNb(safe)]);let k=0;while(k<MS.m){const i=Math.floor(Math.random()*MS.cells.length);if(no.has(i)||MS.cells[i].mine)continue;MS.cells[i].mine=true;k++}MS.cells.forEach((c,i)=>c.c=msNb(i).filter(j=>MS.cells[j].mine).length)}
 function msDraw(){const g=$('#msgrid');g.style.gridTemplateColumns=`repeat(${MS.n},1fr)`;
@@ -1679,22 +1713,22 @@ function msOpen(i){const c=MS.cells[i];if(c.open||c.flag)return;
  msDraw();msWin()}
 function msAsk(i){MS.state='q';MS.qi=i;const tp=$('#mstopic').value;const pool=ALLKEYS.filter(k=>!tp||TOP[k.split(':')[0]]===tp);let q=null;for(let k=0;k<20&&!q;k++)q=Q(pool[Math.floor(Math.random()*pool.length)]);MS.q=q;
  const w=$('.mswrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');
- $('#mscard').innerHTML=`<p class="snkbig">💣 Mine erwischt!</p><p class="kbd">Beantworte richtig, um sie zu entschärfen. ${q.topic||''}</p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600">${q.text}</p><div class="mc">${q.opts.map((o,k)=>`<button data-ma="${k}">${o}</button>`).join('')}</div><div id="msfb"></div>`;$('#msov').hidden=false}
+ gqShow('#msq','#mspz',`<p class="gqh"><b>💣 Mine erwischt!</b><span class="kbd">${q.topic||''}</span></p><p class="kbd" style="margin:0 0 4px">Richtig entschärft sie, falsch lässt sie explodieren.</p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600;margin:4px 0 8px">${q.text}</p><div class="mc">${q.opts.map((o,k)=>`<button data-ma="${k}">${o}</button>`).join('')}</div><div id="msfb"></div>`)}
 function msAnswer(k){if(MS.state!=='q')return;const q=MS.q,ch=q.opts[k],ok=ch===q.ans,c=MS.cells[MS.qi];log(q.key,ok);MS.state=ok?'fb':'lost';
- $$('#mscard [data-ma]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.ma];if(t===q.ans)b.classList.add('right');else if(t===ch)b.classList.add('wrong')});
+ $$('#msq [data-ma]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.ma];if(t===q.ans)b.classList.add('right');else if(t===ch)b.classList.add('wrong')});
  $('#mslog').innerHTML=`<p class="${ok?'ok':'no'}" style="margin:0">${ok?'🛡':'💥'} ${q.text.slice(0,90)}</p>`+$('#mslog').innerHTML;
  c.open=true;if(ok){c.def=true;MS.def++}else{c.boom=true;clearInterval(MS.tm)}
- $('#msfb').innerHTML=`<p class="${ok?'ok':'no'}" style="font-weight:700;margin:8px 0 4px">${ok?'Entschärft! Weiter geht’s.':'BOOM! Falsch. Richtig: '+q.ans}</p>${q.why&&q.why!==q.ans?`<p class="kbd">${q.why}</p>`:''}<button class="pri" data-mgo>${ok?'Weiter':'Ergebnis'}</button>`;$('#msfb [data-mgo]').focus({preventScroll:true})}
-function msGo(){if(MS.state==='fb'){MS.state='run';$('#msov').hidden=true;msDraw();msWin()}else if(MS.state==='lost'){msDraw();const open=MS.cells.filter(c=>c.open&&!c.mine).length,tot=MS.cells.length-MS.m;
- $('#mscard').innerHTML=`<p class="snkbig">💥 Explodiert!</p><p>${Math.round(open/tot*100)} % des Feldes aufgedeckt, ${MS.def} ${MS.def===1?'Mine':'Minen'} entschärft.</p><p class="kbd">${open/tot>.7?'So kurz vorm Ziel. Wie ein Markt kurz vorm Gleichgewicht.':'Externe Kosten dieser Explosion: dein Stolz.'}</p><button class="pri" data-mnew>Neues Spiel</button>`}}
-function msWin(){if(MS.state!=='run')return;if(MS.cells.every(c=>c.mine||c.open)){clearInterval(MS.tm);MS.state='won';const sec=Math.floor((Date.now()-MS.t0)/1000);const B=LS.get('vwl-mine-v1',{});const nb=!B[msLvl()]||sec<B[msLvl()];if(nb){B[msLvl()]=sec;LS.set('vwl-mine-v1',B);$('#msbest').textContent=sec+' s'}
+ $('#msfb').innerHTML=`<p class="${ok?'ok':'no'}" style="font-weight:700;margin:8px 0 4px">${ok?'Entschärft! Weiter geht’s.':'BOOM! Falsch. Richtig: '+q.ans}</p>${ok?`<p class="joke">${gPick(MSJ)}</p>`:''}${!ok&&q.why&&q.why!==q.ans?`<p class="kbd">${q.why}</p>`:''}<button class="pri" data-mgo>${ok?'Weiter':'Ergebnis'}</button>`;$('#msfb [data-mgo]').focus({preventScroll:true})}
+function msGo(){gqHide('#msq','#mspz');if(MS.state==='fb'){MS.state='run';$('#msov').hidden=true;msDraw();msWin()}else if(MS.state==='lost'){msDraw();const open=MS.cells.filter(c=>c.open&&!c.mine).length,tot=MS.cells.length-MS.m;
+ $('#mscard').innerHTML=`<p class="snkbig">💥 Explodiert!</p><p>${Math.round(open/tot*100)} % des Feldes aufgedeckt, ${MS.def} ${MS.def===1?'Mine':'Minen'} entschärft.</p><p class="kbd">${open/tot>.7?'So kurz vorm Ziel. Wie ein Markt kurz vorm Gleichgewicht.':'Externe Kosten dieser Explosion: dein Stolz.'}</p><button class="pri" data-mnew>Neues Spiel</button>`;$('#msov').hidden=false}}
+function msWin(){if(MS.state!=='run')return;if(MS.cells.every(c=>c.mine||c.open)){clearInterval(MS.tm);MS.state='won';const sec=Math.floor((Date.now()-MS.t0)/1000);const B=LS.get('vwl-mine-v1',{});const nb=!MS.dev&&(!B[msLvl()]||sec<B[msLvl()]);if(nb){B[msLvl()]=sec;LS.set('vwl-mine-v1',B);$('#msbest').textContent=sec+' s'}
  MS.cells.forEach(c=>{if(c.mine&&!c.open)c.flag=true});msDraw();
  $('#mscard').innerHTML=`<p class="snkbig">🎉 Feld geräumt!</p><p>${sec} Sekunden, ${MS.def} ${MS.def===1?'Mine':'Minen'} per Wissen entschärft.${nb?' <b>Neue Bestzeit!</b>':''}</p><p class="kbd">Effizient wie ein Punkt auf der Produktionsmöglichkeitenkurve.</p><button class="pri" data-mnew>Neues Spiel</button>`;$('#msov').hidden=false;celebrate(MS.cells.length-MS.m,MS.cells.length-MS.m)}}
 function msFlag(i){const c=MS.cells[i];if(c.open||MS.state!=='run')return;c.flag=!c.flag;msDraw()}
 $('#msgrid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||MS.state!=='run')return;(MS.flag?msFlag:msOpen)(+b.dataset.i)});
 $('#msgrid').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-i]');if(!b)return;e.preventDefault();msFlag(+b.dataset.i)});
 {let lt=null;$('#msgrid').addEventListener('touchstart',e=>{const b=e.target.closest('[data-i]');if(!b)return;lt=setTimeout(()=>{lt='done';msFlag(+b.dataset.i)},450)},{passive:true});$('#msgrid').addEventListener('touchend',e=>{if(lt==='done'){e.preventDefault()}else clearTimeout(lt);lt=null})}
-$('#msov').addEventListener('click',e=>{const a=e.target.closest('[data-ma]');if(a)return msAnswer(+a.dataset.ma);if(e.target.closest('[data-mgo]'))msGo();if(e.target.closest('[data-mnew]'))msNew()});
+['#msov','#msq'].forEach(id=>$(id).addEventListener('click',e=>{const a=e.target.closest('[data-ma]');if(a)return msAnswer(+a.dataset.ma);if(e.target.closest('[data-mgo]'))msGo();if(e.target.closest('[data-mnew]'))msNew()}));
 $('#msnew').onclick=msNew;$('#msflag').onclick=()=>{MS.flag=!MS.flag;$('#msflag').setAttribute('aria-pressed',MS.flag)};
 $$('[data-ml]').forEach(b=>b.onclick=()=>{const[n,m]=b.dataset.ml.split(',').map(Number);MS.n=n;MS.m=m;$$('[data-ml]').forEach(x=>x.setAttribute('aria-pressed',x===b));msNew()});
 gShow(null);
