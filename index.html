@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
 h2{font-size:clamp(26px,3.5vw,36px)}
-h3{font-size:20px;margin-top:1.4em}
+h3{font-size:20px;margin-top:1.4em}h2{overflow-wrap:break-word}@media(max-width:480px){h2{font-size:27px;hyphens:auto}}
 p,li{max-width:70ch}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -101,17 +101,26 @@ svg.dg .area.on{fill:var(--mint);stroke:#0b2e1c}
 .sy-steps{padding:25vh 0 35vh}
 .sy-step{min-height:48vh;display:flex;align-items:center}
 .sy-dots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.sy-dots button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:13px}.sy-dots button[aria-current=step]{background:var(--mint);color:#0b2e1c;border-color:#0b2e1c}.sy-dots button.done{border-color:var(--mintink)}
-#sydg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-#sydg line.d,#sydg line.s{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s ease}#sydg .lay.off line.d,#sydg .lay.off line.s{stroke-dashoffset:1}
-#sydg .lay.fresh text{fill:var(--mintink);font-weight:700}#sydg .lay.fresh .pt{fill:var(--mintink)}#sydg .lay.fresh .dwl{animation:sypulse 1.2s ease 1}
+.sydg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.sydg line.d,.sydg line.s,.sydg path.d{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s ease}.sydg .lay.off line.d,.sydg .lay.off line.s,.sydg .lay.off path.d{stroke-dashoffset:1}
+.sydg .lay.fresh text{fill:var(--mintink);font-weight:700}.sydg .lay.fresh .pt{fill:var(--mintink)}.sydg .lay.fresh .dwl{animation:sypulse 1.2s ease 1}
 @keyframes sypulse{0%{opacity:0}50%{opacity:1}100%{opacity:.85}}
-#sydg .lay.old .pt{fill:var(--mute)!important}
+.sydg .lay.old .pt{fill:var(--mute)!important}
 .sy-step>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);opacity:.45;transition:opacity .3s}
 .sy-step.on>div{opacity:1;border-color:var(--mintink)}
 .sy-step .n{font-size:13px;color:var(--mute)}
-#sydg .lay{transition:opacity .5s}#sydg .lay.off{opacity:0}
-@media(max-width:900px){#sydg svg{max-height:40vh}.sy-cap{min-height:0}.sy-dots button{width:28px;height:28px;min-height:28px}.scrolly{grid-template-columns:1fr;gap:0}.sy-fig{top:0;z-index:2;border-bottom:1px solid var(--line)}.sy-steps{padding:5vh 0 20vh}.sy-step{min-height:70vh}}
-@media(prefers-reduced-motion:reduce){#sydg .lay,.sy-step>div,#sydg line{transition:none!important;animation:none!important}}
+.sydg .lay{transition:opacity .5s}.sydg .lay.off{opacity:0}
+@media(max-width:900px){.sydg svg{max-height:40vh}.sy-cap{min-height:0}.sy-dots button{width:28px;height:28px;min-height:28px}.scrolly{grid-template-columns:1fr;gap:0}.sy-fig{top:0;z-index:2;border-bottom:1px solid var(--line)}.sy-steps{padding:5vh 0 20vh}.sy-step{min-height:70vh}}
+@media(prefers-reduced-motion:reduce){.sydg .lay,.sy-step>div,.sydg line,.sydg path,.sydg .slide{transition:none!important;animation:none!important}}
+.sydg .lay.slide{transition:opacity .4s,transform 1s cubic-bezier(.3,.8,.3,1)}.sydg .lay.slide.off{transform:var(--from)}
+.sydg .z{transform-origin:46px 284px}.sydg .hot{fill:var(--mint);stroke:#0b2e1c;opacity:.9}.sydg .lost{fill:var(--bad);opacity:.45}.sydg .bar{stroke:var(--bad);stroke-width:5}.sydg .go{stroke:var(--mintink);stroke-width:4}
+.pgt{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 22px;overflow-x:auto;scrollbar-width:none}.pgt::-webkit-scrollbar{display:none}
+.pgt button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);padding:10px 14px;font-weight:600;white-space:nowrap}.pgt button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mintink)}
+.pgc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.pgc button{border-radius:999px;min-height:40px;padding:6px 14px;font-size:15px;border-color:var(--line)}
+.pgp>.pgi:first-child>h3:first-child,.pgp>.pgc+.pgi h3:first-child,.pgp .pgi:not([hidden])>h3:first-child{margin-top:0}
+section[data-view]{scroll-margin-top:200px}
+#okq{display:flow-root}.c1f{max-width:480px;margin:4px 0 8px}@media(min-width:901px){.c1f{float:left;width:460px;margin:4px 28px 8px 0}#okq .row:has([data-o]){display:flex}}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 18px}.media details{margin:0}
 .trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}.trc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.trc h3{margin:0;font-size:17px}.trbar{height:8px;border-radius:4px;background:var(--soft);position:relative;overflow:hidden}.trbar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.trbar .a{background:var(--line)}.trbar .b{background:var(--mintink)}.trbar .c{background:var(--bad);opacity:.75}.trbad summary{cursor:pointer;color:var(--bad);font-size:14px;font-weight:600}.trbad ul{margin:6px 0 0;padding-left:18px;font-size:14px;max-height:220px;overflow:auto}.trbad li{margin:3px 0}.trc .go{margin-top:auto;align-self:flex-start}
 #yay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;animation:bfade .3s ease;cursor:pointer}
 #yay .bx{position:relative;overflow:hidden;background:var(--bg);border-radius:18px;padding:18px 22px;width:min(420px,92vw);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
@@ -248,26 +257,16 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  <p class="kbd">Am häufigsten in den Altklausuren gefragt, wortnah aus den Skripten. Je 2 Punkte.</p>
  <div class="tiles" id="top4"></div>
 </div>
-<div class="wrap" style="padding-top:28px">
- <div class="grid2">
-  <div>
-   <h2>Reihenfolge, wenn die Zeit knapp ist</h2>
-   <ol>
+<div class="wrap" style="padding-top:20px">
+ <details><summary>Wenig Zeit? In dieser Reihenfolge lernen</summary><div><ol>
     <li><b>Angebot &amp; Nachfrage, 4 Szenarien</b>: kam jedes Jahr, 8 Punkte, schnell lernbar.</li>
     <li><b>Definitionen</b>: jedes Jahr. Opportunitätskosten kam 4 von 5 Mal.</li>
     <li><b>Produktionsmöglichkeitenkurve</b>: 10–12 Punkte, Text fast immer gleich.</li>
     <li><b>Steuer-Diagramm A–F</b>: die Buchstaben sind in jeder Klausur identisch.</li>
     <li><b>Externalitäten</b> und <b>Güter-Matrix</b>.</li>
     <li><b>Shifter-Listen</b> auswendig: 4–5 geschenkte Punkte.</li>
-   </ol>
-  </div>
-  <div>
-   <h2>Was du wissen solltest</h2>
-   <div class="note warn">Die Musterlösungen der Altklausuren enthalten Fehler (z.&nbsp;B. HT2025: Krise als Wachstum gezeichnet). Wo ich vom Skript abweiche, steht es dabei. Übersicht unter <a href="#fehler">Fehler in Lösungen</a>.</div>
-   <div class="note">Hochgeladen sind nur KE1–6. KE7–9 (Information, Handel, Makro) kamen in den Altklausuren nie vor, sind hier aber auch nicht abgedeckt. Ob sie dieses Jahr drankommen, weiß ich nicht.</div>
-   <div class="note">Aufgaben mit dem Etikett <span class="tag neu">neu</span> habe ich im Stil der Altklausuren selbst gebaut. Sie sind nicht offiziell.</div>
-  </div>
- </div>
+   </ol></div></details>
+ <details><summary>Neu hier? Woher der Inhalt kommt und was fehlt</summary><div><div class="note warn">Die Musterlösungen der Altklausuren enthalten Fehler (z.&nbsp;B. HT2025: Krise als Wachstum gezeichnet). Wo diese Seite von einer Musterlösung abweicht, steht es dabei. Übersicht unter <a href="#fehler">Fehler in Lösungen</a>.</div><div class="note">Stand: Skripte aus dem Herbsttrimester 2026, Altklausuren 2021–2025. Abgedeckt sind KE1–6. KE7–9 (Information, Handel, Makro) kamen in diesen Altklausuren nie vor und fehlen hier. Prüfe zu Kursbeginn, ob sich Skripte oder Klausurstoff geändert haben.</div><div class="note">Aufgaben mit dem Etikett <span class="tag neu">neu</span> sind im Stil der Altklausuren selbst gebaut. Sie sind nicht offiziell.</div></div></details>
 </div>
 <div class="wrap"><div class="row" style="margin-top:24px"><button data-allreset style="border-color:var(--bad);color:var(--bad)">Alles zurücksetzen</button><span class="kbd" style="color:var(--bad)">Vorsicht: Löscht deinen gesamten Lernstand (Karteikarten-Fächer, Fehlerstatistik, Simulationsverlauf) in diesem Browser. Das lässt sich nicht rückgängig machen.</span></div></div>
 </section>
@@ -275,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <!-- TYPEN -->
 <section data-view id="typen" hidden><div class="wrap">
  <h2>Aufgabentypen</h2>
- <p>Sortiert danach, wie oft sie in den Altklausuren HT2021–2025 vorkamen. Jede Seite ist gleich aufgebaut: Video, Aufgabe und Lösungsschema, Training per Klick, Verständnisfragen.</p>
+ <p>Sortiert danach, wie oft sie in den Altklausuren HT2021–2025 vorkamen. Jede Seite hat dieselben Reiter: erst verstehen, dann als Animation ansehen, dann üben.</p>
  <div class="tiles" id="typtiles"></div>
 </div></section>
 
@@ -397,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <section data-view id="an" hidden><div class="wrap">
  <h2>Angebot &amp; Nachfrage: 4 Szenarien</h2>
  <p><span class="tag ex">5 von 5 Klausuren</span> <span class="tag">8 Punkte, ca. 10 min</span> <span class="tag">KE3</span></p>
- <details class="vid"><summary>Erklärvideo: Angebots- und Nachfrageanalyse (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/an.mp4"></video><p class="kbd">Von dir mit NotebookLM erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Erklärvideo: Angebots- und Nachfrageanalyse (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/an.mp4"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div>
    <h3 style="margin-top:0">Wie die Aufgabe aussieht</h3>
@@ -428,6 +427,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
    <p class="kbd">Merke: Bei Nachfrageverschiebung bewegen sich p und q in dieselbe Richtung, bei Angebotsverschiebung in entgegengesetzte.</p>
   </div>
  </div>
+
+ <h3>Schritt für Schritt: scrolle durch das Diagramm</h3>
+ <div data-scw="an"></div>
 
  <h3>Training: Szenarien zuordnen</h3>
  <p>Ein Szenario nach dem anderen: erst Kurve und Richtung wählen, dann prüfen. Szenarien aus allen fünf Altklausuren plus eigene. Dein Stand wird gespeichert.</p>
@@ -481,8 +483,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <section data-view id="ppf" hidden><div class="wrap">
  <h2>Produktionsmöglichkeitenkurve (PMK)</h2>
  <p><span class="tag ex">4 von 5 Klausuren</span> <span class="tag">10–12 Punkte, 10–15 min</span> <span class="tag">KE2</span></p>
- <details class="vid"><summary>Erklärvideo: Produktionsmöglichkeitenkurve (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/ppf.mp4"></video><p class="kbd">Von dir mit NotebookLM erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
- <details class="vid"><summary>Kurzvideo: Wie die Produktionsmöglichkeitenkurve Knappheit messbar macht</summary><div><video controls preload="none" playsinline src="videos/ppf-kurz.mp4" style="max-width:360px;display:block"></video><p class="kbd">Von dir erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Erklärvideo: Produktionsmöglichkeitenkurve (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/ppf.mp4"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Kurzvideo: Wie die Produktionsmöglichkeitenkurve Knappheit messbar macht</summary><div><video controls preload="none" playsinline src="videos/ppf-kurz.mp4" style="max-width:360px;display:block"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div>
    <h3 style="margin-top:0">Die Standardaufgabe (fast jedes Jahr gleich)</h3>
@@ -504,7 +506,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  </div>
  <h3>a) Warum gekrümmt (konkav)?</h3>
  <p>„Realistischer Verlauf der Opportunitätskosten“ heißt: nach außen gewölbt. Je mehr von einem Gut produziert wird, desto mehr muss vom anderen aufgegeben werden, weil zunehmend auch Ressourcen eingesetzt werden, die für dieses Gut weniger geeignet sind (steigende Opportunitätskosten). So argumentiert die Musterlösung HT2021 (3c). Eine Gerade hieße konstante Opportunitätskosten; ihre Steigung gibt die Opportunitätskosten an (Skript KE2: Steigung −10).</p>
- <div class="note warn">Die Musterlösung HT2021 nennt das „abnehmende Grenzraten der Substitution“. Im Skript steht dieser Begriff nicht. Ich würde in der Klausur einfach „steigende Opportunitätskosten“ schreiben, das ist eindeutig richtig.</div>
+ <div class="note warn">Die Musterlösung HT2021 nennt das „abnehmende Grenzraten der Substitution“. Im Skript steht dieser Begriff nicht. Schreib in der Klausur einfach „steigende Opportunitätskosten“, das ist eindeutig richtig.</div>
  <h3>c) Welche Richtung?</h3>
  <div class="scroll"><table class="stack"><thead><tr><th>Ereignis</th><th>Verschiebung</th><th>Begründung</th></tr></thead><tbody>
   <tr><td>Wirtschaftswachstum (2021, 2023)</td><td>nach außen</td><td>Mehr Ressourcen oder bessere Technik: mehr von beiden Gütern möglich.</td></tr>
@@ -513,6 +515,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
   <tr><td>Bessere Technik nur für ein Gut</td><td>dreht nach außen, nur an der Achse dieses Guts</td><td>Eigene Ergänzung, nicht im Skript. Nur nennen, wenn gefragt.</td></tr>
  </tbody></table></div>
  <div class="note">Unterscheide: Ein Punkt <i>innerhalb</i> der Kurve (Arbeitslosigkeit, ungenutzte Fabriken bei gleicher Kapazität) ist etwas anderes als eine <i>Verschiebung</i> der Kurve (Kapazität selbst ändert sich). Bei einer Krise kann man beides argumentieren; die Aufgabe verlangt aber „eine zweite Kurve“, also Verschiebung nach innen.</div>
+
+ <h3>Schritt für Schritt: scrolle durch das Diagramm</h3>
+ <div data-scw="ppf"></div>
 
  <h3>Übungsaufgaben</h3>
  <details><summary>Lineare PMK „Martinstan“ (HT2021, 4 Punkte)</summary><div>
@@ -531,7 +536,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
   <p>„Angenommen die Volkswirtschaft würde nur die beiden Güter rotes Auto und grünes Auto produzieren. Würden Sie die PMK anders zeichnen? Warum (oder warum nicht)?“</p>
   <details><summary>Lösungsvorschlag (keine Musterlösung vorhanden)</summary><div>
    <p>Ja: als Gerade. Rote und grüne Autos werden mit denselben Ressourcen und derselben Technik hergestellt, nur die Farbe unterscheidet sich. Keine Ressource ist für das eine Gut besser geeignet als für das andere, also bleiben die Opportunitätskosten konstant (ein rotes Auto kostet immer ein grünes). Konstante Opportunitätskosten = lineare PMK.</p>
-   <p class="note warn">Die offizielle Lösung lässt d) weg. Das ist meine Herleitung aus der Logik von HT2021 3c; sie ist plausibel, aber nicht vom Lehrstuhl bestätigt.</p>
+   <p class="note warn">Die offizielle Lösung lässt d) weg. Das ist eine eigene Herleitung aus der Logik von HT2021 3c; sie ist plausibel, aber nicht vom Lehrstuhl bestätigt.</p>
   </div></details>
  </div></details>
 
@@ -541,6 +546,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  <h3>Training: Welche Wirkung auf die PMK? (24 Fälle)</h3>
  <p>Verschiebung nach außen, nach innen, oder gar keine Verschiebung?</p>
  <div class="card" id="ppfq"></div>
+ <h3>Training: Opportunitätskosten ablesen <span class="tag neu">neu</span></h3>
+ <p>Eine PMK mit Zahlen: Du liest ab, wie viel du von einem Gut für das andere aufgibst, und klickst die richtige Zahl an. 24 Aufgaben pro Runde.</p>
+ <div class="card" id="okq"></div>
  <h3>Verständnisfragen</h3>
  <div id="ppfvf"></div>
 </div></section>
@@ -549,7 +557,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <section data-view id="steuer" hidden><div class="wrap">
  <h2>Steuer-Diagramm mit Flächen A–F</h2>
  <p><span class="tag ex">3 von 5 Klausuren</span> <span class="tag">5–12 Punkte</span> <span class="tag">KE4, KE5</span> <span class="tag">2021: Steuerinzidenz</span></p>
- <details class="vid"><summary>Erklärvideo: Wohlfahrtsanalyse bei Steuern (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/steuer.mp4"></video><p class="kbd">Von dir mit NotebookLM erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Erklärvideo: Wohlfahrtsanalyse bei Steuern (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/steuer.mp4"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div>
    <h3 style="margin-top:0">Wie die Aufgabe aussieht (2024, 2025)</h3>
@@ -575,6 +583,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
    <p class="kbd">Tabelle wie im Skript KE5. Achtung: Die Musterlösungen 2024/2025 schreiben „Veränderung KR (B+C)“ ohne Minus. Richtig ist −(B+C).</p>
   </div>
  </div>
+
+ <h3>Schritt für Schritt: scrolle durch das Diagramm</h3>
+ <div data-scw="steuer"></div>
 
  <h3>Training: Flächen im Diagramm anklicken</h3>
  <p>Klicke im Diagramm alle Flächen an, die zur gesuchten Größe gehören (nochmal klicken hebt die Auswahl auf), dann prüfen.</p>
@@ -611,7 +622,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <section data-view id="ext" hidden><div class="wrap">
  <h2>Externalitäten</h2>
  <p><span class="tag ex">3 von 5 Klausuren</span> <span class="tag">5–9 Punkte</span> <span class="tag">KE6</span></p>
- <details class="vid"><summary>Erklärvideo: Externalitäten und Internalisierung (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/ext.mp4"></video><p class="kbd">Von dir mit NotebookLM erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Erklärvideo: Externalitäten und Internalisierung (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/ext.mp4"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div>
    <h3 style="margin-top:0">Wie die Aufgabe aussieht</h3>
@@ -633,12 +644,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
   </div>
  </div>
  <h3>Schritt für Schritt: scrolle durch das Diagramm</h3>
- <p>Beim Runterscrollen baut sich das Diagramm Stück für Stück auf. Wähle die Art der Externalität:</p>
- <div class="row" style="margin-bottom:6px"><button id="symn" aria-pressed="true">Negativ (Verschmutzung)</button><button id="symp" aria-pressed="false">Positiv (Bildung)</button></div>
- <div class="scrolly" id="sy">
-  <div class="sy-fig"><div id="sydg"></div><p class="sy-cap" id="sycap" aria-live="polite"></p><div class="sy-dots" id="sydots"></div></div>
-  <div class="sy-steps" id="systeps"></div>
- </div>
+ <div data-scw="ext"></div>
  <h3>Instrumente zur Internalisierung (Skript KE6)</h3>
  <div class="scroll"><table class="stack"><thead><tr><th>Instrument</th><th>Art</th><th>Idee</th></tr></thead><tbody>
   <tr><td>1 Gebote/Verbote („Command and control“)</td><td>Regulierung</td><td>Auflagen, Höchstgrenzen, Technikvorschriften. Problem: Was ist das optimale Verschmutzungsniveau?</td></tr>
@@ -671,7 +677,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <section data-view id="gueter" hidden><div class="wrap">
  <h2>Güter-Matrix: Rivalität × Ausschließbarkeit</h2>
  <p><span class="tag ex">3 von 5 Klausuren</span> <span class="tag">5–10 Punkte</span> <span class="tag">KE6</span></p>
- <details class="vid"><summary>Erklärvideo: Klassifikation von Gütern (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/gueter.mp4"></video><p class="kbd">Von dir mit NotebookLM erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Erklärvideo: Klassifikation von Gütern (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/gueter.mp4"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div>
    <h3 style="margin-top:0">Definitionen (Skript KE6, 2 Punkte)</h3>
@@ -709,7 +715,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
  <h2>Nachfrage- und Angebots-Shifter</h2>
  <p><span class="tag ex">3 von 5 Klausuren</span> <span class="tag">4–5 Punkte, je 1 Punkt</span> <span class="tag">KE3</span></p>
  <p>„Nennen Sie vier der fünf Haupteinflüsse (nicht: der Preis!), die die Nachfrage beeinflussen und zu einer Verschiebung der Nachfragekurve führen.“ Die Aufgabe sagt „fünf“, das Skript listet sechs; jede der sechs zählt.</p>
- <details class="vid"><summary>Kurzvideo: Alle Shifter von Angebot und Nachfrage (Quiz)</summary><div><video controls preload="none" playsinline src="videos/shifter.mp4" style="max-width:360px;display:block"></video><p class="kbd">Von dir erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Kurzvideo: Alle Shifter von Angebot und Nachfrage (Quiz)</summary><div><video controls preload="none" playsinline src="videos/shifter.mp4" style="max-width:360px;display:block"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <div class="grid2">
   <div class="card">
    <h3 style="margin-top:0">Nachfrage verschiebt sich bei Veränderungen …</h3>
@@ -739,7 +745,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <section data-view id="selten" hidden><div class="wrap">
  <h2>Seltene Aufgabentypen</h2>
  <p>Je 1–2 Mal in fünf Jahren. Kurz anschauen, wenn A&amp;N, PMK und Steuer sitzen.</p>
- <details class="vid"><summary>Erklärvideo: Preiskontrollen und Rententabellen (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/preis.mp4"></video><p class="kbd">Von dir mit NotebookLM erstellt. Ich habe es nicht inhaltlich geprüft; bei Widersprüchen gilt das Skript.</p></div></details>
+ <details class="vid"><summary>Erklärvideo: Preiskontrollen und Rententabellen (NotebookLM)</summary><div><video controls preload="none" playsinline src="videos/preis.mp4"></video><p class="kbd">Mit NotebookLM (KI) aus den Skripten erstellt, nicht Satz für Satz geprüft. Bei Widersprüchen gilt das Skript.</p></div></details>
  <details><summary>Preiskontrollen (2022, 2025)</summary><div>
   <p><b>Preisobergrenze</b> (price ceiling): gesetzlicher Höchstpreis. Bindend nur, wenn <i>unter</i> dem Gleichgewichtspreis → Nachfrageüberschuss. <b>Preisuntergrenze</b> (price floor), z.&nbsp;B. Mindestlohn: bindend nur, wenn <i>über</i> dem Gleichgewichtspreis → Angebotsüberschuss (beim Mindestlohn: Arbeitslosigkeit).</p>
   <p><b>Warum Ökonomen skeptisch sind (HT2025 b):</b> Preiskontrollen setzen die Signalwirkung von Preisen außer Kraft, andere Rationierungsmechanismen setzen ein (Wartelisten, Diskriminierung, Schwarzmarkt), sie wirken häufig wohlfahrtsmindernd, ohne ihre Fairnessziele sicher zu erreichen. Bessere Alternativen laut Skript: Wohnungszuschuss, Aufstocken.</p>
@@ -803,7 +809,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 
 <section data-view id="fehler" hidden><div class="wrap">
  <h2>Fehler und Unschärfen in den Musterlösungen</h2>
- <p>Was mir beim Abgleich mit den Skripten aufgefallen ist. Im Zweifel gilt das Skript.</p>
+ <p>Was beim Abgleich mit den Skripten aufgefallen ist. Im Zweifel gilt das Skript.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Klausur</th><th>Musterlösung sagt</th><th>Richtig / besser</th><th>Sicherheit</th></tr></thead><tbody id="errtab"></tbody></table></div>
 </div></section>
 </main>
@@ -827,7 +833,7 @@ function route(){const h=location.hash.slice(1);const id=views.some(v=>v.id===h)
  $$('#subnav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const cur=$('#subnav a[aria-current]')||$('#nav a[aria-current]');cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});if(h)window.scrollTo(0,0);if(id==='schwach')drawWeak();if(id==='training')drawTrain();if(id!=='game'&&typeof SNK!=='undefined'&&SNK.state==='run')snkPause();if(id==='game'&&typeof gShow!=='undefined'&&$('#gsnake').hidden&&$('#gmine').hidden)gShow(null);if(id==='dev')devOpen()}
 addEventListener('hashchange',route);
-['an','def','ppf','steuer','ext','gueter','shifter'].forEach(id=>{const sec=$('#'+id),hs=[...sec.querySelectorAll('h3')];if(!hs.length)return;const row=document.createElement('div');row.className='jump';row.innerHTML='<span class="kbd" style="align-self:center">Springe zu:</span>'+hs.map((h,i)=>`<button data-j="${i}">${h.textContent.replace(/\s*\(.*?\)\s*$/,'').slice(0,40)}</button>`).join('');row.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)hs[+b.dataset.j].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});const tagp=sec.querySelector('h2+p');tagp.after(row)});
+
 
 /* ---------- Häufigkeit ---------- */
 const freq=[['def','Definitionen',5,'4–8 P.'],['an','Angebot & Nachfrage',5,'8 P.'],['ppf','PMK',4,'10–12 P.'],['steuer','Steuer A–F',3,'5–12 P.'],['ext','Externalitäten',3,'5–9 P.'],['gueter','Güter-Matrix',3,'5–10 P.'],['shifter','Shifter nennen',3,'4–5 P.'],['selten','Preiskontrollen',2,'5–11 P.'],['selten','Pinky & Brain, Daten, Sandel',1,'je 1×']];
@@ -1006,7 +1012,7 @@ $('#defex').innerHTML=C.filter(c=>c[4]).sort((a,b)=>b[4].split(',').length-a[4].
 const KES=['Alle','KE1','KE2','KE3','KE4','KE5','KE6'];
 function defKe(k){$$('#defke button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ke===k));$('#defall').innerHTML=C.filter(c=>k==='Alle'||c[3]===k).map(defTile).join('')}
 $('#defke').innerHTML=KES.map(k=>`<button data-ke="${k}">${k==='Alle'?'Alle ('+C.length+')':k+' ('+C.filter(c=>c[3]===k).length+')'}</button>`).join('');
-$('#defke').addEventListener('click',e=>{const b=e.target.closest('[data-ke]');if(b)defKe(b.dataset.ke)});defKe('Alle');
+$('#defke').addEventListener('click',e=>{const b=e.target.closest('[data-ke]');if(b)defKe(b.dataset.ke)});defKe('KE1');
 $('#defhide').onclick=()=>{const on=$('#defhide').getAttribute('aria-pressed')!=='true';$('#defhide').setAttribute('aria-pressed',on);$('#defhide').textContent=on?'Alle Definitionen zeigen':'Definitionen verdecken (zum Selbsttest)';$('#defhint').hidden=!on;$$('.deflist').forEach(l=>{l.classList.toggle('hide',on);l.querySelectorAll('.tile').forEach(t=>t.classList.remove('open'))})};
 $$('.deflist').forEach(l=>{l.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t&&l.classList.contains('hide'))t.classList.toggle('open')});l.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(t&&(e.key==='Enter'||e.key===' ')&&l.classList.contains('hide')){e.preventDefault();t.classList.toggle('open')}})});
 $('#defsol').innerHTML=['opp','markt','ext','pareto'].map(id=>{const c=C.find(x=>x[0]===id);return`<p><b>${c[1]}:</b> ${c[2]}</p>`}).join('');
@@ -1322,7 +1328,7 @@ function card1(sel,pre,n,mk,unit='Aufgabe'){const key='vwl-c1-'+pre;let st=LS.ge
   el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="kbd">${unit} ${st.pos+1} von ${n}</span><span class="kbd">${st.r} von ${st.c} richtig</span></div>
   <div class="trbar" style="margin:6px 0 12px"><span class="b" style="width:${st.pos/n*100}%"></span></div>
   ${a?`<p class="${a.ok?'ok':'no'}" style="font-size:20px;font-weight:700;margin:0 0 6px">${a.ok?'Richtig':'Falsch'}</p>`:''}
-  ${q.tag||isRep(st)?`<div class="kbd">${isRep(st)?REPTAG:''}${q.tag||''}</div>`:''}<p class="q" style="font-size:18px;font-weight:600">${q.text}</p>
+  ${q.tag||isRep(st)?`<div class="kbd">${isRep(st)?REPTAG:''}${q.tag||''}</div>`:''}${q.ctx?`<p style="margin:4px 0 8px"><span class="kbd">Sachverhalt:</span> ${q.ctx}</p>`:''}${q.fig?`<div class="c1f">${q.fig}</div>`:''}<p class="q" style="font-size:18px;font-weight:600">${q.text}</p>
   <div class="row">${q.opts.map((o,k)=>{let sty='';if(a){if(o===q.ans)sty='style="background:var(--mint);color:#0b2e1c;border-color:#0b2e1c;opacity:1"';else if(o===a.ch)sty='style="border-color:var(--bad);color:var(--bad);opacity:1"'}return `<button data-o="${k}" ${a?'disabled':''} ${sty}>${o}</button>`}).join('')}</div>
   ${a?`${a.ok||!q.why?'':''}<p style="margin-top:10px">${a.ok?'':'Richtig ist: <b>'+q.ans+'</b>. '}${q.why||''}</p><button class="pri" data-next>${st.pos+1<n?'Weiter':'Auswertung'}</button>`:''}`;
   const nx=el.querySelector('[data-next]');if(nx)nx.focus({preventScroll:true})}
@@ -1416,44 +1422,45 @@ const SYP=[
  ['Optimum: Q_Opt, P_Opt','Effizient wäre die Menge, bei der sozialer Wert und Kosten sich schneiden. Dort ist die Gesamtwohlfahrt inklusive der Dritten maximal: mehr Menge als im Markt.'],
  ['Wohlfahrtsverlust durch Unterproduktion','Zwischen Q_Markt und Q_Opt liegt der soziale Wert über den Kosten. Diese Einheiten würden Wohlfahrt schaffen, werden aber nicht produziert. Das Dreieck ist der Wohlfahrtsverlust: Q_Markt < Q_Opt. Das Marktgleichgewicht ist ineffizient.'],
  ['Lösung: Subvention','Eine Subvention in Höhe des externen Nutzens pro Einheit (Skript KE6: Steuern und Subventionen sollen private und soziale Kosten und Nutzen in Übereinstimmung bringen) verschiebt die Nachfrage auf die Kurve des sozialen Werts. Das neue Gleichgewicht (grüner Punkt) ist das Optimum, der Wohlfahrtsverlust verschwindet.']];
-let syM='n',SY=SYN;
-function syDraw(){$('#sydg').innerHTML=plot({ymax:10.5,body:({ln,poly,gd,pt,tx})=>{const L=(f,t,c,x='')=>`<g class="lay ${x}" data-f="${f}" data-t="${t}">${c}</g>`;
- if(syM==='p')return ''+
- L(6,6,poly([[3.5,6.5],[4.5,5.5],[3.5,4.5]],'dwl'))+
- L(0,9,ln(0,1,9.5,10.5,'s')+tx(9.9,7.9,'Angebot','end')+tx(9.9,7.3,'(Kosten)','end'))+
- L(1,9,ln(0,8,8,0,'d')+tx(9.9,1.0,'N (privater Wert)','end'))+
- L(2,6,gd(3.5,4.5)+pt(3.5,4.5)+tx(3.4,.3,'Q_Markt','end')+tx(.1,4.7,'P_Markt'))+
- L(7,9,pt(3.5,4.5)+tx(3.65,3.7,'altes GG'),'old')+
- L(3,3,ln(3.5,4.5,3.5,6.5,'ax')+tx(3.65,6.9,'externer Nutzen'))+
- L(4,6,ln(0,10,10,0,'new')+tx(7.3,3.6,'Sozialer Wert')+ln(2,6,2,8,'ax')+tx(2.15,8.5,'externer Nutzen'))+
- L(7,9,ln(0,10,10,0,'new')+tx(7.3,3.6,'N + Subvention')+ln(2,6,2,8,'ax')+tx(2.15,8.5,'Subvention'))+
- L(5,9,gd(4.5,5.5)+pt(4.5,5.5,'pt2')+tx(4.6,.3,'Q_Opt')+tx(.1,5.7,'P_Opt'));
- return ''+
- L(6,6,poly([[3.5,6.5],[4.5,7.5],[4.5,5.5]],'dwl'))+
- L(0,9,ln(0,10,10,0,'d','Nachfrage',[7.6,2.6]))+
- L(1,9,ln(0,1,9.5,10.5,'s')+tx(9.9,6.6,'Angebot','end')+tx(9.9,6.0,'(private Kosten)','end'))+
- L(2,6,gd(4.5,5.5)+pt(4.5,5.5)+tx(4.6,.3,'Q_Markt')+tx(.1,5.7,'P_Markt'))+
- L(7,9,pt(4.5,5.5)+tx(4.8,5.0,'altes GG'),'old')+
- L(3,3,ln(4.5,5.5,4.5,7.5,'ax')+tx(4.65,7.6,'externe Kosten'))+
- L(4,6,ln(0,3,7.5,10.5,'new','Soziale Kosten',[6.1,9.7])+ln(6,7,6,9,'ax')+tx(6.15,7.6,'externe Kosten'))+
- L(7,9,ln(0,3,7.5,10.5,'new','A + Pigou-Steuer',[5.9,9.7])+ln(6,7,6,9,'ax')+tx(6.15,7.6,'Steuer'))+
- L(5,9,gd(3.5,6.5)+pt(3.5,6.5,'pt2')+tx(3.4,.3,'Q_Opt','end')+tx(.1,6.7,'P_Opt'))+
- ''}});
- $$('#sydg line.d,#sydg line.s').forEach(l=>l.setAttribute('pathLength','1'));syShow(syI,true)}
-let syI=0;
-function syShow(i,force){if(i===syI&&!force)return;syI=i;$$('#sydg .lay').forEach(g=>{g.classList.toggle('off',!(i>=+g.dataset.f&&i<=+g.dataset.t));g.classList.toggle('fresh',+g.dataset.f===i&&i>0)});$$('#sydots button').forEach((d,k)=>{d.toggleAttribute('aria-current',false);if(k===i)d.setAttribute('aria-current','step');d.classList.toggle('done',k<i)});$('#sycap').textContent=`${i+1}/${SY.length} · ${SY[i][0]}`;$$('#systeps .sy-step').forEach((s,k)=>s.classList.toggle('on',k===i))}
-function syBuild(){$('#systeps').innerHTML=SY.map((s,i)=>`<div class="sy-step" data-i="${i}"><div><div class="n">Schritt ${i+1} von ${SY.length}</div><b>${s[0]}</b><p style="margin:.4em 0 0">${s[1]}</p></div></div>`).join('');
-$('#sydots').innerHTML=SY.map((s,i)=>`<button aria-label="Schritt ${i+1}: ${s[0]}" data-k="${i}">${i+1}</button>`).join('');}
-syBuild();
-$('#sydots').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(!d)return;const k=+d.dataset.k,st=$$('#systeps .sy-step')[k];const r=st.getBoundingClientRect();const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;syLock=Date.now()+(smooth?1200:100);syShow(k);window.scrollTo({top:scrollY+(r.top+r.bottom)/2-syMid(),behavior:smooth?'smooth':'auto'});setTimeout(()=>{syLock=0;syShow(k,true)},smooth?1250:120)});
-syDraw();
-let syLock=0,syRaf=0;const syMid=()=>innerWidth<=900?(Math.max(0,$('#sy .sy-fig').getBoundingClientRect().bottom)+innerHeight)/2:innerHeight/2;
-function syPick(){syRaf=0;if(Date.now()<syLock||$('#ext').hidden)return;const sr=$('#systeps').getBoundingClientRect();if(sr.bottom<0||sr.top>innerHeight)return;const mid=syMid();let best=-1,bd=1e9;$$('#systeps .sy-step').forEach((el,k)=>{const r=el.getBoundingClientRect();const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=k}});if(best>=0)syShow(best)}
-addEventListener('scroll',()=>{if(!syRaf)syRaf=requestAnimationFrame(syPick)},{passive:true});addEventListener('resize',()=>syPick());
-function sySet(m){syM=m;SY=m==='p'?SYP:SYN;$('#symn').setAttribute('aria-pressed',m==='n');$('#symp').setAttribute('aria-pressed',m==='p');syI=0;syBuild();syDraw()}
-$('#symn').onclick=()=>sySet('n');$('#symp').onclick=()=>sySet('p');
 $('#ex0').onclick=()=>exSet(false);$('#ex1').onclick=()=>exSet(true);exSet(false);
 const EXT=[['Fabrik leitet Abwässer in den Fluss, Fischer fangen weniger','n'],['Imker hält Bienen, die Obstplantagen der Nachbarn werden besser bestäubt','p'],['Feuerwerk an Silvester mit viel Feinstaub','n'],['Feuerlöscher in einer Mietwohnung (schützt auch die Nachbarn, Skript-Übung)','p'],['Autofahren in der Rushhour (mehr Stau für alle anderen)','n'],['Firma bildet Lehrlinge aus, die später zur Konkurrenz wechseln','p'],['Laubbläser am Sonntagmorgen','n'],['Hausbesitzer renoviert die Fassade, Nachbarhäuser gewinnen an Wert','p'],['Übermäßiger Antibiotika-Einsatz fördert resistente Keime','n'],['Fluglärm über einem Wohngebiet','n'],['Doping im Sport (zwingt andere nachzuziehen, Positionsexternalität)','n'],['Abgase von Kraftfahrzeugen','n'],['Impfungen','p'],['Laute Musik im Wohnblock','n'],['Restaurierte historische Gebäude','p'],['Grundlagenforschung, technologische Spillovers','p'],['Zigarettenrauch','n'],['Bellende Hunde','n'],['Bildung','p'],['Ein Nachbar legt einen blühenden Vorgarten an, den alle Spaziergänger genießen','p'],['Ein Kohlekraftwerk stößt große Mengen CO₂ aus','n'],['Eine Firma entwickelt ein Verfahren, das andere Firmen kostenlos nachahmen können','p'],['Nächtlicher Lärm einer Baustelle','n'],['Ein Landwirt düngt stark, Nitrat gelangt ins Grundwasser','n']];
+
+/* ---------- Training: Opportunitätskosten ablesen ---------- */
+const OKS=[
+ {ctx:'Eine Bäckerei kann mit ihren Öfen und Mitarbeitern pro Tag Brote und Kuchen backen.',x:'Kuchen',y:'Brote',ux:'Kuchen',uy:'Brote',ex:'ein zusätzlicher Kuchen',ey:'ein zusätzliches Brot',m:10},
+ {ctx:'Ein Land kann mit seinen Arbeitskräften Panzer oder Pullover herstellen.',x:'Panzer',y:'Pullover',ux:'Panzer',uy:'Pullover',ex:'ein zusätzlicher Panzer',ey:'ein zusätzlicher Pullover',m:100},
+ {ctx:'Du hast vor der Klausur eine Woche Zeit und teilst sie zwischen VWL und Mathe auf.',x:'Mathe-Punkte',y:'VWL-Punkte',ux:'Mathe-Punkte',uy:'VWL-Punkte',ex:'ein zusätzlicher Mathe-Punkt',ey:'ein zusätzlicher VWL-Punkt',m:2},
+ {ctx:'Eine Fabrik kann mit ihren Maschinen Smartphones oder Laptops montieren.',x:'Laptops',y:'Smartphones',ux:'Laptops',uy:'Smartphones',ex:'ein zusätzlicher Laptop',ey:'ein zusätzliches Smartphone',m:50},
+ {ctx:'Ein Bauernhof kann seine Felder für Weizen oder Mais nutzen.',x:'Mais (t)',y:'Weizen (t)',ux:'Tonnen Mais',uy:'Tonnen Weizen',ex:'eine zusätzliche Tonne Mais',ey:'eine zusätzliche Tonne Weizen',m:20},
+ {ctx:'Eine Stadt verteilt ihr Budget auf Kita-Plätze und Busverbindungen.',x:'Busverbindungen',y:'Kita-Plätze',ux:'Busverbindungen',uy:'Kita-Plätze',ex:'eine zusätzliche Busverbindung',ey:'ein zusätzlicher Kita-Platz',m:5}];
+const OKSH=[[20,19,17,14,9,0],[30,28,24,18,10,0],[25,20,15,10,5,0],[16,15,13,10,6,0]];
+const OKL='ABCDEF';
+const OKQ=Array.from({length:30},(_,k)=>({sc:k%6,sh:[0,1,3,2,1][Math.floor(k/6)],ty:k===22?4:[0,1,2,3,4,0,1,2,0,1][k%10],seg:(k*3+Math.floor(k/5))%5}));
+const okFmt=v=>Number.isInteger(v)?String(v):(Math.round(v*100)/100).toString().replace('.',',');
+function okMk(i){const o=OKQ[i];if(!o)return null;const sc=OKS[o.sc],Y=OKSH[o.sh].map(v=>v*sc.m),X=[0,1,2,3,4,5].map(v=>v*sc.m),lin=o.sh===2;
+ const ty=o.ty,g=o.seg,a=g,b=g+1,dX=X[b]-X[a],dY=Y[a]-Y[b];const P=j=>`${OKL[j]} (${X[j]} | ${Y[j]})`;
+ let text,ans,cand,why,hi=[a,b];
+ const base=`Von ${P(a)} nach ${P(b)}`;
+ if(ty===0){text=`Die Produktion bewegt sich von ${OKL[a]} nach ${OKL[b]}, also ${dX} ${sc.ux} mehr. Wie viele ${sc.uy} gibt man dafür auf?`;ans=dY;cand=[dX,Y[b],Y[a],dY/dX,dY+(Y[b]-Y[Math.min(5,b+1)]||dY*2)];
+  why=`${base}: ${Y[a]} − ${Y[b]} = ${dY} ${sc.uy} weniger. Das sind die Opportunitätskosten der ${dX} zusätzlichen ${sc.ux}.`}
+ else if(ty===1){text=`Wie viele ${sc.uy} kostet ${sc.ex} zwischen ${OKL[a]} und ${OKL[b]}?`;ans=dY/dX;cand=[dY,dX/dY,dX,dY/dX*2,dY/dX+1];
+  why=`${base}: ${dY} ${sc.uy} für ${dX} ${sc.ux}. Pro Stück gerechnet: ${dY} / ${dX} = ${okFmt(dY/dX)} ${sc.uy}.`}
+ else if(ty===2){text=`Jetzt umgekehrt: Man geht von ${OKL[b]} zurück nach ${OKL[a]}, also ${dY} ${sc.uy} mehr. Wie viele ${sc.ux} gibt man dafür auf?`;ans=dX;cand=[dY,X[a],X[b]||dX*2,dY/dX,dX*2];
+  why=`Von ${P(b)} nach ${P(a)}: ${X[b]} − ${X[a]} = ${dX} ${sc.ux} weniger. Das sind die Opportunitätskosten der ${dY} zusätzlichen ${sc.uy}.`}
+ else if(ty===3){text=`Wie viele ${sc.ux} kostet ${sc.ey} zwischen ${OKL[a]} und ${OKL[b]}?`;ans=dX/dY;cand=[dY/dX,dX,dY,dX/dY*2,1];
+  why=`${base}: ${dX} ${sc.ux} für ${dY} ${sc.uy}. Umgerechnet: ${dX} / ${dY} ${Number.isInteger(dX/dY*100)?'=':'≈'} ${okFmt(dX/dY)} ${sc.ux}. Das ist der Kehrwert von ${okFmt(dY/dX)}.`}
+ else{text=`Zwischen welchen Punkten kostet ${sc.ex} am meisten (höchste Opportunitätskosten)?`;hi=[];
+  const segs=[0,1,2,3,4].map(j=>`${OKL[j]} → ${OKL[j+1]}`);const G='Überall gleich hoch';ans=lin?G:segs[4];cand=lin?[segs[4],segs[0],segs[2]]:[segs[0],segs[2],G];
+  why=lin?`Die PMK ist eine Gerade. Jeder Schritt kostet ${dY} ${sc.uy} für ${dX} ${sc.ux}, die Opportunitätskosten sind also konstant.`:`Von E nach F gibt man ${Y[4]} ${sc.uy} für ${dX} ${sc.ux} auf, mehr als bei jedem anderen Schritt. Je mehr ${sc.ux} schon produziert werden, desto weniger geeignete Ressourcen müssen umgeschichtet werden (steigende Opportunitätskosten).`}
+ if(ty!==4){ans=okFmt(ans);cand=cand.filter(v=>v>0).map(okFmt);why+=lin?' Die PMK ist eine Gerade: Die Opportunitätskosten sind überall gleich (konstant).':' Die Kurve ist nach außen gewölbt, deshalb steigen die Opportunitätskosten eines Gutes, je mehr man davon produziert.'}
+ const r=Rng(i*7919+13);const wrong=[...new Set(cand.filter(v=>v!==ans))].slice(0,3);for(let z=1;wrong.length<3;z++){const v=okFmt(+String(ans).replace(',','.')+z);if(v!==ans&&!wrong.includes(v))wrong.push(v)}
+ const opts=[ans,...wrong].map(v=>[r(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+ const fig=plot({xmax:X[5]*1.3,ymax:Y[0]*1.12,xl:sc.x,yl:sc.y,body:({X:FX,Y:FY,gd})=>
+  `<polyline class="d" points="${X.map((x,j)=>FX(x)+','+FY(Y[j])).join(' ')}"/>`+hi.map(j=>gd(X[j],Y[j])).join('')+
+  X.map((x,j)=>`<circle cx="${FX(x)}" cy="${FY(Y[j])}" r="${hi.includes(j)?6:4}" fill="${hi.includes(j)?'var(--mintink)':'var(--ink)'}"/><text x="${FX(x)+7}" y="${FY(Y[j])-7}" font-size="12" font-weight="${hi.includes(j)?700:400}">${OKL[j]} (${x} | ${Y[j]})</text>`).join('')});
+ const plain=`${sc.ctx} PMK-Punkte (${sc.x} | ${sc.y}): ${X.map((_,j)=>P(j)).join(', ')}. ${text}`;
+ return {ctx:sc.ctx,fig,text,plain,opts,ans,why,tag:lin?'<span class="tag">lineare PMK</span>':'<span class="tag">gewölbte PMK</span>'}}
+card1('#okq','okq',OKQ.length,okMk,'Aufgabe');
 card1('#extest','ext',EXT.length,i=>({text:EXT[i][0],opts:['positiv','negativ'],ans:EXT[i][1]==='p'?'positiv':'negativ',why:EXT[i][1]==='p'?'Nutzen für unbeteiligte Dritte, der nicht im Preis enthalten ist.':'Kosten für unbeteiligte Dritte, die nicht im Preis enthalten sind.',tag:i<19?'Beispiel aus Skript KE6':'<span class="tag neu">neu</span>'}),'Beispiel');
 vf('#exvf',[
 ['Warum ist eine negative Externalität ein Marktversagen?','Die Firma berücksichtigt nur private Kosten. Der Markt teilt die Ressourcen nicht effizient zu: Es wird mehr produziert, als volkswirtschaftlich optimal ist, die Gesamtwohlfahrt wird nicht maximiert.'],
@@ -1555,10 +1562,11 @@ const EX2=[
 ['Wo liegt die Kurve der sozialen Kosten bei einer negativen Externalität?','über der Angebotskurve (private + externe Kosten)',['über der Angebotskurve (private + externe Kosten)','unter der Angebotskurve','auf der Nachfragekurve','sie ist senkrecht'],'Abstand zwischen beiden Kurven = externe Kosten.'],
 ['Welche drei öffentlichen Politikmaßnahmen zur Internalisierung wurden behandelt (HT2021)?','Gebote/Verbote, Pigou-Steuer, Zertifikate',['Gebote/Verbote, Pigou-Steuer, Zertifikate','Coase-Verhandlung, Pigou-Steuer, Subventionen für Verschmutzer','Preisobergrenze, Mindestpreis, Zertifikate','Werbung, soziale Normen, Verbote'],'Die vierte Kategorie, die Coase-Verhandlung, ist eine private Lösung und keine öffentliche Maßnahme.']
 ];
-const TOP={def:'Definitionen',an:'Angebot & Nachfrage',ppf:'PMK',pk:'PMK',inz:'Steuer',tx:'Steuer',tx2:'Steuer',ext:'Externalitäten',ex2:'Externalitäten',gq:'Güter-Matrix',mx:'Güter-Matrix',sh:'Shifter',shx:'Shifter'};
+const TOP={def:'Definitionen',an:'Angebot & Nachfrage',ppf:'PMK',okq:'PMK',pk:'PMK',inz:'Steuer',tx:'Steuer',tx2:'Steuer',ext:'Externalitäten',ex2:'Externalitäten',gq:'Güter-Matrix',mx:'Güter-Matrix',sh:'Shifter',shx:'Shifter'};
 function Q(key){const [t,a,b]=key.split(':'),i=+a;let q;
  if(t==='def'){const c=C.find(x=>x[0]===a);if(!c)return null;const o=mkOpts(c,false);q={text:`Welche Definition von „${c[1]}“ stimmt?`,opts:o.map(x=>x.t),ans:c[2],why:c[2]}}
  else if(t==='an'){const s=S[i];if(!s)return null;q={text:`Markt für ${s[0]}: ${s[1]}`,opts:ANO,ans:anAns(s),why:s[5]+(s[6]?' '+s[6]:'')}}
+ else if(t==='okq'){const o=okMk(i);if(!o)return null;q={text:o.plain,opts:o.opts,ans:o.ans,why:o.why}}
  else if(t==='ppf'){const x=PPFQ[i];if(!x)return null;q={text:x[0],opts:PPFO,ans:x[1],why:x[2]}}
  else if(t==='pk'){const x=PK[i];q={text:x[0],opts:shuffle(x[2]),ans:x[1],why:x[3],fig:i<3?'ppf':''}}
  else if(t==='inz'){const x=INZQ[i];if(!x)return null;q={text:'Wer trägt die Hauptlast? '+x[0],opts:['Käufer','Verkäufer'],ans:x[1],why:x[2]}}
@@ -1572,7 +1580,7 @@ function Q(key){const [t,a,b]=key.split(':'),i=+a;let q;
    q={text:`Welche Kurve verschiebt sich? ${x[1]}`,opts:['Nachfrage','Angebot'],ans:x[0]==='N'?'Nachfrage':'Angebot',why:`Faktor: ${x[2]}.`}}
  else if(t==='shx'){const side=a,L=side==='N'?SHN:SHA,f=L[+b];if(!f)return null;q={text:`Welcher Faktor verschiebt die ${side==='N'?'Nachfrage':'Angebots'}kurve?`,opts:shuffle([f,...shuffle(SHW[side]).slice(0,3)]),ans:f,why:`Die ${side==='N'?'Nachfrage':'Angebots'}kurve verschiebt sich bei Veränderungen ${L.join(', ')}. Der eigene Preis bewirkt nur eine Bewegung auf der Kurve.`}}
  if(!q)return null;q.key=key;q.topic=TOP[t];return q}
-const ALLKEYS=[...C.map(c=>'def:'+c[0]),...S.map((_,i)=>'an:'+i),...PPFQ.map((_,i)=>'ppf:'+i),...PK.map((_,i)=>'pk:'+i),...INZQ.map((_,i)=>'inz:'+i),...TQ.map((_,i)=>'tx:'+i),...TX2.map((_,i)=>'tx2:'+i),...EXT.map((_,i)=>'ext:'+i),...EX2.map((_,i)=>'ex2:'+i),...GQ.map((_,i)=>'gq:'+i),...MXQ.map((_,i)=>'mx:'+i),...SH.map((_,i)=>'sh:'+i),...SHN.map((_,i)=>'shx:N:'+i),...SHA.map((_,i)=>'shx:A:'+i)];
+const ALLKEYS=[...C.map(c=>'def:'+c[0]),...S.map((_,i)=>'an:'+i),...PPFQ.map((_,i)=>'ppf:'+i),...OKQ.map((_,i)=>'okq:'+i),...PK.map((_,i)=>'pk:'+i),...INZQ.map((_,i)=>'inz:'+i),...TQ.map((_,i)=>'tx:'+i),...TX2.map((_,i)=>'tx2:'+i),...EXT.map((_,i)=>'ext:'+i),...EX2.map((_,i)=>'ex2:'+i),...GQ.map((_,i)=>'gq:'+i),...MXQ.map((_,i)=>'mx:'+i),...SH.map((_,i)=>'sh:'+i),...SHN.map((_,i)=>'shx:N:'+i),...SHA.map((_,i)=>'shx:A:'+i)];
 const figHtml=f=>f==='ppf'?plot({xmax:1300,ymax:3300,xl:'PKW',yl:'PCs',body:({X,Y,pt,tx,gd})=>ppfPath(X,Y,1)+gd(700,2000)+gd(600,2200)+pt(700,2000)+tx(720,2050,'A')+pt(600,2200)+tx(500,2290,'C')+pt(600,1000)+tx(625,1040,'B')+pt(700,3000)+tx(725,3030,'D')+tx(10,2030,'2000')+tx(10,2230,'2200')+tx(705,40,'700')+tx(560,40,'600','end')}):f==='tx'?txDiagram([],true):'';
 function qHtml(q,n,pts){return `<div class="qq" data-key="${q.key}">${pts?`<span class="pts">${pts} P.</span>`:''}<p class="q">${n?n+'. ':''}${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div><div class="out"></div></div>`}
 function markQ(el,q,chosen){const ok=chosen===q.ans;el.querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.o];if(t===q.ans)b.classList.add('right');else if(t===chosen)b.classList.add('wrong')});
@@ -1616,7 +1624,7 @@ function simSubmit(){clearInterval(simT);const used=Math.round((60*60*1000-(simE
  const sum=document.createElement('div');sum.className='card';sum.style.margin='16px 0';
  sum.innerHTML=`<h2 style="margin-bottom:6px">${got} von ${tot} Punkten (${pct} %) · geschätzte Note ${note}</h2><p class="kbd">Bearbeitungszeit: ${used} Minuten${used>60?` (${used-60} ${used-61?'Minuten':'Minute'} über der Zeit)`:''}.</p>${noteHint}<p><b>${wrong.length} ${wrong.length===1?'Frage':'Fragen'}</b> falsch oder unbeantwortet. Sie sind jetzt unter „Schwächen üben“ gespeichert und verschwinden dort erst, wenn du sie richtig löst.</p><div class="bars">${Object.entries(per).map(([k,v])=>`<div class="bar"><span class="t">${k.split(': ')[1].replace(' (4 Szenarien)','').replace('Produktionsmöglichkeitenkurve','PMK').replace('Wohlfahrtsanalyse einer Steuer (Flächen A–F)','Steuer A–F')}</span><span class="track" style="background:var(--soft)"><span class="fill" style="display:block;width:${v.g/v.t*100}%"></span></span><span class="n">${v.g}/${v.t}</span></div>`).join('')}</div><div class="row" style="margin-top:14px">${wrong.length?'<button class="pri" id="simwk">Diese Fehler jetzt üben</button>':''}<button id="simagain">Neue Simulation einstellen</button></div><p class="kbd">Unten siehst du jede Frage mit Lösung.</p>`;
  const tm=$('#simrun .timer');tm.replaceWith(sum);$('#simsub2').parentElement.remove();const sw=$('#simwk');if(sw)sw.onclick=()=>{location.hash='#schwach';setTimeout(()=>wkStart(wrong),0)};$('#simagain').onclick=()=>{$('#simrun').hidden=true;$('#simrun').innerHTML='';$('#simintro').hidden=false;window.scrollTo(0,0)};window.scrollTo(0,0)}
-const noteHint=`<p class="kbd">Notenschätzer: lineare Skala, ab 50 % bestanden (4,0), dann alle 5 %-Punkte eine Stufe besser, ab 95 % 1,0. Das ist eine übliche Skala, nicht die offizielle von Prof. Binder; die kenne ich nicht. Weil du hier auswählst statt selbst zu schreiben und zu zeichnen, fällt die echte Note eher schlechter aus. Der Mathe-Teil ist nicht enthalten.</p>`;
+const noteHint=`<p class="kbd">Notenschätzer: lineare Skala, ab 50 % bestanden (4,0), dann alle 5 %-Punkte eine Stufe besser, ab 95 % 1,0. Das ist eine übliche Skala, nicht die offizielle des Lehrstuhls; die ist hier nicht bekannt. Weil du hier auswählst statt selbst zu schreiben und zu zeichnen, fällt die echte Note eher schlechter aus. Der Mathe-Teil ist nicht enthalten.</p>`;
 function simHist(){const h=SIMS.hist;$('#simhist').innerHTML=h.length?`<h3>Deine bisherigen Simulationen</h3><div class="scroll"><table class="stack"><thead><tr><th>Datum</th><th>Fragen</th><th>Punkte</th><th>Note (geschätzt)</th><th>Zeit</th></tr></thead><tbody>${h.map(x=>`<tr><td>${new Date(x.d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${x.pool==='ex'?'Altklausuren':'Großer Pool'}</td><td>${x.got}/${x.tot} (${Math.round(x.got/x.tot*100)} %)</td><td>${x.note}</td><td>${x.used} min</td></tr>`).join('')}</tbody></table></div>${noteHint}`:''}
 simHist();
 $('#simgo').onclick=simStart;
@@ -1665,14 +1673,14 @@ $('#devform').onsubmit=e=>{e.preventDefault();if(devH($('#devpw').value.trim())=
 $('#devlockbtn').onclick=()=>{sessionStorage.removeItem('vwl-dev');devOpen()};
 function devLS(){const rows=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('vwl-'))rows.push(`${k}: ${(localStorage.getItem(k)||'').length} Zeichen`)}$('#devls').innerHTML=rows.length?rows.join('<br>'):'Keine gespeicherten Daten.'}
 function devTest(){const out=[];let bad=0;const keys=ALLKEYS;keys.forEach(k=>{const q=Q(k);if(!q){out.push('✗ '+k+': keine Frage');bad++;return}if(!q.opts.includes(q.ans)){out.push('✗ '+k+': Lösung fehlt in Optionen');bad++}if(new Set(q.opts).size!==q.opts.length){out.push('✗ '+k+': doppelte Option');bad++}});
- const cnt=[['A&N (Pool)',S.length],['PMK-Wirkung',PPFQ.length],['Steuer-Flächen',TCQ.length],['Steuerlast',INZQ.length],['Externalitäten',EXT.length],['Güter',GQ.length],['Shifter',SH.length],['Karteikarten',C.length]];
+ const cnt=[['A&N (Pool)',S.length],['PMK-Wirkung',PPFQ.length],['Opportunitätskosten',OKQ.length],['Steuer-Flächen',TCQ.length],['Steuerlast',INZQ.length],['Externalitäten',EXT.length],['Güter',GQ.length],['Shifter',SH.length],['Karteikarten',C.length]];
  cnt.forEach(([n,c])=>{if(c<24){out.push(`✗ ${n}: nur ${c} Fragen`);bad++}});
  $('#devtest').innerHTML=`<b>${bad?bad+' Probleme':'Alles in Ordnung'}</b> · ${keys.length} Fragen geprüft<br>${cnt.map(([n,c])=>`${n}: ${c}`).join(' · ')}<br>${out.slice(0,60).join('<br>')}`}
 function devDemo(){const nf={};ALLKEYS.forEach(k=>{if(Math.random()<.45){const w=Math.floor(Math.random()*3),r=Math.floor(Math.random()*3);if(w+r)nf[k]={w,r}}});FS=nf;LS.set(FKEY,FS);
  const ns={};C.forEach(c=>{if(Math.random()<.6)ns[c[0]]={b:1+Math.floor(Math.random()*5)}});st=ns;LS.set(KEY,st);
  const wrong=Object.keys(nf).filter(k=>nf[k].w>nf[k].r).slice(0,12);const hist=[0,1,2].map(d=>{const tot=53,got=Math.round(tot*(.35+Math.random()*.6));return{d:Date.now()-d*86400000,got,tot,note:grade(got/tot*100),pool:d%2?'all':'ex',used:40+Math.floor(Math.random()*30)}});SIMS={hist,wrong};LS.set(SKEY,SIMS);simHist();drawBoxes();drawList();devLS()}
 function devToEnd(){const r=[];const set1=k=>{const v=LS.get(k,null);if(v&&Array.isArray(v.order)){v.pos=v.order.length-1;v.ans=null;LS.set(k,v);r.push(k)}};
- ['ppf','inz','ext','sh'].forEach(p=>set1('vwl-c1-'+p));set1(AKEY);set1(GKEY);set1(DRKEY);LS.set(PCKEY,{n:23,r:20});LS.set(TCKEY,{n:23,r:12});
+ ['ppf','inz','ext','sh','okq'].forEach(p=>set1('vwl-c1-'+p));set1(AKEY);set1(GKEY);set1(DRKEY);LS.set(PCKEY,{n:23,r:20});LS.set(TCKEY,{n:23,r:12});
  $('#devend').textContent='Gesetzt. Seite lädt neu …';setTimeout(()=>location.reload(),600)}
 $('#devbody').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const a=b.dataset.dv;
  if(a==='burn')playBurn();
@@ -1815,6 +1823,7 @@ const TRL=[
  {t:'Szenarien zuordnen',top:'Angebot & Nachfrage',href:'#an',h:'Training: Szenarien zuordnen',pre:'an',n:()=>S.length},
  {t:'Punkte im Diagramm anklicken',top:'PMK',href:'#ppf',h:'Training: Punkte im Diagramm anklicken',pre:'pc',n:()=>PCT.length,unit:'Fragetypen'},
  {t:'Welche Wirkung auf die PMK?',top:'PMK',href:'#ppf',h:'Training: Welche Wirkung auf die PMK?',pre:'ppf',n:()=>PPFQ.length},
+ {t:'Opportunitätskosten ablesen',top:'PMK',href:'#ppf',h:'Training: Opportunitätskosten ablesen',pre:'okq',n:()=>OKQ.length},
  {t:'Flächen im Diagramm anklicken',top:'Steuer',href:'#steuer',h:'Training: Flächen im Diagramm anklicken',pre:'tc',n:()=>TCQ.length},
  {t:'Wer trägt die Hauptlast der Steuer?',top:'Steuer',href:'#steuer',h:'Training: Wer trägt die Hauptlast',pre:'inz',n:()=>INZQ.length},
  {t:'Positiv oder negativ?',top:'Externalitäten',href:'#ext',h:'Training: Positiv oder negativ',pre:'ext',n:()=>EXT.length},
@@ -1840,12 +1849,132 @@ function drawTrain(){let TA=0,TS=0,TB=0,TN=0;
   return `<div class="trc"><span class="kbd">${x.top}</span><h3>${x.t}</h3>${body}<button class="go" data-tr="${i}">Zum Training</button></div>`}).join('');
  const pct=TN?Math.round(TS/TN*100):0;
  $('#trsum').innerHTML=`<b>Gesamt:</b> ${TA} von ${TN} Trainingsaufgaben bearbeitet, ${TS} sicher (${pct} %), <span style="color:var(--bad)">${TB} falsch/unsicher</span>.<div style="width:100%;margin:8px 0 4px">${trBar(TA,TS,TB,TN)}</div><span class="kbd">Grau = bearbeitet, grün = sicher, rot = falsch oder unsicher.</span>`}
-$('#trlist').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;const x=TRL[+b.dataset.tr];location.hash=x.href;if(x.h)setTimeout(()=>{const sec=$(x.href);const el=[...sec.querySelectorAll('h3,summary')].find(h=>h.textContent.startsWith(x.h));if(el){const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({block:'start'});window.scrollBy(0,-140)}},60)});
+$('#trlist').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;const x=TRL[+b.dataset.tr];location.hash=x.href;if(x.h)setTimeout(()=>{const sec=$(x.href);const el=[...sec.querySelectorAll('h3,summary')].find(h=>h.textContent.startsWith(x.h));if(el){const d=el.closest('details');if(d)d.open=true;pgOpen(el);el.scrollIntoView({block:'center'})}},60)});
 
 /* ---------- Übersicht Aufgabentypen ---------- */
 const TT={an:'61 Szenarien zuordnen, 4 Grundfälle im Diagramm',def:`${C.length} Karteikarten, Liste der Klausur-Definitionen`,ppf:'Punkte im Diagramm anklicken, 24 Fälle zur Verschiebung',steuer:'Flächen A–F im Diagramm anklicken, 24 Fälle zur Steuerlast',ext:'Diagramm, Instrumente, Coase, 24 Fälle positiv/negativ',gueter:'Matrix ausfüllen, 24 Güter einordnen',shifter:'Beide Listen aufdecken, 24 Fälle',selten:'Preiskontrollen, Pinky & Brain, Daten, Sandel'};
 const seen=new Set();$('#typtiles').innerHTML=freq.filter(f=>!seen.has(f[0])&&seen.add(f[0])).map(f=>`<a class="tile" href="#${f[0]}"><span class="n">${f[2]}/5 Klausuren · ${f[3]}</span><h3>${f[0]==='selten'?'Seltene Typen':f[1]}</h3><p class="kbd" style="margin:0">${TT[f[0]]}</p></a>`).join('');
 route();
+/* ---------- Baukasten Scroll-Animation ---------- */
+const syL=(f,t,c,x='',from='')=>`<g class="lay ${x}" data-f="${f}" data-t="${t}"${from?` style="--from:${from}"`:''}>${c}</g>`;
+function mkScw(root,modes){let m=0,cur=0,lock=0,raf=0;const q=x=>root.querySelector(x),qa=x=>[...root.querySelectorAll(x)];
+ root.innerHTML=(modes.length>1?`<div class="row" style="margin-bottom:6px">${modes.map((x,k)=>`<button data-m="${k}">${x.name}</button>`).join('')}</div>`:'')+
+  `<div class="scrolly"><div class="sy-fig"><div class="sydg"></div><p class="sy-cap" aria-live="polite"></p><div class="sy-dots"></div></div><div class="sy-steps"></div></div>`;
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const mid=()=>innerWidth<=900?(Math.max(0,q('.sy-fig').getBoundingClientRect().bottom)+innerHeight)/2:innerHeight/2;
+ function show(i,force){if(i===cur&&!force)return;cur=i;const S=modes[m].steps;qa('.lay').forEach(g=>{g.classList.toggle('off',!(i>=+g.dataset.f&&i<=+g.dataset.t));g.classList.toggle('fresh',+g.dataset.f===i&&i>0)});
+  qa('.sy-dots button').forEach((d,k)=>{k===i?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current');d.classList.toggle('done',k<i)});q('.sy-cap').textContent=`${i+1}/${S.length} · ${S[i][0]}`;qa('.sy-step').forEach((e,k)=>e.classList.toggle('on',k===i))}
+ function set(k){m=k;const S=modes[m].steps;qa('[data-m]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  q('.sy-steps').innerHTML=S.map((x,i)=>`<div class="sy-step"><div><div class="n">Schritt ${i+1} von ${S.length}</div><b>${x[0]}</b><p style="margin:.4em 0 0">${x[1]}</p></div></div>`).join('');
+  q('.sy-dots').innerHTML=S.map((x,i)=>`<button aria-label="Schritt ${i+1}: ${x[0]}" data-k="${i}">${i+1}</button>`).join('');
+  q('.sydg').innerHTML=plot(modes[m].fig);qa('.sydg line.d,.sydg line.s,.sydg path.d').forEach(l=>l.setAttribute('pathLength','1'));show(0,true);pick()}
+ function pick(){raf=0;if(Date.now()<lock||!root.offsetParent)return;const r0=q('.sy-steps').getBoundingClientRect();if(r0.bottom<0||r0.top>innerHeight)return;const c=mid();let best=0,bd=1e9;qa('.sy-step').forEach((el,k)=>{const r=el.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-c);if(d<bd){bd=d;best=k}});show(best)}
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)return set(+b.dataset.m);const d=e.target.closest('[data-k]');if(!d)return;const k=+d.dataset.k,r=qa('.sy-step')[k].getBoundingClientRect(),sm=!calm();lock=Date.now()+(sm?1200:100);show(k);window.scrollTo({top:scrollY+(r.top+r.bottom)/2-mid(),behavior:sm?'smooth':'auto'});setTimeout(()=>{lock=0;show(k,true)},sm?1250:120)});
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});addEventListener('resize',pick);set(0)}
+mkScw($('[data-scw=ext]'),[
+ {name:'Negativ (Verschmutzung)',steps:SYN,fig:{ymax:10.5,body:({ln,poly,gd,pt,tx})=>{const L=syL;return L(6,6,poly([[3.5,6.5],[4.5,7.5],[4.5,5.5]],'dwl'))+
+ L(0,9,ln(0,10,10,0,'d','Nachfrage',[7.6,2.6]))+
+ L(1,9,ln(0,1,9.5,10.5,'s')+tx(9.9,6.6,'Angebot','end')+tx(9.9,6.0,'(private Kosten)','end'))+
+ L(2,6,gd(4.5,5.5)+pt(4.5,5.5)+tx(4.6,.3,'Q_Markt')+tx(.1,5.7,'P_Markt'))+
+ L(7,9,pt(4.5,5.5)+tx(4.8,5.0,'altes GG'),'old')+
+ L(3,3,ln(4.5,5.5,4.5,7.5,'ax')+tx(4.65,7.6,'externe Kosten'))+
+ L(4,6,ln(0,3,7.5,10.5,'new','Soziale Kosten',[6.1,9.7])+ln(6,7,6,9,'ax')+tx(6.15,7.6,'externe Kosten'))+
+ L(7,9,ln(0,3,7.5,10.5,'new','A + Pigou-Steuer',[5.9,9.7])+ln(6,7,6,9,'ax')+tx(6.15,7.6,'Steuer'))+
+ L(5,9,gd(3.5,6.5)+pt(3.5,6.5,'pt2')+tx(3.4,.3,'Q_Opt','end')+tx(.1,6.7,'P_Opt'))}}},
+ {name:'Positiv (Bildung)',steps:SYP,fig:{ymax:10.5,body:({ln,poly,gd,pt,tx})=>{const L=syL;return L(6,6,poly([[3.5,6.5],[4.5,5.5],[3.5,4.5]],'dwl'))+
+ L(0,9,ln(0,1,9.5,10.5,'s')+tx(9.9,7.9,'Angebot','end')+tx(9.9,7.3,'(Kosten)','end'))+
+ L(1,9,ln(0,8,8,0,'d')+tx(9.9,1.0,'N (privater Wert)','end'))+
+ L(2,6,gd(3.5,4.5)+pt(3.5,4.5)+tx(3.4,.3,'Q_Markt','end')+tx(.1,4.7,'P_Markt'))+
+ L(7,9,pt(3.5,4.5)+tx(3.65,3.7,'altes GG'),'old')+
+ L(3,3,ln(3.5,4.5,3.5,6.5,'ax')+tx(3.65,6.9,'externer Nutzen'))+
+ L(4,6,ln(0,10,10,0,'new')+tx(7.3,3.6,'Sozialer Wert')+ln(2,6,2,8,'ax')+tx(2.15,8.5,'externer Nutzen'))+
+ L(7,9,ln(0,10,10,0,'new')+tx(7.3,3.6,'N + Subvention')+ln(2,6,2,8,'ax')+tx(2.15,8.5,'Subvention'))+
+ L(5,9,gd(4.5,5.5)+pt(4.5,5.5,'pt2')+tx(4.6,.3,'Q_Opt')+tx(.1,5.7,'P_Opt'))}}}]);
+// A&N: D p=10-q(+2), S p=q(+2)
+const anFig=k=>({body:({ln,gd,pt,tx,X,Y})=>{const L=syL,N=k==='N';
+ return L(0,9,ln(0,10,10,0,'d','N₁',N?[8.4,1.1]:[8.6,1.9]))+L(1,9,ln(0,0,10,10,'s','A₁',[8.7,8.0]))+
+ L(2,9,gd(5,5)+pt(5,5)+tx(.15,5.25,'p₁')+tx(5.1,.3,'q₁'))+
+ (N?L(4,9,ln(0,12,10,2,'new','N₂',[8.8,3.6]),'slide','translateX(-72px)')+
+   L(5,5,ln(5,5,7,5,'bar')+tx(5.15,4.35,'Nachfrageüberschuss'))+
+   L(6,9,gd(6,6)+pt(6,6,'pt2')+tx(.15,6.25,'p₂ ↑')+tx(6.1,.3,'q₂ ↑'))+L(7,7,ln(5,5,6,6,'go'))
+  :L(4,9,ln(0,2,8,10,'new','A₂',[6.6,9.2]),'slide','translateX(72px)')+
+   L(5,5,ln(3,5,5,5,'bar')+tx(5.15,4.35,'Nachfrageüberschuss'))+
+   L(6,9,gd(4,6)+pt(4,6,'pt2')+tx(.15,6.25,'p₂ ↑')+tx(3.9,.3,'q₂ ↓','end'))+L(7,7,ln(5,5,4,6,'go')))}});
+const anSteps=k=>{const N=k==='N';return[
+ ['Die Nachfragekurve','Sie fällt: Je höher der Preis, desto kleiner die nachgefragte Menge (ceteris paribus).'],
+ ['Die Angebotskurve','Sie steigt: Je höher der Preis, desto größer die angebotene Menge (ceteris paribus).'],
+ ['Gleichgewicht: p₁, q₁','Im Schnittpunkt stimmen angebotene und nachgefragte Menge überein. Das ist der Startpunkt jeder Klausuraufgabe.'],
+ N?['Ereignis: verregneter Herbst','Markt für Regenschirme. Der Wetterdienst sagt einen extrem verregneten Herbst voraus. Erste Frage: Betrifft das die Käufer oder die Anbieter? Die Käufer, über Präferenzen und Erwartungen. Es verschiebt sich also die Nachfrage.']
+  :['Ereignis: Frost in Brasilien','Markt für Kaffee. Frost zerstört einen großen Teil der Ernte. Erste Frage: Betrifft das die Käufer oder die Anbieter? Die Anbieter, über natürliche Faktoren. Es verschiebt sich also das Angebot.'],
+ N?['Die Nachfrage verschiebt sich nach rechts','Zu jedem Preis wollen die Leute mehr Regenschirme kaufen als vorher. Deshalb wandert die ganze Kurve von N₁ zu N₂. Das Angebot bleibt stehen.']
+  :['Das Angebot verschiebt sich nach links','Zu jedem Preis können die Anbieter weniger Kaffee verkaufen als vorher. Deshalb wandert die ganze Kurve von A₁ zu A₂. Die Nachfrage bleibt stehen.'],
+ ['Beim alten Preis fehlt Ware','Zum Preis p₁ wird jetzt mehr nachgefragt als angeboten: ein Nachfrageüberschuss. Der Preis steigt.'],
+ N?['Neues Gleichgewicht: p ↑, q ↑','Der Preis steigt, bis N₂ und A₁ sich schneiden. Preis und Menge sind gestiegen.']
+  :['Neues Gleichgewicht: p ↑, q ↓','Der Preis steigt, bis A₂ und N₁ sich schneiden. Der Preis ist gestiegen, die Menge gesunken.'],
+ N?['Merke für die Klausur','Verschoben hat sich nur die Nachfrage. Auf der Angebotskurve gab es bloß eine Bewegung entlang der Kurve, ausgelöst durch den höheren Preis. Bei einer Nachfrageverschiebung gehen p und q in dieselbe Richtung.']
+  :['Merke für die Klausur','Verschoben hat sich nur das Angebot. Auf der Nachfragekurve gab es bloß eine Bewegung entlang der Kurve, ausgelöst durch den höheren Preis. Bei einer Angebotsverschiebung gehen p und q in entgegengesetzte Richtungen.']]};
+mkScw($('[data-scw=an]'),[{name:'Nachfrage steigt (Regenschirme)',steps:anSteps('N'),fig:anFig('N')},{name:'Angebot sinkt (Kaffee)',steps:anSteps('A'),fig:anFig('A')}]);
+// PMK mit den Skriptzahlen A(700|2000), C(600|2200), B(300|1000)
+const pmFig=g=>({xmax:1500,ymax:3700,xl:'PKW',yl:'PCs',body:({X,Y,ln,gd,pt,tx})=>{const L=syL,c=x=>PB*Math.sqrt(1-(x/PA)**2),k=g?1.33:.75;
+ const st=(a,b)=>`<polyline class="go" fill="none" points="${X(a)},${Y(c(a))} ${X(b)},${Y(c(a))} ${X(b)},${Y(c(b))}"/>`;
+ return L(0,9,ppfPath(X,Y,1))+L(1,4,gd(700,2000)+tx(715,120,'700')+tx(15,1800,'2000'))+L(1,9,pt(700,2000)+tx(730,2060,'A'))+
+ L(4,4,gd(600,2200)+tx(585,120,'600','end')+tx(15,2290,'2200')+ln(600,2200,700,2200,'bar')+ln(700,2200,700,2000,'bar')+tx(760,2330,'+100 PKW')+tx(860,2020,'−200 PCs'))+
+ L(1,9,pt(600,2200)+tx(560,2300,'C','end'))+L(2,9,pt(300,1000)+tx(330,1040,'B'))+
+ L(3,9,pt(700,3000)+tx(730,3040,'D'))+
+ L(5,5,st(100,200)+tx(215,2800,'−37')+st(900,1000)+tx(1015,1080,'−552'))+
+ L(6,9,ppfPath(X,Y,k),'slide z',`scale(${1/k})`)}});
+const pmSteps=g=>[
+ ['Die Produktionsmöglichkeitenkurve','Ein Graph, der die verschiedenen Outputkombinationen zeigt, die einer Volkswirtschaft mit den vorhandenen Produktionsfaktoren und der gegebenen Produktionstechnik möglich sind. Hier: PKW und PCs.'],
+ ['Effizienz: A und C','Punkte auf der Kurve sind effizient. Alle Ressourcen werden genutzt. In A sind es 700 PKW und 2000 PCs.'],
+ ['Ineffizient: B','B liegt innerhalb. 300 PKW und 1000 PCs sind machbar, aber Ressourcen bleiben ungenutzt. Es ginge mehr von beidem.'],
+ ['Knappheit: D','D liegt außerhalb. Dafür reichen die vorhandenen Ressourcen nicht. Genau das heißt Knappheit.'],
+ ['Trade-off: von C nach A','100 PKW mehr kosten 200 PCs. Das sind die Opportunitätskosten: das, was man aufgibt. Pro PKW also 2 PCs.'],
+ ['Warum die Kurve gewölbt ist','Bei wenigen PKW kosten 100 weitere nur rund 37 PCs. Bei vielen PKW kosten 100 weitere rund 552 PCs, weil immer weniger geeignete Ressourcen umgeschichtet werden müssen. Die Opportunitätskosten steigen. (Beide Zahlen sind aus dieser gezeichneten Kurve berechnet, nicht aus dem Skript.)'],
+ g?['Wachstum: Verschiebung nach außen','Mehr Ressourcen oder bessere Technik: Von beiden Gütern ist mehr möglich. D war vorher unerreichbar und liegt jetzt im erreichbaren Bereich.']
+  :['Krieg oder Krise: Verschiebung nach innen','Fabriken sind zerstört, Zulieferer fallen aus: weniger Kapazität. A und C waren vorher effizient und sind jetzt nicht mehr erreichbar. Achtung: Die Musterlösung 2025 zeichnet das falsch herum.']];
+mkScw($('[data-scw=ppf]'),[{name:'mit Wachstum',steps:pmSteps(true),fig:pmFig(true)},{name:'mit Krieg / Krise',steps:pmSteps(false),fig:pmFig(false)}]);
+// Steuer A–F (gleiche Geometrie wie oben)
+mkScw($('[data-scw=steuer]'),[{name:'',steps:[
+ ['Vor der Steuer','Nachfrage und Angebot schneiden sich bei Q₁ und P₁. Dieses Gleichgewicht ist effizient: Es maximiert die Gesamtrente.'],
+ ['Konsumentenrente: A+B+C','Die Fläche unter der Nachfragekurve und über dem Preis P₁. Das ist der Vorteil der Käufer.'],
+ ['Produzentenrente: D+E+F','Die Fläche über der Angebotskurve und unter dem Preis P₁. Das ist der Vorteil der Verkäufer.'],
+ ['Der Staat führt die Steuer T ein','Die Angebotskurve verschiebt sich um T nach oben. Die gehandelte Menge sinkt von Q₁ auf Q₂.'],
+ ['Der Keil: P_K und P_V','Käufer zahlen jetzt P_K, Verkäufer behalten nur P_V. Dazwischen liegt genau die Steuer T. Beide sehen einen schlechteren Preis.'],
+ ['Den Käufern bleibt A','Die Konsumentenrente schrumpft von A+B+C auf A. Veränderung: −(B+C).'],
+ ['Den Verkäufern bleibt F','Die Produzentenrente schrumpft von D+E+F auf F. Veränderung: −(D+E).'],
+ ['Der Staat bekommt B+D','Steueraufkommen = T × Q₂. B kommt von den Käufern, D von den Verkäufern.'],
+ ['Niemand bekommt C+E','Diese Tauschgeschäfte finden nicht mehr statt. C+E ist der Nettowohlfahrtsverlust: Er geht verloren und landet auch nicht beim Staat.']],
+ fig:{xmax:8,ymax:10.5,body:({ln,poly,tx,gd,pt,X,Y})=>{const L=syL,a=(k,c)=>[...k].map(z=>poly(AR[z],c)).join('');
+  return L(1,1,a('ABC','hot'))+L(2,2,a('DEF','hot'))+L(5,5,a('A','hot'))+L(6,6,a('F','hot'))+L(7,7,a('BD','hot'))+L(8,8,a('CE','lost'))+
+  L(0,9,ln(0,10,8,2,'d','N',[7.3,2.9]))+L(0,9,ln(0,2,8,10,'s','A',[7.4,9.2]))+
+  L(0,9,gd(4,6)+pt(4,6)+tx(4.05,.3,'Q₁'))+L(0,3,tx(.1,6.15,'P₁'))+
+  L(3,9,ln(0,4,6.5,10.5,'new','A + T',[5.2,10]),'slide','translateY(51px)')+L(3,9,gd(3,7)+pt(3,7,'pt2')+tx(2.95,.3,'Q₂','end'))+
+  L(4,4,gd(3,5)+ln(3,5,3,7,'bar')+tx(.1,7.15,'P_K')+tx(.1,5.15,'P_V')+tx(3.1,7.5,'T'))+L(5,9,gd(3,5))+
+  L(1,2,Object.keys(LC).map(k=>tx(LC[k][0],LC[k][1],k)).join(''))+L(5,9,Object.keys(LC).map(k=>tx(LC[k][0],LC[k][1],k)).join(''))}}}]);
+
+/* ---------- Reiter je Aufgabentyp ---------- */
+const PG={};
+['def','an','ppf','steuer','ext','gueter','shifter'].forEach(id=>{const w=$('#'+id+' .wrap'),kids=[...w.children],start=kids.indexOf(w.querySelector('h2+p'))+1;
+ const LAB={lernen:id==='def'?'So geht die Aufgabe':'Verstehen',alt:'Aus den Altklausuren',alle:'Alle Definitionen',scroll:'Animation',ueben:'Üben',fragen:'Verständnisfragen'};
+ const kind=t=>/^Schritt für Schritt/.test(t)?'scroll':/^(Training|Übung|Übungen|Übungsaufgaben|Weitere Übungen)/.test(t)?'ueben':/^Verständnisfragen/.test(t)?'fragen':/^Die Definitionen aus/.test(t)?'alt':/^Alle Definitionen/.test(t)?'alle':'lernen';
+ const items=[];let cur={k:'lernen',n:[]};items.push(cur);const head=[];
+ kids.slice(start).forEach(n=>{if(id==='def'&&(n.querySelector('#defhide')||n.id==='defhint')){head.push(n);return}
+  const h=n.matches('h3')?n:n.id==='drwrap'?n.querySelector('h3'):null;if(h){const t=h.textContent.trim();cur={k:kind(t),t,n:[],off:n.id==='drwrap'&&!DRAG_ON};items.push(cur)}cur.n.push(n)});
+ const bar=document.createElement('div');bar.className='pgt';bar.setAttribute('role','tablist');kids[start-1].after(bar);let last=bar;head.forEach(n=>{last.after(n);last=n});
+ const g=PG[id]={bar,p:{},it:{}};
+ Object.keys(LAB).forEach(k=>{const L=items.filter(x=>x.k===k&&x.n.length);if(!L.length)return;if(k==='ueben')L.sort((a,b)=>/^Training/.test(b.t)-/^Training/.test(a.t));
+  const p=document.createElement('div');p.className='pgp';p.setAttribute('role','tabpanel');last.after(p);last=p;g.p[k]=p;g.it[k]=[];
+  const chips=k==='ueben'&&L.filter(x=>!x.off).length>1;let c;if(chips){c=document.createElement('div');c.className='pgc';p.append(c)}
+  L.forEach(x=>{const d=document.createElement('div');d.className='pgi';d.append(...x.n);p.append(d);if(x.off){d.hidden=true;return}const i=g.it[k].push(d)-1;
+   if(chips){const b=document.createElement('button');b.textContent=x.t.replace(/^Training: /,'').replace(/\s*\(.*?\)/g,'').replace(/\s*neu$/,'').replace(/\?$/,'');b.dataset.i=i;c.append(b)}});
+  if(chips)c.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pgItem(id,k,+b.dataset.i)});
+  const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.t=k;b.textContent=LAB[k];bar.append(b);if(chips)pgItem(id,k,0)});
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)pgSet(id,b.dataset.t,true)});pgSet(id,'lernen')});
+function pgItem(id,k,i){PG[id].it[k].forEach((d,j)=>d.hidden=j!==i);[...PG[id].p[k].querySelectorAll(':scope>.pgc button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function pgSet(id,k,user){const g=PG[id];Object.keys(g.p).forEach(x=>g.p[x].hidden=x!==k);g.bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
+ if(id==='def')$('#defhide').parentElement.hidden=k==='lernen'||k==='ueben';if(user)dispatchEvent(new Event('scroll'))}
+function pgOpen(el){for(const id in PG)for(const k in PG[id].it){const i=PG[id].it[k].findIndex(d=>d.contains(el));if(i>=0){pgSet(id,k);if(k==='ueben'&&PG[id].it[k].length>1)pgItem(id,k,i)}}}
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fset,#fmode,#simpool,#simfb').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
