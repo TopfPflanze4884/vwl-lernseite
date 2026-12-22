@@ -353,17 +353,22 @@ body.tour #dvbtn{display:none}body.tour main{padding-bottom:300px}
 @media(max-width:600px){#tour{bottom:8px;padding:14px 16px}#tour p{font-size:15.5px}#tour h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){#licht{transition:none}}
 #trgame button{align-self:flex-start;margin-top:auto}
+/* Punktekreis beim Seitenwechsel */
+#lade{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding-bottom:12vh;animation:ladeweg .15s .85s ease-in both}
+#lade svg{width:72px;height:72px;animation:drehe 1s linear infinite}#lade circle{fill:var(--ink)}
+@keyframes drehe{to{transform:rotate(1turn)}}@keyframes ladeweg{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#lade svg{animation:none}}
 /* Seitenwechsel im Rundgang */
-#vorhang{position:fixed;left:0;right:0;bottom:0;z-index:47;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;padding:0 20px 160px;transform:translateX(100%);visibility:hidden}
+#vorhang{position:fixed;left:0;right:0;bottom:0;z-index:47;background:rgba(16,17,20,.3);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#fff;display:grid;place-items:center;text-align:center;padding:0 20px 160px;transform:translateX(100%);visibility:hidden}
 #vorhang.rein{visibility:visible;transform:none;transition:transform .32s cubic-bezier(.3,0,.2,1)}
 #vorhang.raus{visibility:hidden;transform:translateX(-100%);transition:transform .32s cubic-bezier(.3,0,.2,1),visibility 0s .32s}
-#vorhang span{display:block;font-size:17px;opacity:.75;margin-bottom:8px}#vorhang b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,6vw,60px);line-height:1.1}#vorhang i{display:block;font-style:normal;font-size:20px;margin-top:12px}
+#vorhang span{display:block;font-size:17px;margin-bottom:8px}#vorhang b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,6vw,60px);line-height:1.1}#vorhang i{display:block;font-style:normal;font-size:20px;margin-top:12px}
 @keyframes ring{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}}
 body.wechsel :is(#nav,#subnav) a[aria-current]{animation:ring .55s 2;border-radius:12px}
 #vorhang svg{width:150px;height:96px;margin:0 auto 18px;display:block;overflow:visible}#vorhang svg *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 #vorhang .ln1{stroke-dasharray:180;animation:lade1 .7s .25s ease-out both}#vorhang .ln2{stroke-dasharray:180;animation:lade1 .7s .55s ease-out both}#vorhang svg .pkt{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:punkt .35s 1.15s both}
 @keyframes lade1{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}
-#vorhang .lad{height:6px;width:min(300px,70vw);margin:26px auto 0;border-radius:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}#vorhang .lad::after{content:"";display:block;height:100%;background:var(--bg);transform-origin:left;animation:lade2 1.45s .2s cubic-bezier(.4,.1,.3,1) both}
+#vorhang .lad{height:6px;width:min(300px,70vw);margin:26px auto 0;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}#vorhang .lad::after{content:"";display:block;height:100%;background:#fff;transform-origin:left;animation:lade2 1.45s .2s cubic-bezier(.4,.1,.3,1) both}
 @keyframes lade2{from{transform:scaleX(0)}}
 #tour .ort{font-size:14px;color:var(--mute);margin:0 0 4px}#tour .ort b{color:var(--ink)}
 @media(max-width:600px){#vorhang{padding-bottom:300px}}
@@ -1032,9 +1037,14 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const views=$$('section[data-view]');
 const TYP=['typen','an','def','ppf','steuer','ext','gueter','shifter','selten'];
 const GRP={karten:'lernen',training:'ueben',schwach:'ueben',game:'ueben',sim:'sim',fortschritt:'fort'};TYP.forEach(t=>GRP[t]='lernen');
-function route(){const h=location.hash.slice(1);const id=views.some(v=>v.id===h)?h:'start';views.forEach(v=>v.hidden=v.id!==id);
+function route(){const h=location.hash.slice(1);const id=views.some(v=>v.id===h)?h:'start';views.forEach(v=>v.hidden=v.id!==id);if(route.alt&&route.alt!==id&&!(route.alt==='dev'&&id==='game'))ladeKreis(id);route.alt=id;
  const t0=$('#'+id+' .pgt [data-t=lernen]');if(t0)t0.click();navSync();
  if(h)window.scrollTo(0,0);if(id==='schwach')drawWeak();if(id==='training')drawTrain();if(id==='fortschritt')drawFort();if(id!=='game'&&typeof SNK!=='undefined'&&SNK.state==='run')snkPause();if(id==='game'&&typeof gShow!=='undefined'&&$('#gsnake').hidden&&$('#gmine').hidden)gShow(null);if(id==='dev')devOpen()}
+// Punktekreis: eine Sekunde lang sichtbar, damit der Seitenwechsel auffällt. Der Rundgang hat seinen eigenen Übergang
+function ladeKreis(id){const alt=$('#lade');if(alt)alt.remove();if(document.body.classList.contains('tour'))return;
+ const d=document.createElement('div');d.id='lade';d.setAttribute('role','status');d.setAttribute('aria-label','Seite wird geladen');
+ d.innerHTML='<svg viewBox="0 0 72 72" aria-hidden="true">'+Array.from({length:8},(_,k)=>{const w=k*Math.PI/4;return`<circle cx="${(36+26*Math.cos(w)).toFixed(1)}" cy="${(36+26*Math.sin(w)).toFixed(1)}" r="${(2.6+k*.42).toFixed(2)}" opacity="${(.15+k*.12).toFixed(2)}"/>`}).join('')+'</svg>';
+ document.body.append(d);const top=()=>{if(d.isConnected){d.style.top=Math.max(0,$('header.top').getBoundingClientRect().bottom)+'px';requestAnimationFrame(top)}};top();setTimeout(()=>d.remove(),1000)}
 // Navigation und Trainingsansicht: Im Reiter „Üben“ steht nur noch die Aufgabe auf dem Bildschirm
 function navSync(){const v=views.find(x=>!x.hidden),id=v.id,fok=!!v.querySelector('.pgt [data-t=ueben][aria-selected=true]'),g=fok?'ueben':GRP[id];
  document.body.classList.toggle('fokus',fok);const set=(a,on)=>on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
