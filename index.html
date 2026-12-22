@@ -293,6 +293,60 @@ svg.dg text.sm2{font-size:12px;font-weight:400}svg.dg text.sm2.b{font-weight:700
 .fld{display:inline-flex;align-items:center;gap:8px;max-width:100%}.fld select{min-width:0}
 h1,h2,h3{hyphens:manual!important}
 @media(max-width:600px){.fit table{font-size:14px}.fit th,.fit td{padding:9px 3px}.fld{width:100%}.fld .kbd{width:52px;flex:none}.fld select{flex:1}}
+/* ---------- Bewegte Diagramme (Ausnahme von der 200-ms-Regel) ---------- */
+@keyframes zeichne{from{stroke-dasharray:640;stroke-dashoffset:640}to{stroke-dasharray:640;stroke-dashoffset:0}}
+@keyframes schiebe{from{transform:var(--from)}}
+@keyframes wandere{from{transform:translate(var(--dx),var(--dy))}}
+@keyframes blende{from{opacity:0}}
+@keyframes wische{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0)}}
+@keyframes punkt{from{transform:scale(0)}70%{transform:scale(1.35)}}
+.sydg .lay.slide{transition:opacity .2s,transform .9s cubic-bezier(.35,0,.2,1)}
+.fresh:not(.slide) line:is(.d,.s,.v,.k,.ax):not(.sh),.fresh:not(.slide) path.k,.fresh :is(.bar,.go){animation:zeichne .8s ease-out both}
+.fresh polygon{animation:wische .7s ease-out both}.fresh .guide,.fresh text{animation:blende .4s .3s ease-out both}.fresh.slide text{animation:none}
+.fresh .pt:not(.trav){transform-box:fill-box;transform-origin:center;animation:punkt .35s ease-out both}
+.fresh .trav,.anim .trav{animation:wandere .9s .1s cubic-bezier(.35,0,.2,1) both}.fresh:has(.trav) :is(.guide,text){animation-delay:.9s}
+.anim .mvl{animation:schiebe .9s cubic-bezier(.35,0,.2,1) both}.mvl.z{transform-origin:46px 284px}.anim .mvt{animation:blende .3s .95s both}
+.anim polygon{animation:wische .6s .8s ease-out both}
+#serie{position:fixed;top:76px;left:50%;translate:-50% 0;z-index:40;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ok);border-radius:12px;padding:10px 16px;font-weight:600;white-space:nowrap;pointer-events:none;animation:blende .2s both}
+#serie svg{width:56px;height:32px}#serie path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;animation:zeichne 1.4s ease-out both}
+/* ---------- Dev-Knopf ---------- */
+.devtab{display:none!important}
+#dvbtn{min-height:44px;min-width:44px;padding:0 10px;margin:8px 0 0 -10px;border:0;background:none;color:var(--mute);font-size:13px;font-weight:400}#dvbtn:hover{text-decoration:underline}#dvbtn.an{color:var(--ink);font-weight:600}
+@media(min-width:1240px){#dvbtn{position:fixed;left:14px;bottom:10px;margin:0;z-index:30}}
+#dvpan{position:fixed;left:14px;bottom:60px;z-index:45;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 90px);overflow:auto;background:var(--card);border:1px solid var(--mute);border-radius:12px;padding:14px 16px 16px;animation:blende .15s both}
+#dvpan h3{font-size:14px;margin:14px 0 8px;color:var(--mute);font-family:inherit;font-weight:500}#dvpan .kopf{display:flex;justify-content:space-between;align-items:center;font-weight:600}#dvpan .kopf button{border:0;background:none;font-size:20px;min-width:44px}
+#dvpan .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#dvpan .g button{font-size:14px;padding:6px 8px;justify-content:center;text-align:center}#dvpan p{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.45}
+button.xr{outline:2px dashed var(--mute);outline-offset:2px}
+/* Effekte */
+#fx{position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none}#fx.klick{pointer-events:auto}
+#fx .geld{position:absolute;top:-60px;display:grid;place-items:center;border:1px solid var(--mute);background:var(--card);color:var(--ink);font-weight:700}
+#fx .muenze{width:34px;height:34px;border-radius:50%}#fx .schein{width:64px;height:32px;border-radius:4px;font-size:13px}
+#fx .tafel{position:absolute;left:50%;top:84px;translate:-50% 0;background:var(--card);color:var(--ink);border:1px solid var(--mute);border-radius:12px;padding:12px 18px;font-weight:600;text-align:center;max-width:calc(100vw - 32px);width:max-content;font-variant-numeric:tabular-nums}
+#fx.dunkel{background:radial-gradient(circle 130px at var(--mx,50%) var(--my,50%),transparent 0 70%,rgba(8,9,11,.97) 100%)}
+#fx .buehne{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+#fx .box{position:relative;width:min(520px,92vw);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+#fx .box p{margin:8px 0 0}#fx .hand{font-size:64px;line-height:1;transform-box:fill-box}
+#blase{width:var(--g,70px);height:var(--g,70px);border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;margin:auto;font-weight:700;transition:width .2s,height .2s;font-variant-numeric:tabular-nums}
+@keyframes beben{0%,100%{transform:none}20%{transform:translate(-7px,3px) rotate(-.4deg)}40%{transform:translate(6px,-4px) rotate(.4deg)}60%{transform:translate(-5px,-2px)}80%{transform:translate(4px,3px)}}
+body.beben main{animation:beben .22s 7}
+@keyframes wipp{0%,100%{transform:none}25%{transform:translateX(-16px)}75%{transform:translateX(16px)}}
+@keyframes wipp2{0%,100%{transform:none}25%{transform:translateY(-14px)}75%{transform:translateY(14px)}}
+body.tanz svg.dg line:is(.d,.v){animation:wipp .6s infinite ease-in-out}body.tanz svg.dg line.s{animation:wipp2 .6s infinite ease-in-out}body.tanz svg.dg .pt{animation:wipp .3s infinite ease-in-out}
+@media(prefers-reduced-motion:reduce){.lay *,.anim *,#serie *,body.beben main,body.tanz svg.dg *{animation:none!important}}
+/* ---------- Präsentation ---------- */
+#licht{position:fixed;z-index:46;border-radius:14px;outline:2px solid var(--ink);box-shadow:0 0 0 200vmax rgba(10,11,13,.58);pointer-events:none;transition:left .35s,top .35s,width .35s,height .35s}
+#licht.aus{outline:0}
+#tour{position:fixed;z-index:48;left:50%;bottom:20px;translate:-50% 0;width:min(680px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--mute);border-radius:12px;padding:18px 22px;max-height:60dvh;overflow:auto}
+#tour h3{margin:0 0 6px;font-size:21px}#tour p{margin:0 0 10px;font-size:17px;line-height:1.5}#tour .leiste{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}#tour .leiste .sp{flex:1}
+#tour .bal{height:3px;background:var(--line);border-radius:2px;margin:0 0 12px}#tour .bal i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:width .2s}
+#tour .leise{border-color:transparent;background:none;color:var(--mute);padding-inline:8px}
+#tour.mitte{bottom:50%;translate:-50% 50%}
+body.tour #dvbtn{display:none}body.tour main{padding-bottom:300px}
+#dvpan .gross{width:100%;justify-content:center;margin-top:4px}
+@media(min-width:900px){#tour:not(.mitte){width:min(1160px,calc(100vw - 32px));bottom:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:center;padding:14px 22px}#tour:not(.mitte) .bal{grid-column:1/-1}#tour:not(.mitte) p{font-size:16px;margin:0;max-width:92ch}#tour:not(.mitte) .leiste{margin:0;width:270px;justify-content:flex-end;gap:6px 10px}#tour:not(.mitte) .leiste .sp{display:none}#tour:not(.mitte) .leise{order:5}}
+@media(max-width:600px){#tour{bottom:8px;padding:14px 16px}#tour p{font-size:15.5px}#tour h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#licht{transition:none}}
+#trgame button{align-self:flex-start;margin-top:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -300,7 +354,7 @@ h1,h2,h3{hyphens:manual!important}
 <header class="top"><div class="wrap"><div class="hbar"><a class="brand" href="#start" aria-label="VWL-Klausur trainieren, Startseite"><b>VWL-Klausur trainieren</b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a><nav class="scroll" id="nav" aria-label="Bereiche">
 <a href="#karten" data-g="lernen">Lernen</a><a href="#training" data-g="ueben">Üben</a><a href="#sim" data-g="sim">Simulation</a><a href="#fortschritt" data-g="fort">Fortschritt</a>
 </nav></div><nav class="scroll sub" id="subnav" aria-label="Unterbereiche" hidden>
-<a href="#karten" data-g="lernen">Karteikarten</a><a href="#typen" data-g="lernen">Aufgabentypen</a><a href="#def" data-g="lernen">Definitionen</a><a href="#an" data-g="lernen">Angebot &amp; Nachfrage</a><a href="#ppf" data-g="lernen">PMK</a><a href="#steuer" data-g="lernen">Steuer A–F</a><a href="#ext" data-g="lernen">Externalitäten</a><a href="#gueter" data-g="lernen">Güter-Matrix</a><a href="#shifter" data-g="lernen">Shifter</a><a href="#selten" data-g="lernen">Seltene Typen</a><a href="#training" data-g="ueben">Trainings</a><a href="#schwach" data-g="ueben">Schwächen üben</a>
+<a href="#karten" data-g="lernen">Karteikarten</a><a href="#typen" data-g="lernen">Aufgabentypen</a><a href="#def" data-g="lernen">Definitionen</a><a href="#an" data-g="lernen">Angebot &amp; Nachfrage</a><a href="#ppf" data-g="lernen">PMK</a><a href="#steuer" data-g="lernen">Steuer A–F</a><a href="#ext" data-g="lernen">Externalitäten</a><a href="#gueter" data-g="lernen">Güter-Matrix</a><a href="#shifter" data-g="lernen">Shifter</a><a href="#selten" data-g="lernen">Seltene Typen</a><a href="#training" data-g="ueben">Trainings</a><a href="#schwach" data-g="ueben">Schwächen üben</a><a href="#game" data-g="ueben">Minigames</a>
 </nav></div><div id="topbar" hidden><span></span></div></header>
 
 <main>
@@ -418,7 +472,7 @@ h1,h2,h3{hyphens:manual!important}
  <h2>Trainings</h2>
  <p>Alle Trainings der Seite an einem Ort, mit deinem Fortschritt. <b>Bearbeitet</b> = Aufgaben, die du mindestens einmal beantwortet hast. <b>Sicher</b> = öfter richtig als falsch. Gespeichert in diesem Browser.</p>
  <div id="trsum" class="note" style="display:block"></div>
- <div id="trlist" class="trgrid"></div>
+ <div id="trlist" class="trgrid"></div><h3>Minigames</h3><div id="trgame" class="trgrid"><div class="trc"><span class="kbd">Alle Themen</span><h3>Snake x VWL</h3><p class="kbd" style="margin:0">Jeder Apfel ist eine Frage. Richtig: wachsen.</p><button data-gm="snake">Spielen</button></div><div class="trc"><span class="kbd">Alle Themen</span><h3>Minesweeper x VWL</h3><p class="kbd" style="margin:0">Mine erwischt? Frage richtig: entschärft. Falsch: Boom.</p><button data-gm="mine">Spielen</button></div></div>
  <div class="row" style="margin-top:24px"><button data-allreset style="border-color:var(--bad);color:var(--bad)">Alles zurücksetzen</button><span class="kbd" style="flex:1 1 300px;max-width:70ch">Vorsicht: Löscht deinen gesamten Lernstand (Karteikarten-Fächer, Fehlerstatistik, Simulationsverlauf, alle Trainings) in diesem Browser. Das lässt sich nicht rückgängig machen.</span></div>
 </div></section>
 
@@ -882,7 +936,7 @@ h1,h2,h3{hyphens:manual!important}
  <div id="devbody" hidden>
   <div class="row" style="justify-content:space-between"><p class="kbd" style="margin:0">Entsperrt bis zum Schließen des Tabs.</p><button id="devlockbtn">Wieder sperren</button></div>
   <div class="trgrid">
-   <div class="trc"><h3>Animationen</h3><p class="kbd">Nur ansehen, es wird nichts gelöscht.</p><div class="row"><button data-dv="burn">Reset-Animation</button><button data-dv="yayhi">Abschluss ≥ 90 %</button><button data-dv="yaymid">Abschluss 60–89 %</button><button data-dv="yaylo">Abschluss &lt; 60 %</button></div></div>
+   <div class="trc"><h3>Präsentation</h3><p class="kbd">Geführter Rundgang für Prof. Binder. Dein Lernstand ist dabei nicht zu sehen und bleibt unverändert.</p><div class="row"><button data-tour class="pri">Rundgang starten</button></div></div><div class="trc"><h3>Animationen</h3><p class="kbd">Nur ansehen, es wird nichts gelöscht.</p><div class="row"><button data-dv="burn">Reset-Animation</button><button data-dv="yayhi">Abschluss ≥ 90 %</button><button data-dv="yaymid">Abschluss 60–89 %</button><button data-dv="yaylo">Abschluss &lt; 60 %</button></div></div>
    <div class="trc"><h3>Passwort-Computer</h3><p class="kbd">Zeigt den alten Computer mit jeder Sorte Antwort, ohne dich auszusperren.</p><div class="row"><button data-dv="nope0">Falsches Passwort</button><button data-dv="nope1">Zweimal dasselbe</button><button data-dv="nope2">Knapp daneben</button><button data-dv="nope3">Großschreibung</button><button data-dv="nope4">„Challenger“</button></div><div id="devnope2" class="devnope" hidden></div></div>
    <div class="trc"><h3>Rundenende testen</h3><p class="kbd">Setzt alle Trainings auf die letzte Frage. Eine Frage beantworten, Weiter klicken, dann kommen Auswertung und Animation.</p><div class="row"><button data-dv="toend">Alle Trainings auf Frage 24</button></div><div id="devend" class="kbd"></div></div>
    <div class="trc"><h3>Klausursimulation</h3><p class="kbd">Startet eine Simulation und manipuliert sie: Timer, Knopf „Aufgeben“ oder „Abgeben“, Notenschätzer, Speichern der Fehler.</p><div class="row"><button data-dv="simstart">Simulation starten</button><button data-dv="sim31">Timer auf 31:00</button><button data-dv="sim29">Timer auf 29:00</button><button data-dv="sim0">Timer auf 00:05 (ins Minus)</button><button data-dv="simfill">Alles zufällig ankreuzen</button><button data-dv="simright">Alles richtig ankreuzen</button><button data-dv="simsubmit">Abgeben</button></div></div>
@@ -936,20 +990,26 @@ h1,h2,h3{hyphens:manual!important}
 </div></section>
 </main>
 
-<footer><div class="wrap"><nav class="fl" id="fnav" aria-label="Weitere Bereiche"><a href="#fehler">Anmerkungen</a><a href="#info">Über die Seite</a><a href="#game">Minigames</a><a href="#dev" class="devtab" hidden>Dev</a></nav>Quellen: Skripte „Einführung in die VWL“ KE1–6 (2026) und Musterlösungen HT2021–HT2025. Inoffizielle Lernhilfe. Aufgaben mit „neu“ sind selbst erstellt.</div></footer>
+<footer><div class="wrap"><nav class="fl" id="fnav" aria-label="Weitere Bereiche"><a href="#fehler">Anmerkungen</a><a href="#info">Über die Seite</a><a href="#dev" class="devtab" hidden>Dev</a></nav>Quellen: Skripte „Einführung in die VWL“ KE1–6 (2026) und Musterlösungen HT2021–HT2025. Inoffizielle Lernhilfe. Aufgaben mit „neu“ sind selbst erstellt.<div><button id="dvbtn" aria-expanded="false" aria-controls="dvpan">Dev</button></div></div></footer>
+<div id="dvpan" role="dialog" aria-label="Dev-Werkzeuge" hidden><div class="kopf"><span>Dev</span><button data-dx="zu" aria-label="Schließen">×</button></div>
+ <button data-tour class="pri gross">Präsentation für Prof. Binder</button><p>Geführter Rundgang, etwa drei Minuten. Dein Lernstand ist dabei nicht zu sehen und bleibt unverändert.</p>
+ <h3>Werkzeuge</h3><div class="g"><button data-dx="xr">Röntgenblick</button><button data-dx="ap">Autopilot</button><button data-dx="nosave">Testmodus</button><button data-dx="zeit">Zeitlupe</button><button data-dx="zufall">Zufallstraining</button><button data-dx="alles">Alle Funktionen</button></div>
+ <p>Röntgenblick umrandet die richtige Antwort. Autopilot löst ein Training allein, ohne zu speichern. Im Testmodus wird nichts gespeichert. Esc stoppt.</p>
+ <h3>Effekte</h3><div class="g"><button data-dx="hand">Unsichtbare Hand</button><button data-dx="blase">Spekulationsblase</button><button data-dx="inflation">Inflation</button><button data-dx="geld">Geldregen</button><button data-dx="schwarz">Schwarzmarkt</button><button data-dx="beben">Exogener Schock</button><button data-dx="tanz">Kurventanz</button></div></div>
 
 <div id="dlg" class="dlg" hidden><div class="card"><p id="dlgt"></p><div class="row"><button id="dlgy" class="pri">Ja, zurücksetzen</button><button id="dlgn">Abbrechen</button></div></div></div>
 
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const flagge=k=>{try{return sessionStorage.getItem('vwl-'+k)==='1'&&sessionStorage.getItem('vwl-dev')==='1'}catch(e){return false}},XR=flagge('xr'),GAST=flagge('gast'),NOSAVE=GAST||flagge('nosave');
+const LS={get(k,d){if(GAST)return d;try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(NOSAVE)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- Routing ---------- */
 const views=$$('section[data-view]');
 const TYP=['typen','an','def','ppf','steuer','ext','gueter','shifter','selten'];
-const GRP={karten:'lernen',training:'ueben',schwach:'ueben',sim:'sim',fortschritt:'fort'};TYP.forEach(t=>GRP[t]='lernen');
+const GRP={karten:'lernen',training:'ueben',schwach:'ueben',game:'ueben',sim:'sim',fortschritt:'fort'};TYP.forEach(t=>GRP[t]='lernen');
 function route(){const h=location.hash.slice(1);const id=views.some(v=>v.id===h)?h:'start';views.forEach(v=>v.hidden=v.id!==id);
  const t0=$('#'+id+' .pgt [data-t=lernen]');if(t0)t0.click();navSync();
  if(h)window.scrollTo(0,0);if(id==='schwach')drawWeak();if(id==='training')drawTrain();if(id==='fortschritt')drawFort();if(id!=='game'&&typeof SNK!=='undefined'&&SNK.state==='run')snkPause();if(id==='game'&&typeof gShow!=='undefined'&&$('#gsnake').hidden&&$('#gmine').hidden)gShow(null);if(id==='dev')devOpen()}
@@ -975,7 +1035,7 @@ const vf=(sel,list)=>{$(sel).innerHTML=list.map(([q,a])=>`<details><summary>${q}
 
 /* ---------- Fehlerstatistik (für Schwächen-Modus) ---------- */
 const FKEY='vwl-fehler-v1';let FS=LS.get(FKEY,{});
-function log(k,ok){const e=FS[k]||{w:0,r:0};ok?e.r++:e.w++;FS[k]=e;LS.set(FKEY,FS);if(ok&&typeof SIMS!=='undefined'&&SIMS.wrong.includes(k)){SIMS.wrong=SIMS.wrong.filter(x=>x!==k);LS.set(SKEY,SIMS)}}
+function log(k,ok){serie(ok);const e=FS[k]||{w:0,r:0};ok?e.r++:e.w++;FS[k]=e;LS.set(FKEY,FS);if(ok&&typeof SIMS!=='undefined'&&SIMS.wrong.includes(k)){SIMS.wrong=SIMS.wrong.filter(x=>x!==k);LS.set(SKEY,SIMS)}}
 const SKEY='vwl-sim-v1';let SIMS=LS.get(SKEY,{hist:[],wrong:[]});
 const GSTEP=[[95,'1,0'],[90,'1,3'],[85,'1,7'],[80,'2,0'],[75,'2,3'],[70,'2,7'],[65,'3,0'],[60,'3,3'],[55,'3,7'],[50,'4,0'],[0,'5,0']];
 const grade=p=>GSTEP.find(g=>p>=g[0])[1];
@@ -1170,7 +1230,7 @@ function showCard(){revealed=false;answered=false;cur=queue[0];
  if(mode==='flip'){fcard.innerHTML=head()+`<div class="term">${cur[1]}</div><p class="kbd">Beantworte im Kopf, dann aufdecken.</p><div class="row"><button class="pri" id="rev">Aufdecken</button></div>`;$('#rev').onclick=reveal;return}
  const rev=mode==='mcr';opts=mkOpts(cur,rev);
  fcard.innerHTML=head()+(rev?`<p class="kbd">Welcher Begriff passt?</p><div class="sol" style="background:var(--soft)">${cur[2]}</div>`:`<div class="term">${cur[1]}</div><p class="kbd">Welche Definition stimmt?</p>`)+
-  `<div class="mc">${opts.map((o,i)=>`<button data-o="${i}"><span class="kbd">${i+1}</span> ${o.t}</button>`).join('')}</div><div id="mcout"></div>`;
+  `<div class="mc">${opts.map((o,i)=>`<button data-o="${i}"${XR&&o.ok?' class="xr"':''}><span class="kbd">${i+1}</span> ${o.t}</button>`).join('')}</div><div id="mcout"></div>`;
  fcard.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pick(+b.dataset.o))}
 function pick(i){if(answered)return;answered=true;const ok=opts[i].ok;
  fcard.querySelectorAll('[data-o]').forEach((b,k)=>{b.disabled=true;if(opts[k].ok)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
@@ -1234,19 +1294,21 @@ function plot({xmax=10,ymax=10,xl='Menge q',yl='Preis p',w=420,h=320,body}){
  <path class="ax" d="M${L},${T} V${h-B} H${w-R}"/><text class="axl" x="${w-R}" y="${h-4}" text-anchor="end">${xl}</text><text class="axl" x="6" y="12">${yl}</text>
  ${body({X,Y,ln,pt,gd,tx,lb,poly})}</svg>`}
 
+const trv=(X,Y,a,b,c,d)=>`<circle class="pt trav" cx="${X(c)}" cy="${Y(d)}" r="5.5" style="--dx:${X(a)-X(c)}px;--dy:${Y(b)-Y(d)}px"/>`;
+const mvl=(from,c,k='')=>`<g class="mvl ${k}" style="--from:${from}">${c}</g>`,mvt=c=>`<g class="mvt">${c}</g>`;
 /* ---------- A&N Grundfälle ---------- */
 // D: p = 10 - q + d ; S: p = q - s
 function anDiagram(d=0,s=0){const eq=(d,s)=>{const q=(10+d+s)/2;return[q,q-s]};const [q1,p1]=eq(0,0),[q2,p2]=eq(d,s);
- return plot({body:({ln,pt,gd,tx})=>
+ return plot({body:({ln,pt,gd,tx,X,Y})=>
   ln(0,10,10,0,'d','N₁',[8.6,1.9])+ln(0,0,10,10,'s','A₁',[8.7,8.2])+
-  (d?ln(0,10+d,10,d,'d sh',d>0?'N₂':'N₂',[d>0?8.6:6.4,d>0?3.9:0.6]):'')+
-  (s?ln(0,-s,10,10-s,'s sh','A₂',[s>0?9.2:7.2,s>0?6.4:9.4]):'')+
+  (d?mvl(`translateX(${-36*d}px)`,ln(0,10+d,10,d,'d sh',d>0?'N₂':'N₂',[d>0?8.6:6.4,d>0?3.9:0.6])):'')+
+  (s?mvl(`translateX(${-36*s}px)`,ln(0,-s,10,10-s,'s sh','A₂',[s>0?9.2:7.2,s>0?6.4:9.4])):'')+
   gd(q1,p1)+pt(q1,p1)+tx(0.15,p1+0.25,'p₁')+tx(q1+0.1,0.3,'q₁')+
-  ((d||s)?gd(q2,p2)+pt(q2,p2)+tx(0.15,p2+0.25,'p₂')+tx(q2+0.1,0.3,'q₂'):'')})}
+  ((d||s)?mvt(gd(q2,p2)+tx(0.15,p2+0.25,'p₂')+tx(q2+0.1,0.3,'q₂'))+trv(X,Y,q1,p1,q2,p2):'')})}
 const anT={dr:'Nachfrage steigt: p ↑, q ↑',dl:'Nachfrage sinkt: p ↓, q ↓',sr:'Angebot steigt: p ↓, q ↑',sl:'Angebot sinkt: p ↑, q ↓'};
 const anArgs={dr:[2,0],dl:[-2,0],sr:[0,2],sl:[0,-2]};
-function anSet(c){$$('#anbtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('#andg').innerHTML=anDiagram(...anArgs[c]);$('#antxt').textContent=anT[c]}
-$$('#anbtns button').forEach(b=>b.onclick=()=>anSet(b.dataset.c));anSet('dr');
+function anSet(c,an){$('#andg').classList.toggle('anim',!!an);$$('#anbtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('#andg').innerHTML=anDiagram(...anArgs[c]);$('#antxt').textContent=anT[c]}
+$$('#anbtns button').forEach(b=>b.onclick=()=>anSet(b.dataset.c,true));anSet('dr');
 
 /* ---------- A&N Szenarien ---------- */
 // k: N|A|0 ; r: r|l ; src ; why ; alt (optional)
@@ -1330,12 +1392,12 @@ let anSel={k:null,r:null};
 function anDraw(){const el=$('#anquiz'),N=AS.order.length;
  if(AS.pos>=N){const pct=Math.round(AS.r/N*100);el.innerHTML=`<p class="kbd">Runde fertig</p><h3 style="margin:0 0 6px">${AS.r} von ${N} richtig (${pct} %)</h3><p>${pct>=80?'Sitzt gut.':'Die falschen kommen unter „Schwächen üben“ häufiger dran.'}</p><button class="pri" id="anagain">Neue Runde</button>`;$('#anagain').onclick=()=>{anRound();anDraw()};return}
  const i=AS.order[AS.pos],s=S[i],a=AS.ans,src=s[2]==='neu'?'<span class="tag neu">neu</span>':`<span class="tag">${s[2]}</span>`;
- const btn=(attr,v,lab,cur,sol)=>{let st='';if(a){if(v===sol)st='class="right"';else if(v===cur)st='class="wrong"'}return `<button ${attr}="${v}" ${a?'disabled':''} ${st} aria-pressed="${!a&&cur===v}">${lab}</button>`};
+ const btn=(attr,v,lab,cur,sol)=>{let st='';if(a){if(v===sol)st='class="right"';else if(v===cur)st='class="wrong"'}else if(XR&&(attr==='data-k'?v===s[3]:s[3]!=='0'&&v===s[4]))st='class="xr"';return `<button ${attr}="${v}" ${a?'disabled':''} ${st} aria-pressed="${!a&&cur===v}">${lab}</button>`};
  const kc=a?a.k:anSel.k,rc=a?a.r:anSel.r,needR=kc!=='0';
  const args=s[3]==='N'?[s[4]==='r'?2:-2,0]:s[3]==='A'?[0,s[4]==='r'?2:-2]:[0,0];
  el.dataset.prog=(AS.pos+(a?1:0))/N*100;
  el.innerHTML=`<div class="thead"><span class="kbd">Szenario ${AS.pos+1} von ${N}</span><span class="kbd">${AS.r} von ${AS.n} richtig</span></div>
- <div class="two"><div>${anDiagram(...(a?args:[0,0]))}</div><div>
+ <div class="two"><div class="${a?'anim':''}">${anDiagram(...(a?args:[0,0]))}</div><div>
  <div class="kbd">${isRep(AS)?REPTAG:''}Markt für ${s[0]} ${src}</div><p class="q">${s[1]}</p>
  <p class="kbd" style="margin:0 0 8px">Kurve:</p><div class="row">${btn('data-k','N','Nachfrage',kc,a&&s[3])}${btn('data-k','A','Angebot',kc,a&&s[3])}${btn('data-k','0','keine Verschiebung',kc,a&&s[3])}</div>
  <p class="kbd" style="margin:16px 0 8px">Richtung:</p><div class="row" style="${!a&&!needR?'opacity:.4':''}">${btn('data-r','r','rechts',rc,a&&s[3]!=='0'&&s[4])}${btn('data-r','l','links',rc,a&&s[3]!=='0'&&s[4])}</div>
@@ -1415,13 +1477,13 @@ const ppfT={base:'A und C liegen auf der Kurve (effizient). B liegt innerhalb (i
  grow:'Wirtschaftswachstum: Verschiebung nach außen. Mehr Ressourcen oder bessere Technik, mehr von beiden Gütern möglich. Punkt D kann jetzt erreichbar werden.',
  shrink:'Krieg oder Weltwirtschaftskrise: Verschiebung nach innen. Fabriken zerstört, Zulieferer fallen aus, weniger Ressourcen. Ehemals effiziente Punkte wie A und C sind nicht mehr erreichbar.',
  lin:'Gerade = konstante Opportunitätskosten. Realistisch, wenn sich die Ressourcen für beide Güter gleich gut eignen (z. B. rote und grüne Autos). Sonst zeichnet man die Kurve konkav.'};
-function ppfSet(m){$$('#ppfbtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+function ppfSet(m,an){$('#ppfdg').classList.toggle('anim',!!an);$$('#ppfbtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  $('#ppfdg').innerHTML=plot({xmax:1300,ymax:3300,xl:'PKW',yl:'PCs',body:({X,Y,pt,tx,gd})=>
-  ppfPath(X,Y,1)+(m==='grow'?ppfPath(X,Y,1.2):m==='shrink'?ppfPath(X,Y,.75):m==='lin'?ppfPath(X,Y,1,true):'')+
+  ppfPath(X,Y,1)+(m==='grow'?mvl('scale(.833)',ppfPath(X,Y,1.2),'z'):m==='shrink'?mvl('scale(1.333)',ppfPath(X,Y,.75),'z'):m==='lin'?ppfPath(X,Y,1,true):'')+
   gd(700,2000)+gd(600,2200)+pt(700,2000)+tx(720,2050,'A')+pt(600,2200)+tx(500,2290,'C')+pt(600,1000)+tx(625,1040,'B')+pt(700,3000)+tx(725,3030,'D')+
   tx(10,2030,'2000')+tx(10,2230,'2200')+tx(705,40,'700')+tx(600,40,'600')});
  $('#ppftxt').textContent=ppfT[m]}
-$$('#ppfbtns button').forEach(b=>b.onclick=()=>ppfSet(b.dataset.m));ppfSet('base');
+$$('#ppfbtns button').forEach(b=>b.onclick=()=>ppfSet(b.dataset.m,true));ppfSet('base');
 
 /* ---------- PMK: Punkte anklicken ---------- */
 const PCS=[
@@ -1479,11 +1541,11 @@ const LC={A:[.7,8],B:[.7,6.5],C:[3.3,6.33],D:[.7,5.5],E:[3.3,5.67],F:[.7,4.1]};
 // on = false: Flächen bleiben neutral, damit die Farbe in Aufgaben nichts verrät
 function txDiagram(on=false,after=true,perm=null){return plot({xmax:8,ymax:10.5,body:({ln,poly,tx,lb,pt,gd,X,Y})=>
  Object.keys(AR).map(k=>poly(AR[k],on?arC(k,after):'area')).join('')+
- ln(0,10,8,2,'d','N',[7.3,2.9])+ln(0,2,8,10,'s','A',[7.35,8.6])+(after?ln(0,4,6.5,10.5,'s sh','A + T',[4.75,9.75]):'')+
- gd(4,6)+pt(4,6)+(after?pt(3,7):'')+Object.keys(LC).map(k=>lb(k,perm?perm[k]:k)).join('')+tx(4.05,.3,'Q₁')+tx(.1,6.1,'')+(after?gd(3,7)+gd(3,5)+tx(3.05,.3,'Q₂'):'')+
+ ln(0,10,8,2,'d','N',[7.3,2.9])+ln(0,2,8,10,'s','A',[7.35,8.6])+(after?mvl('translateY(50px)',ln(0,4,6.5,10.5,'s sh','A + T',[4.75,9.75])):'')+
+ gd(4,6)+pt(4,6)+(after?trv(X,Y,4,6,3,7):'')+Object.keys(LC).map(k=>lb(k,perm?perm[k]:k)).join('')+tx(4.05,.3,'Q₁')+tx(.1,6.1,'')+(after?mvt(gd(3,7)+gd(3,5)+tx(3.05,.3,'Q₂')):'')+
  `<text x="${X(0)-4}" y="${Y(6)+4}" text-anchor="end">P₁</text>`+(after?`<text x="${X(0)-4}" y="${Y(7)+4}" text-anchor="end">P_K</text><text x="${X(0)-4}" y="${Y(5)+4}" text-anchor="end">P_V</text>`:'')})}
-function txSet(a){$('#tx0').setAttribute('aria-pressed',!a);$('#tx1').setAttribute('aria-pressed',a);$('#txdg').innerHTML=txDiagram(true,a)+`<p class="kbd">${a?'Nach Steuer: KR = A, PR = F, Steuer = B+D, verloren = C+E. P_K = Preis der Käufer, P_V = Preis der Verkäufer.':'Vor Steuer: KR = A+B+C (über P₁), PR = D+E+F (unter P₁). Alles markiert = Gesamtrente.'}</p>`}
-$('#tx0').onclick=()=>txSet(false);$('#tx1').onclick=()=>txSet(true);txSet(false);
+function txSet(a,an){$('#txdg').classList.toggle('anim',!!an);$('#tx0').setAttribute('aria-pressed',!a);$('#tx1').setAttribute('aria-pressed',a);$('#txdg').innerHTML=txDiagram(true,a)+`<p class="kbd">${a?'Nach Steuer: KR = A, PR = F, Steuer = B+D, verloren = C+E. P_K = Preis der Käufer, P_V = Preis der Verkäufer.':'Vor Steuer: KR = A+B+C (über P₁), PR = D+E+F (unter P₁). Alles markiert = Gesamtrente.'}</p>`}
+$('#tx0').onclick=()=>txSet(false);$('#tx1').onclick=()=>txSet(true,true);txSet(false);
 const TQ=[['Konsumentenrente vor Steuer','ABC'],['Produzentenrente vor Steuer','DEF'],['Gesamtrente vor Steuer','ABCDEF'],['Konsumentenrente nach Steuer','A'],['Produzentenrente nach Steuer','F'],['Steueraufkommen','BD'],['Nettowohlfahrtsverlust','CE']];
 // Flächen anklicken
 const TCQ=TQ.concat([['Veränderung der Konsumentenrente durch die Steuer (Verlust)','BC'],['Veränderung der Produzentenrente durch die Steuer (Verlust)','DE'],['Gesamtrente nach Steuer (inkl. Steueraufkommen)','ABDF'],['Teil des Steueraufkommens, den die Käufer tragen','B'],['Teil des Steueraufkommens, den die Verkäufer tragen','D'],['Teil des Nettowohlfahrtsverlusts, der aus der Konsumentenrente stammt','C'],['Teil des Nettowohlfahrtsverlusts, der aus der Produzentenrente stammt','E'],['Benzinsteuer: Welche Flächen nimmt der Staat ein?','BD'],['Benzinsteuer: Welche Flächen gehen verloren, ohne dass irgendwer sie bekommt?','CE'],['Teil der früheren Konsumentenrente, der jetzt an den Staat geht','B'],['Teil der früheren Produzentenrente, der jetzt an den Staat geht','D'],['Konsumentenrente, die trotz Steuer erhalten bleibt','A'],['Produzentenrente, die trotz Steuer erhalten bleibt','F'],['Rente der Käufer vor Steuer zwischen P₁ und P_K','BC'],['Rente der Verkäufer vor Steuer zwischen P_V und P₁','DE'],['Gesamtrente vor Steuer minus Steueraufkommen minus Nettowohlfahrtsverlust','AF'],['Alles, was den Käufern nach der Steuer im Vergleich zu vorher fehlt','BC']]);
@@ -1497,7 +1559,7 @@ function tcDraw(){const hide=$('#tchide').checked,a=!tc.q[0].includes('vor Steue
   `<text x="${X(0)-4}" y="${Y(6)+4}" text-anchor="end">P₁</text><text x="${X(0)-4}" y="${Y(7)+4}" text-anchor="end">P_K</text><text x="${X(0)-4}" y="${Y(5)+4}" text-anchor="end">P_V</text>`+
   Object.keys(AR).map(k=>`<polygon class="hitar" tabindex="0" role="button" aria-label="Fläche ${k}" aria-pressed="${tc.sel.has(k)}" data-a="${k}" points="${AR[k].map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`).join('')})+
   `<p class="kbd">${a?'Diagramm nach Einführung der Steuer.':'Gefragt ist der Zustand vor der Steuer; die neue Angebotskurve A + T ist nur zur Orientierung eingezeichnet.'}</p>`;
- $('#tcsel').textContent='Ausgewählt: '+(tc.sel.size?[...tc.sel].sort().join(' + '):'nichts')}
+ $('#tcsel').textContent='Ausgewählt: '+(tc.sel.size?[...tc.sel].sort().join(' + '):'nichts')+(XR&&!tc.done?' · Röntgenblick: '+[...tc.q[1]].join(' + '):'')}
 function tcNew(){if(tcN>=24){tc=null;$('#tcdg').innerHTML='';$('#tcch').innerHTML='';$('#tcq').innerHTML=`<span class="kbd">Runde fertig</span><br>${tcR} von 24 richtig (${Math.round(tcR/24*100)} %)`;$('#tcout').innerHTML='';$('#tcsel').textContent='';$('#tcchk').hidden=true;$('#tcnext').textContent='Neue Runde';$('#tcnext').onclick=()=>{tcN=0;tcR=0;tcQ=[];LS.set(TCKEY,{n:0,r:0,q:[]});$('#tcchk').hidden=false;$('#tcnext').textContent='Nächste Frage';$('#tcnext').onclick=tcNew;tcNew()};$('#tcscore').textContent='';celebrate(tcR,24);return}const due=repDue(tcQ,tcN);let i;if(due)i=due.i;else do{i=Math.floor(Math.random()*TCQ.length)}while(i===tcLast);tcLast=i;tc={i,q:TCQ[i],sel:new Set(),done:false,rep:!!due};$('#tcq').innerHTML=(due?REPTAG:'')+tc.q[0].replace(/</g,'&lt;');$('#tcbox').dataset.prog=tcN/24*100;$('#tcchk').hidden=false;$('#tcnext').classList.remove('pri');$('#tcscore').textContent=`Frage ${tcN+1} von 24 · ${tcR} von ${tcN} richtig`;$('#tcout').innerHTML='';tcDraw()}
 function tcTog(k){if(!tc||tc.done)return;tc.sel.has(k)?tc.sel.delete(k):tc.sel.add(k);tcDraw();const f=$(`#tcdg [data-a="${k}"]`);if(f&&!document.activeElement.closest('#tcch'))f.focus({preventScroll:true})}
 $('#tcdg').addEventListener('click',e=>{const h=e.target.closest('.hitar');if(h)tcTog(h.dataset.a)});
@@ -1535,7 +1597,7 @@ function card1(sel,pre,n,mk,unit='Aufgabe'){const key='vwl-c1-'+pre;let st=LS.ge
   el.dataset.prog=(st.pos+(a?1:0))/n*100;
   const kopf=`<div class="thead"><span class="kbd">${unit} ${st.pos+1} von ${n}</span><span class="kbd">${st.r} von ${st.c} richtig</span></div>`;
   const task=`${q.tag||isRep(st)?`<div class="kbd">${isRep(st)?REPTAG:''}${q.tag||''}</div>`:''}${q.ctx?`<p style="margin:4px 0 8px"><span class="kbd">Sachverhalt:</span> ${q.ctx}</p>`:''}<p class="q">${q.text}</p>
-  <div class="row">${q.opts.map((o,k)=>`<button data-o="${k}" ${a?'disabled':''} class="${a?o===q.ans?'right':o===a.ch?'wrong':'':''}">${o}</button>`).join('')}</div>
+  <div class="row">${q.opts.map((o,k)=>`<button data-o="${k}" ${a?'disabled':''} class="${a?o===q.ans?'right':o===a.ch?'wrong':'':XR&&o===q.ans?'xr':''}">${o}</button>`).join('')}</div>
   ${a?`<div class="res"><p class="${a.ok?'ok':'no'} verd" role="status">${a.ok?'Richtig':'Falsch'}</p><p>${a.ok?'':'Richtig ist: <b>'+q.ans+'</b>. '}${q.why||''}</p><button class="pri" data-next>${st.pos+1<n?'Weiter':'Auswertung'}</button></div>`:''}`;
   el.innerHTML=q.fig?`${kopf}<div class="two"><div class="c1f">${q.fig}</div><div>${task}</div></div>`:`<div class="solo">${kopf}${task}</div>`;
   const nx=el.querySelector('[data-next]');if(nx)nx.focus({preventScroll:true})}
@@ -1598,14 +1660,14 @@ const INZQ=[
 ['Steuer auf Babynahrung.','Käufer','Eltern sind auf das Produkt angewiesen, die Nachfrage ist unelastisch.'],
 ];cq('#inzq',INZQ,['Käufer','Verkäufer'],'inz');
 /* ---------- Externalitäten ---------- */
-function exSet(pos){$('#ex0').setAttribute('aria-pressed',!pos);$('#ex1').setAttribute('aria-pressed',pos);
+function exSet(pos,an){$('#exdg').classList.toggle('anim',!!an);$('#ex0').setAttribute('aria-pressed',!pos);$('#ex1').setAttribute('aria-pressed',pos);
  if(!pos){$('#exdg').innerHTML=plot({body:({ln,poly,gd,pt,tx})=>
   // D p=10-q ; S p=1+q -> qm=4.5 pm=5.5 ; Soc p=3+q -> qo=3.5 po=6.5
-  poly([[3.5,6.5],[4.5,7.5],[4.5,5.5]],'dwl')+ln(0,10,10,0,'d','Nachfrage',[7.3,3.3])+ln(0,1,9,10,'s','Angebot (private Kosten)',[5.4,5.7])+ln(0,3,7,10,'v','Soziale Kosten',[2.1,8.7])+gd(4.5,5.5)+gd(3.5,6.5)+pt(4.5,5.5)+pt(3.5,6.5)+tx(4.6,.3,'Q_Markt')+tx(3.4,.3,'Q_Opt','end')+tx(.1,5.7,'P_Markt')+tx(.1,6.7,'P_Opt')+ln(6,7,6,9,'ax')+tx(6.15,7.9,'externe Kosten')});
+  poly([[3.5,6.5],[4.5,7.5],[4.5,5.5]],'dwl')+ln(0,10,10,0,'d','Nachfrage',[7.3,3.3])+ln(0,1,9,10,'s','Angebot (private Kosten)',[5.4,5.7])+mvl('translateY(52px)',ln(0,3,7,10,'v','Soziale Kosten',[2.1,8.7]))+gd(4.5,5.5)+gd(3.5,6.5)+pt(4.5,5.5)+pt(3.5,6.5)+tx(4.6,.3,'Q_Markt')+tx(3.4,.3,'Q_Opt','end')+tx(.1,5.7,'P_Markt')+tx(.1,6.7,'P_Opt')+ln(6,7,6,9,'ax')+tx(6.15,7.9,'externe Kosten')});
   $('#extxt').textContent='Negativ: soziale Kosten = private + externe Kosten liegen über dem Angebot. Q_Markt > Q_Optimum, P_Markt < P_Optimum. Schraffiert: Wohlfahrtsverlust durch Überproduktion.'}
  else{$('#exdg').innerHTML=plot({body:({ln,poly,gd,pt,tx})=>
   // D private p=8-q ; Soc p=10-q ; S p=1+q -> qm=3.5 pm=4.5 ; qo=4.5 po=5.5
-  poly([[3.5,6.5],[4.5,5.5],[3.5,4.5]],'dwl')+ln(0,8,8,0,'d','Nachfrage (privater Wert)',[4.2,2.6])+ln(0,10,10,0,'v','Sozialer Wert',[6.6,4])+ln(0,1,9,10,'s','Angebot',[7.4,8.6])+
+  poly([[3.5,6.5],[4.5,5.5],[3.5,4.5]],'dwl')+ln(0,8,8,0,'d')+tx(4.65,1.35,'Nachfrage','start','d')+tx(4.65,.7,'(privater Wert)','start','d')+mvl('translateY(52px)',ln(0,10,10,0,'v','Sozialer Wert',[6.6,4]))+ln(0,1,9,10,'s','Angebot',[7.4,8.6])+
   gd(3.5,4.5)+gd(4.5,5.5)+pt(3.5,4.5)+pt(4.5,5.5)+tx(3.4,.3,'Q_Markt','end')+tx(4.6,.3,'Q_Opt')});
   $('#extxt').textContent='Positiv (z. B. Bildung): sozialer Wert liegt über dem privaten Wert. Q_Markt < Q_Optimum, der Markt produziert zu wenig. Schraffiert: Wohlfahrtsverlust durch Unterproduktion.'}}
 // Scroll-Erklärung negative Externalität
@@ -1629,7 +1691,7 @@ const SYP=[
  ['Optimum: Q_Opt, P_Opt','Effizient wäre die Menge, bei der sozialer Wert und Kosten sich schneiden. Dort ist die Gesamtwohlfahrt inklusive der Dritten maximal: mehr Menge als im Markt.'],
  ['Wohlfahrtsverlust durch Unterproduktion','Zwischen Q_Markt und Q_Opt liegt der soziale Wert über den Kosten. Diese Einheiten würden Wohlfahrt schaffen, werden aber nicht produziert. Das Dreieck ist der Wohlfahrtsverlust: Q_Markt < Q_Opt. Das Marktgleichgewicht ist ineffizient.'],
  ['Lösung: Subvention','Eine Subvention in Höhe des externen Nutzens pro Einheit (Skript KE6: Steuern und Subventionen sollen private und soziale Kosten und Nutzen in Übereinstimmung bringen) verschiebt die Nachfrage auf die Kurve des sozialen Werts. Das neue Gleichgewicht ist das Optimum, der Wohlfahrtsverlust verschwindet.']];
-$('#ex0').onclick=()=>exSet(false);$('#ex1').onclick=()=>exSet(true);exSet(false);
+$('#ex0').onclick=()=>exSet(false,true);$('#ex1').onclick=()=>exSet(true,true);exSet(false);
 const EXT=[['Fabrik leitet Abwässer in den Fluss, Fischer fangen weniger','n'],['Imker hält Bienen, die Obstplantagen der Nachbarn werden besser bestäubt','p'],['Feuerwerk an Silvester mit viel Feinstaub','n'],['Feuerlöscher in einer Mietwohnung (schützt auch die Nachbarn, Skript-Übung)','p'],['Autofahren in der Rushhour (mehr Stau für alle anderen)','n'],['Firma bildet Lehrlinge aus, die später zur Konkurrenz wechseln','p'],['Laubbläser am Sonntagmorgen','n'],['Hausbesitzer renoviert die Fassade, Nachbarhäuser gewinnen an Wert','p'],['Übermäßiger Antibiotika-Einsatz fördert resistente Keime','n'],['Fluglärm über einem Wohngebiet','n'],['Doping im Sport (zwingt andere nachzuziehen, Positionsexternalität)','n'],['Abgase von Kraftfahrzeugen','n'],['Impfungen','p'],['Laute Musik im Wohnblock','n'],['Restaurierte historische Gebäude','p'],['Grundlagenforschung, technologische Spillovers','p'],['Zigarettenrauch','n'],['Bellende Hunde','n'],['Bildung','p'],['Ein Nachbar legt einen blühenden Vorgarten an, den alle Spaziergänger genießen','p'],['Ein Kohlekraftwerk stößt große Mengen CO₂ aus','n'],['Eine Firma entwickelt ein Verfahren, das andere Firmen kostenlos nachahmen können','p'],['Nächtlicher Lärm einer Baustelle','n'],['Ein Landwirt düngt stark, Nitrat gelangt ins Grundwasser','n']];
 
 /* ---------- Training: Opportunitätskosten ablesen ---------- */
@@ -1697,7 +1759,7 @@ function gqDraw(){const el=$('#gq'),N=GS.order.length;
  el.dataset.prog=(GS.pos+(a?1:0))/N*100;
  el.innerHTML=`<div class="solo"><div class="thead"><span class="kbd">Gut ${GS.pos+1} von ${N}</span><span class="kbd">${GS.r} von ${GS.n} richtig</span></div>
  <div class="kbd">${isRep(GS)?REPTAG:''}${g[3]==='neu'?'<span class="tag neu">neu</span>':'<span class="tag">'+g[3]+'</span>'}</div><p class="q">${g[0]}</p>
- <div class="row">${MXo.map(o=>`<button data-g="${o}" ${a?'disabled':''} class="${a?o===g[1]?'right':o===a.ch?'wrong':'':''}">${o}</button>`).join('')}</div>
+ <div class="row">${MXo.map(o=>`<button data-g="${o}" ${a?'disabled':''} class="${a?o===g[1]?'right':o===a.ch?'wrong':'':XR&&o===g[1]?'xr':''}">${o}</button>`).join('')}</div>
  ${a?`<div class="res"><p class="${a.ok?'ok':'no'} verd" role="status">${a.ok?'Richtig':'Falsch'}</p><p>${a.ok?'':'Richtig ist: <b>'+g[1]+'</b>. '}${g[2]}</p><button class="pri" id="gqnext">${GS.pos+1<N?'Weiter':'Auswertung'}</button></div>`:''}</div>`;
  const nx=$('#gqnext');if(nx){nx.onclick=()=>{GS.pos++;GS.ans=null;LS.set(GKEY,GS);gqDraw();if(GS.pos>=GS.order.length)celebrate(GS.r,GS.order.length)};nx.focus({preventScroll:true})}}
 $('#gq').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled||GS.ans||GS.pos>=GS.order.length)return;const i=GS.order[GS.pos],g=GQ[i],ok=b.dataset.g===g[1];log('gq:'+i,ok);GS.ans={ok,ch:b.dataset.g};GS.n++;if(ok)GS.r++;else reAdd(GS);LS.set(GKEY,GS);gqDraw()});
@@ -1817,7 +1879,7 @@ function Q(key){const [t,a,b]=key.split(':'),i=+a;let q;
  if(!q)return null;q.key=key;q.topic=TOP[t];return q}
 const ALLKEYS=[...C.map(c=>'def:'+c[0]),...S.map((_,i)=>'an:'+i),...PPFQ.map((_,i)=>'ppf:'+i),...OKQ.map((_,i)=>'okq:'+i),...PK.map((_,i)=>'pk:'+i),...INZQ.map((_,i)=>'inz:'+i),...TQ.map((_,i)=>'tx:'+i),...TCQ.map((_,i)=>'tc:'+i).slice(TQ.length),...PCT.map((_,i)=>'pc:'+i),...TX2.map((_,i)=>'tx2:'+i),...EXT.map((_,i)=>'ext:'+i),...EX2.map((_,i)=>'ex2:'+i),...GQ.map((_,i)=>'gq:'+i),...MXQ.map((_,i)=>'mx:'+i),...SH.map((_,i)=>'sh:'+i),...SHN.map((_,i)=>'shx:N:'+i),...SHA.map((_,i)=>'shx:A:'+i)];
 const figHtml=f=>f&&f[0]==='<'?f:f==='ppf'?plot({xmax:1300,ymax:3300,xl:'PKW',yl:'PCs',body:({X,Y,pt,tx,gd})=>ppfPath(X,Y,1)+gd(700,2000)+gd(600,2200)+pt(700,2000)+tx(720,2050,'A')+pt(600,2200)+tx(500,2290,'C')+pt(600,1000)+tx(625,1040,'B')+pt(700,3000)+tx(725,3030,'D')+tx(10,2030,'2000')+tx(10,2230,'2200')+tx(705,40,'700')+tx(600,40,'600')}):f==='tx'?txDiagram(false,true,TXP):'';
-function qHtml(q,n,pts){return `<div class="qq" data-key="${q.key}">${pts?`<span class="pts">${pts} P.</span>`:''}<p class="q">${n?n+'. ':''}${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div><div class="out"></div></div>`}
+function qHtml(q,n,pts){return `<div class="qq" data-key="${q.key}">${pts?`<span class="pts">${pts} P.</span>`:''}<p class="q">${n?n+'. ':''}${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-o="${i}"${XR&&o===q.ans?' class="xr"':''}>${o}</button>`).join('')}</div><div class="out"></div></div>`}
 function markQ(el,q,chosen){const ok=chosen===q.ans;el.querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.o];if(t===q.ans)b.classList.add('right');else if(t===chosen)b.classList.add('wrong')});
  el.querySelector('.out').innerHTML=`<p class="${ok?'ok':'no'}">${chosen==null?'Nicht beantwortet.':ok?'Richtig.':'Falsch.'}</p>${q.why&&q.why!==q.ans?`<p>${q.why}</p>`:''}`;return ok}
 
@@ -2074,7 +2136,7 @@ function snkStep(){if(SNK.state!=='run')return;SNK.dir=SNK.next;const[h0,h1]=SNK
  SNK.body.unshift(nh);const ate=SNK.apple&&nh[0]===SNK.apple[0]&&nh[1]===SNK.apple[1];SNK.body.pop();
  if(ate){SNK.apple=null;snkDraw();snkAsk();return}snkDraw()}
 function snkAsk(){SNK.state='q';clearInterval(SNK.t);const tp=$('#snktopic').value;const pool=ALLKEYS.filter(k=>!tp||TOP[k.split(':')[0]]===tp);let q=null;for(let i=0;i<20&&!q;i++)q=Q(pool[Math.floor(Math.random()*pool.length)]);SNK.q=q;
- $('#snkov').hidden=true;gqShow('#snkq','#snkpz',`<p class="kbd gqh"><span>🍎 Apfel gefressen! ${q.topic||''}</span><span>Zifferntasten 1, 2, 3 …</span></p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600;margin:4px 0 8px">${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-sa="${i}">${o}</button>`).join('')}</div><div id="snkfb"></div>`)}
+ $('#snkov').hidden=true;gqShow('#snkq','#snkpz',`<p class="kbd gqh"><span>🍎 Apfel gefressen! ${q.topic||''}</span><span>Zifferntasten 1, 2, 3 …</span></p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600;margin:4px 0 8px">${q.text}</p><div class="mc">${q.opts.map((o,i)=>`<button data-sa="${i}"${XR&&o===q.ans?' class="xr"':''}>${o}</button>`).join('')}</div><div id="snkfb"></div>`)}
 function snkAnswer(i){const q=SNK.q;if(!q||SNK.state!=='q')return;SNK.state='fb';const ch=q.opts[i],ok=ch===q.ans;log(q.key,ok);
  $$('#snkq [data-sa]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.sa];if(t===q.ans)b.classList.add('right');else if(t===ch)b.classList.add('wrong')});
  const w=$('.snkwrap');w.classList.remove('hurt','yum');void w.offsetWidth;
@@ -2100,6 +2162,7 @@ snkDraw();snkIntro();
 
 /* ---------- Spielauswahl ---------- */
 function gShow(w){$('#gmenu').hidden=!!w;$('#gsnake').hidden=w!=='snake';$('#gmine').hidden=w!=='mine';if(w!=='snake'&&SNK.state==='run')snkPause();if(w==='mine'&&!MS.cells.length)msNew();if(!w){$('#gbsnake').textContent=SNK.best;const mb=LS.get('vwl-mine-v1',{});$('#gbmine').textContent=Object.keys(mb).length?Object.entries(mb).map(([k,v])=>`${k}: ${v} s`).join(' · '):'–'}}
+$('#trgame').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(b){location.hash='game';setTimeout(()=>gShow(b.dataset.gm),60)}});
 $('#game').addEventListener('click',e=>{const o=e.target.closest('[data-gopen]');if(o)gShow(o.dataset.gopen);if(e.target.closest('[data-gback]'))gShow(null)});
 
 /* ---------- Minesweeper ---------- */
@@ -2121,7 +2184,7 @@ function msOpen(i){const c=MS.cells[i];if(c.open||c.flag)return;
  msDraw();msWin()}
 function msAsk(i){MS.state='q';MS.qi=i;const tp=$('#mstopic').value;const pool=ALLKEYS.filter(k=>!tp||TOP[k.split(':')[0]]===tp);let q=null;for(let k=0;k<20&&!q;k++)q=Q(pool[Math.floor(Math.random()*pool.length)]);MS.q=q;
  const w=$('.mswrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');
- gqShow('#msq','#mspz',`<p class="gqh"><b>💣 Mine erwischt!</b><span class="kbd">${q.topic||''}</span></p><p class="kbd" style="margin:0 0 4px">Richtig entschärft sie, falsch lässt sie explodieren.</p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600;margin:4px 0 8px">${q.text}</p><div class="mc">${q.opts.map((o,k)=>`<button data-ma="${k}">${o}</button>`).join('')}</div><div id="msfb"></div>`)}
+ gqShow('#msq','#mspz',`<p class="gqh"><b>💣 Mine erwischt!</b><span class="kbd">${q.topic||''}</span></p><p class="kbd" style="margin:0 0 4px">Richtig entschärft sie, falsch lässt sie explodieren.</p>${q.fig?`<div style="max-width:240px">${figHtml(q.fig)}</div>`:''}<p style="font-weight:600;margin:4px 0 8px">${q.text}</p><div class="mc">${q.opts.map((o,k)=>`<button data-ma="${k}"${XR&&o===q.ans?' class="xr"':''}>${o}</button>`).join('')}</div><div id="msfb"></div>`)}
 function msAnswer(k){if(MS.state!=='q')return;const q=MS.q,ch=q.opts[k],ok=ch===q.ans,c=MS.cells[MS.qi];log(q.key,ok);MS.state=ok?'fb':'lost';
  $$('#msq [data-ma]').forEach(b=>{b.disabled=true;const t=q.opts[+b.dataset.ma];if(t===q.ans)b.classList.add('right');else if(t===ch)b.classList.add('wrong')});
  $('#mslog').innerHTML=`<p class="${ok?'ok':'no'}" style="margin:0">${ok?'🛡':'💥'} ${q.text.slice(0,90)}</p>`+$('#mslog').innerHTML;
@@ -2199,34 +2262,34 @@ function mkScw(root,modes){let m=0,cur=0,lock=0,raf=0;const q=x=>root.querySelec
  root.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)return set(+b.dataset.m);const d=e.target.closest('[data-k]');if(!d)return;const k=+d.dataset.k,r=qa('.sy-step')[k].getBoundingClientRect(),sm=false;lock=Date.now()+(sm?1200:100);show(k);window.scrollTo({top:scrollY+(r.top+r.bottom)/2-mid(),behavior:sm?'smooth':'auto'});setTimeout(()=>{lock=0;show(k,true)},sm?1250:120)});
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});addEventListener('resize',pick);set(0)}
 mkScw($('[data-scw=ext]'),[
- {name:'Negativ (Verschmutzung)',steps:SYN,fig:{ymax:10.5,body:({ln,poly,gd,pt,tx})=>{const L=syL;return L(6,6,poly([[3.5,6.5],[4.5,7.5],[4.5,5.5]],'dwl'))+
+ {name:'Negativ (Verschmutzung)',steps:SYN,fig:{ymax:10.5,body:({ln,poly,gd,pt,tx,X,Y})=>{const L=syL;return L(6,6,poly([[3.5,6.5],[4.5,7.5],[4.5,5.5]],'dwl'))+
  L(0,9,ln(0,10,10,0,'d','Nachfrage',[7.6,2.6]))+
  L(1,9,ln(0,1,9.5,10.5,'s')+tx(9.9,6.6,'Angebot','end','s')+tx(9.9,6.0,'(private Kosten)','end','s'))+
  L(2,6,gd(4.5,5.5)+pt(4.5,5.5)+tx(4.6,.3,'Q_Markt')+tx(.1,5.7,'P_Markt'))+
  L(7,9,pt(4.5,5.5)+tx(3.85,4.3,'altes GG'),'old')+
  L(3,3,ln(4.5,5.5,4.5,7.5,'ax')+tx(4.65,7.6,'externe Kosten'))+
- L(4,6,ln(0,3,7.5,10.5,'v','Soziale Kosten',[3.5,9.7])+ln(6,7,6,9,'ax')+tx(6.15,7.6,'externe Kosten'))+
- L(7,9,ln(0,3,7.5,10.5,'s sh','A + Pigou-Steuer',[3.2,9.7])+ln(6,7,6,9,'ax')+tx(6.15,7.6,'Steuer'))+
- L(5,9,gd(3.5,6.5)+pt(3.5,6.5)+tx(3.4,.3,'Q_Opt','end')+tx(.1,6.7,'P_Opt'))}}},
- {name:'Positiv (Bildung)',steps:SYP,fig:{ymax:10.5,body:({ln,poly,gd,pt,tx})=>{const L=syL;return L(6,6,poly([[3.5,6.5],[4.5,5.5],[3.5,4.5]],'dwl'))+
+ L(4,6,ln(0,3,7.5,10.5,'v','Soziale Kosten',[3.5,9.7]),'slide','translateY(50px)')+L(4,6,ln(6,7,6,9,'ax')+tx(6.15,7.6,'externe Kosten'))+
+ L(7,9,ln(0,3,7.5,10.5,'s sh','A + Pigou-Steuer',[3.2,9.7]),'slide','translateY(50px)')+L(7,9,ln(6,7,6,9,'ax')+tx(6.15,7.6,'Steuer'))+
+ L(5,9,gd(3.5,6.5)+trv(X,Y,4.5,5.5,3.5,6.5)+tx(3.4,.3,'Q_Opt','end')+tx(.1,6.7,'P_Opt'))}}},
+ {name:'Positiv (Bildung)',steps:SYP,fig:{ymax:10.5,body:({ln,poly,gd,pt,tx,X,Y})=>{const L=syL;return L(6,6,poly([[3.5,6.5],[4.5,5.5],[3.5,4.5]],'dwl'))+
  L(0,9,ln(0,1,9.5,10.5,'s')+tx(9.9,7.9,'Angebot','end','s')+tx(9.9,7.3,'(Kosten)','end','s'))+
  L(1,9,ln(0,8,8,0,'d')+tx(4.65,1.3,'N','start','d')+tx(4.65,.6,'(privater Wert)','start','d'))+
  L(2,6,gd(3.5,4.5)+pt(3.5,4.5)+tx(3.4,.3,'Q_Markt','end')+tx(.1,4.7,'P_Markt'))+
  L(7,9,pt(3.5,4.5)+tx(2.85,3.3,'altes GG'),'old')+
  L(3,3,ln(3.5,4.5,3.5,6.5,'ax')+tx(3.65,6.9,'externer Nutzen'))+
- L(4,6,ln(0,10,10,0,'v')+tx(7.3,3.6,'Sozialer Wert','start','v')+ln(2,6,2,8,'ax')+tx(2.15,8.5,'externer Nutzen'))+
- L(7,9,ln(0,10,10,0,'d sh')+tx(7.3,3.6,'N + Subvention','start','d')+ln(2,6,2,8,'ax')+tx(2.15,8.5,'Subvention'))+
- L(5,9,gd(4.5,5.5)+pt(4.5,5.5)+tx(4.6,.3,'Q_Opt')+tx(.1,5.7,'P_Opt'))}}}]);
+ L(4,6,ln(0,10,10,0,'v')+tx(7.3,3.6,'Sozialer Wert','start','v'),'slide','translateY(50px)')+L(4,6,ln(2,6,2,8,'ax')+tx(2.15,8.5,'externer Nutzen'))+
+ L(7,9,ln(0,10,10,0,'d sh')+tx(7.3,3.6,'N + Subvention','start','d'),'slide','translateY(50px)')+L(7,9,ln(2,6,2,8,'ax')+tx(2.15,8.5,'Subvention'))+
+ L(5,9,gd(4.5,5.5)+trv(X,Y,3.5,4.5,4.5,5.5)+tx(4.6,.3,'Q_Opt')+tx(.1,5.7,'P_Opt'))}}}]);
 // A&N: D p=10-q(+2), S p=q(+2)
 const anFig=k=>({body:({ln,gd,pt,tx,X,Y})=>{const L=syL,N=k==='N';
  return L(0,9,ln(0,10,10,0,'d','N₁',N?[8.4,1.1]:[8.6,1.9]))+L(1,9,ln(0,0,10,10,'s','A₁',[8.7,8.0]))+
  L(2,9,gd(5,5)+pt(5,5)+tx(.15,5.25,'p₁')+tx(5.1,.3,'q₁'))+
  (N?L(4,9,ln(0,12,10,2,'d sh','N₂',[8.8,3.6]),'slide','translateX(-72px)')+
    L(5,5,ln(5,5,7,5,'bar')+tx(5.15,4.35,'Nachfrageüberschuss'))+
-   L(6,9,gd(6,6)+pt(6,6)+tx(.15,6.25,'p₂ ↑')+tx(6.1,.3,'q₂ ↑'))+L(7,7,ln(5,5,6,6,'go'))
+   L(6,9,gd(6,6)+trv(X,Y,5,5,6,6)+tx(.15,6.25,'p₂ ↑')+tx(6.1,.3,'q₂ ↑'))+L(7,7,ln(5,5,6,6,'go'))
   :L(4,9,ln(0,2,8,10,'s sh','A₂',[6.6,9.2]),'slide','translateX(72px)')+
    L(5,5,ln(3,5,5,5,'bar')+tx(5.15,4.35,'Nachfrageüberschuss'))+
-   L(6,9,gd(4,6)+pt(4,6)+tx(.15,6.25,'p₂ ↑')+tx(3.9,.3,'q₂ ↓','end'))+L(7,7,ln(5,5,4,6,'go')))}});
+   L(6,9,gd(4,6)+trv(X,Y,5,5,4,6)+tx(.15,6.25,'p₂ ↑')+tx(3.9,.3,'q₂ ↓','end'))+L(7,7,ln(5,5,4,6,'go')))}});
 const anSteps=k=>{const N=k==='N';return[
  ['Die Nachfragekurve','Sie fällt: Je höher der Preis, desto kleiner die nachgefragte Menge (ceteris paribus).'],
  ['Die Angebotskurve','Sie steigt: Je höher der Preis, desto größer die angebotene Menge (ceteris paribus).'],
@@ -2275,7 +2338,7 @@ mkScw($('[data-scw=steuer]'),[{name:'',steps:[
   return L(1,1,a('ABC','ar-n'))+L(2,2,a('DEF','ar-a'))+L(5,5,a('A','ar-n'))+L(6,6,a('F','ar-a'))+L(7,7,a('BD','ar-t'))+L(8,8,a('CE','dwl'))+
   L(0,9,ln(0,10,8,2,'d','N',[7.3,2.9]))+L(0,9,ln(0,2,8,10,'s','A',[7.35,8.6]))+
   L(0,9,gd(4,6)+pt(4,6)+tx(4.05,.3,'Q₁'))+L(0,3,tx(.1,6.15,'P₁'))+
-  L(3,9,ln(0,4,6.5,10.5,'s sh','A + T',[4.75,9.75]),'slide','translateY(50px)')+L(3,9,gd(3,7)+pt(3,7)+tx(2.95,.3,'Q₂','end'))+
+  L(3,9,ln(0,4,6.5,10.5,'s sh','A + T',[4.75,9.75]),'slide','translateY(50px)')+L(3,9,gd(3,7)+trv(X,Y,4,6,3,7)+tx(2.95,.3,'Q₂','end'))+
   L(4,4,gd(3,5)+ln(3,5,3,7,'bar')+tx(.1,7.15,'P_K')+tx(.1,5.15,'P_V')+tx(3.1,7.5,'T'))+L(5,9,gd(3,5))+
   L(1,2,Object.keys(LC).map(k=>lb(k)).join(''))+L(5,9,Object.keys(LC).map(k=>lb(k)).join(''))}}}]);
 
@@ -2302,6 +2365,94 @@ function pgItem(id,k,i){PG[id].it[k].forEach((d,j)=>d.hidden=j!==i);[...PG[id].p
 function pgSet(id,k,user){const g=PG[id];Object.keys(g.p).forEach(x=>g.p[x].hidden=x!==k);g.bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
  if(id==='def')$('#defhide').parentElement.hidden=k==='lernen'||k==='ueben';navSync();if(user){if(k==='ueben')scrollTo(0,0);dispatchEvent(new Event('scroll'))}}
 function pgOpen(el){for(const id in PG)for(const k in PG[id].it){const i=PG[id].it[k].findIndex(d=>d.contains(el));if(i>=0){pgSet(id,k);if(k==='ueben'&&PG[id].it[k].length>1)pgItem(id,k,i)}}}
+
+/* ---------- Serie richtiger Antworten ---------- */
+let serN=0,serT=0,serL=0;
+function serie(ok){const t=Date.now(),schnell=t-serL<250;serL=t;if(!ok){serN=0;return}serN++;
+ if(serN%5||schnell||!$('#simrun').hidden||!$('#snkq').hidden||!$('#msq').hidden)return;
+ $('#serie')?.remove();clearTimeout(serT);const d=document.createElement('div');d.id='serie';d.setAttribute('role','status');
+ d.innerHTML=`<svg viewBox="0 0 56 32" aria-hidden="true"><path d="M3 28 L15 20 L24 24 L36 11 L43 15 L53 4"/></svg>${serN} richtig in Folge`;document.body.append(d);serT=setTimeout(()=>d.remove(),2400)}
+/* ---------- Dev-Knopf: Werkzeuge und Effekte ---------- */
+{const ss=sessionStorage,on=k=>ss.getItem('vwl-'+k)==='1',flip=(k,v)=>v?ss.setItem('vwl-'+k,'1'):ss.removeItem('vwl-'+k);
+ const btn=$('#dvbtn'),pan=$('#dvpan');let zeit=false,ap=0,aufr=null;
+ const mark=()=>{const x=[on('ap')&&'Autopilot',(on('nosave')||GAST)&&!on('ap')&&'Testmodus',on('xr')&&!on('ap')&&'Röntgen',zeit&&'Zeitlupe'].filter(Boolean);btn.textContent=['Dev',...x].join(' · ');btn.classList.toggle('an',x.length>0);
+  $$('#dvpan [data-dx]').forEach(b=>{const k=b.dataset.dx,v=k==='zeit'?zeit:k==='nosave'?on(k)||GAST:['ap','xr'].includes(k)?on(k):null;if(v!==null)b.setAttribute('aria-pressed',v)})};
+ const zu=f=>{pan.hidden=true;btn.setAttribute('aria-expanded',false);if(f)btn.focus()};
+ btn.onclick=()=>{if(!on('dev')){location.hash='dev';setTimeout(()=>$('#devpw')?.focus(),80);return}pan.hidden=!pan.hidden;btn.setAttribute('aria-expanded',!pan.hidden);mark()};
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#fx'))return aufr&&aufr();if(on('ap'))return apEnde();if(!pan.hidden)zu(true)});
+ // Zeitlupe: bremst alle laufenden Animationen auf ein Viertel
+ const brems=()=>{document.getAnimations().forEach(a=>{const r=zeit?.25:1;if(a.playbackRate!==r)a.playbackRate=r});if(zeit)requestAnimationFrame(brems)};
+ // Autopilot: löst ein Training selbst, ohne zu speichern
+ function apEnde(){clearInterval(ap);['ap','xr','nosave'].forEach(k=>flip(k,false));mark();const w=setInterval(()=>{if($('#yay').hidden){clearInterval(w);location.reload()}},200)}
+ function apLauf(){const ids=['an','ppf','ext','gueter','shifter'],id=ids[Math.floor(Math.random()*ids.length)];location.hash=id;let leer=0;
+  setTimeout(()=>{$(`#${id} .pgt [data-t=ueben]`).click();ap=setInterval(()=>{const v=$('#'+id),q=s=>[...v.querySelectorAll(s)].find(b=>b.offsetParent&&!b.disabled);
+   if(v.hidden||!$('#yay').hidden)return apEnde();const b=q('#annext,#gqnext,[data-next]')||q('#anchk')||q('button.xr:not([aria-pressed=true])');if(b){leer=0;b.click()}else if(++leer>4)apEnde()},420)},200)}
+ // Bühne für Effekte
+ const buehne=(html,kl='',ms=0)=>{if(aufr)aufr();const f=document.createElement('div');f.id='fx';f.className=kl;f.innerHTML=html;document.body.append(f);let t=0;const weg=[];
+  aufr=()=>{clearTimeout(t);weg.forEach(x=>x());f.remove();aufr=null};if(ms)t=setTimeout(()=>aufr&&aufr(),ms);return{f,weg}};
+ const FX={
+  geld(){buehne(`<div class="tafel">Geldmenge erhöht. Gütermenge unverändert.</div>`+Array.from({length:46},(_,i)=>`<i class="geld ${i%3?'muenze':'schein'}" style="left:${Math.random()*96}%">${i%3?'€':['5 €','50 €','500 €'][i%9/3]}</i>`).join(''),'',4600).f.querySelectorAll('.geld').forEach(g=>g.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+120}px) rotate(${Math.random()*900-450}deg)`}],{duration:1700+Math.random()*1500,delay:Math.random()*1300,easing:'ease-in',fill:'both'}))},
+  inflation(){const{f,weg}=buehne('<div class="tafel" role="status"></div>'),t=f.firstChild,m=$('main'),t0=performance.now();let r=0;weg.push(()=>{cancelAnimationFrame(r);m.style.zoom=''});
+   const lauf=n=>{const p=(n-t0)/4200;if(p>=1){m.style.zoom='';t.textContent='Die Zentralbank hat die Zinsen erhöht. Alles wieder normal.';setTimeout(()=>f.isConnected&&aufr(),2200);return}m.style.zoom=1+.45*p*p;t.textContent='Inflationsrate: '+Math.round(2+Math.pow(p,3)*798)+' %';r=requestAnimationFrame(lauf)};r=requestAnimationFrame(lauf)},
+  hand(){const{f}=buehne(`<div class="buehne"><div class="box">${plot({body:({ln,X,Y,tx})=>ln(0,10,10,0,'d','N',[8.7,1.8])+ln(0,0,10,10,'s','A',[8.8,8.1])+`<g class="pr"><line class="bar" x1="${X(0)}" x2="${X(8)}" y1="${Y(8)}" y2="${Y(8)}"/><circle class="pt" cx="${X(5)}" cy="${Y(8)}" r="6"/></g><text class="hand" x="${X(5)-32}" y="${Y(8)-14}">✋</text>`})}<p role="status"><b>Der Preis ist zu hoch: Angebotsüberschuss.</b></p></div></div>`,'klick',6000);
+   const o={duration:1500,delay:1500,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'},d=3/10*262;f.onclick=()=>aufr&&aufr();f.querySelector('.pr').animate([{transform:'none'},{transform:`translateY(${d}px)`}],o);
+   f.querySelector('.hand').animate([{transform:'translateY(-120px)',opacity:0},{transform:'none',opacity:1,offset:.35},{transform:'none',opacity:1,offset:.5},{transform:`translateY(${d}px)`,opacity:1}],{duration:3000,easing:'linear',fill:'both'});
+   setTimeout(()=>{if(f.isConnected)f.querySelector('p').innerHTML='<b>Gleichgewicht. Die unsichtbare Hand war kurz sichtbar.</b>'},3100)},
+  schwarz(){const{f,weg}=buehne('<div class="tafel">Preisobergrenze eingeführt. Willkommen auf dem Schwarzmarkt.</div>','dunkel',9000);const mv=e=>{f.style.setProperty('--mx',e.clientX+'px');f.style.setProperty('--my',e.clientY+'px')};addEventListener('pointermove',mv);weg.push(()=>removeEventListener('pointermove',mv))},
+  beben(){const{weg}=buehne('<div class="tafel">Exogener Schock. Bitte Kurven festhalten.</div>','',2400);document.body.classList.add('beben');weg.push(()=>document.body.classList.remove('beben'))},
+  tanz(){if(![...$$('svg.dg')].some(x=>x.offsetParent!==null||x.getClientRects().length)){location.hash='an'}const{weg}=buehne('<div class="tafel">Die Kurven haben heute frei.</div>','',6000);document.body.classList.add('tanz');weg.push(()=>document.body.classList.remove('tanz'))},
+  blase(){let k=100,n=0;const{f}=buehne('<div class="buehne"><div class="box"><p style="margin:0 0 14px"><b>Spekulationsblase</b><br>Kaufe, solange der Kurs steigt. Verkaufe, bevor sie platzt.</p><div style="min-height:230px;display:grid;place-items:center"><div id="blase">100</div></div><p id="blt" role="status">Einstieg bei 100.</p><div class="row" style="justify-content:center;margin-top:14px"><button id="blk" class="pri">Weiter halten</button><button id="blv">Verkaufen</button><button id="blz">Schließen</button></div></div></div>','klick');
+   const ende=t=>{f.querySelector('#blt').textContent=t;f.querySelector('#blk').disabled=f.querySelector('#blv').disabled=true};f.querySelector('#blz').onclick=()=>aufr();
+   f.querySelector('#blv').onclick=()=>ende(n?`Verkauft bei ${k}. Gewinn: ${k-100}. Reines Glück, aber sag das niemandem.`:'Sofort verkauft. Gewinn: 0. Sehr risikoavers.');
+   f.querySelector('#blk').onclick=()=>{n++;if(Math.random()<.06+n*.045){const b=f.querySelector('#blase');b.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:220,fill:'both'});return ende(`Geplatzt bei ${k}. Kurs: 0. Hinterher haben es alle gewusst.`)}
+    k=Math.round(k*(1.15+Math.random()*.3));const b=f.querySelector('#blase');b.style.setProperty('--g',Math.min(220,70+n*16)+'px');b.textContent=k;f.querySelector('#blt').textContent=['Dieses Mal ist alles anders.','Dein Taxifahrer kauft jetzt auch.','Fundamentaldaten? Welche Fundamentaldaten?','Alle sagen: steigt weiter.'][n%4]};f.querySelector('#blk').focus()}};
+ pan.addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b)return;const a=b.dataset.dx;
+  if(a==='zu')return zu(true);if(a==='zeit'){zeit=!zeit;brems();return mark()}
+  if(a==='xr'||a==='nosave'){if(on('ap'))return apEnde();if(a==='nosave'&&GAST){flip('gast',false);return location.reload()}flip(a,!on(a));return location.reload()}
+  if(a==='ap'){if(on('ap'))return apEnde();if(!$('#simrun').hidden&&!confirm('Die laufende Simulation geht dabei verloren. Trotzdem starten?'))return;['ap','xr','nosave'].forEach(k=>flip(k,true));return location.reload()}
+  if(a==='zufall'){zu();const L=$$('#trlist [data-tr]');location.hash='training';return setTimeout(()=>{const T=$$('#trlist [data-tr]');T[Math.floor(Math.random()*(T.length-2))].click()},80)}
+  if(a==='alles'){zu();location.hash='dev';return}
+  if(FX[a]){zu();FX[a]()}});
+ if(on('dev')&&on('ap'))apLauf();mark()}
+/* ---------- Präsentation: geführter Rundgang ---------- */
+{const ss=sessionStorage,geh=(h,t)=>{location.hash=h;return new Promise(r=>setTimeout(()=>{if(t){const b=$(`#${h} .pgt [data-t=${t}]`);if(b)b.click()}setTimeout(r,60)},90))};
+ let uhr=0;
+ const STEPS=[
+  {t:'Guten Tag, Prof. Binder.',x:'Diese Seite ist eine inoffizielle Lernhilfe von Studierenden für „Einführung in die VWL“. Der Rundgang zeigt in wenigen Minuten, wie sie funktioniert und worauf sie sich stützt. Weiter geht es mit dem Knopf oder der Pfeiltaste.',go:()=>geh('start')},
+  {t:'Ausgangspunkt: die Altklausuren',x:'Fünf Klausuren (HT2021 bis HT2025) sind ausgewertet. Die Balken zeigen, in wie vielen davon ein Aufgabentyp vorkam. Danach ist die Seite sortiert.',go:()=>geh('start'),ziel:'#start .field'},
+  {t:'Definitionen aktiv abrufen',x:'Die Karteikarten folgen eng dem Wortlaut der Skripte KE1 bis KE6. Man antwortet zuerst und sieht dann die Lösung. Was man nicht wusste, kommt in derselben Runde wieder.',go:async()=>{await geh('karten');$('#fstart').click()},ziel:'#fc'},
+  {t:'Jeder Aufgabentyp: verstehen, ansehen, üben',x:'Jede Seite hat denselben Aufbau. „Verstehen“ zeigt, wie die Aufgabe in der Klausur aussieht und was erwartet wird. Danach folgen Animation, Übungen und Verständnisfragen.',go:()=>geh('an'),ziel:'#an .pgt'},
+  {t:'Diagramme entstehen Schritt für Schritt',x:'Hier läuft das Beispiel einer negativen Externalität gerade von selbst ab: privates Gleichgewicht, externe Kosten, Optimum, Wohlfahrtsverlust und Pigou-Steuer.',go:async()=>{await geh('ext','scroll');let k=0;const n=()=>{const d=$(`#ext .sy-dots [data-k="${k}"]`);if(!d||!d.offsetParent)return clearInterval(uhr);d.click();if(++k>7)clearInterval(uhr)};n();uhr=setInterval(n,2300)},ziel:'#ext .sy-fig',fest:true},
+  {t:'Üben mit sofortiger Begründung',x:'Eine Aufgabe pro Bildschirm. Nach der Antwort verschiebt sich die Kurve im Diagramm, und darunter steht die Begründung. Diese Aufgabe wurde gerade automatisch beantwortet.',unten:true,go:async()=>{if(!AS.ans){const k=S.findIndex(s=>/^HT/.test(s[2])&&s[3]!=='0'&&!s[6]);if(k>=0){AS.order=[k,...AS.order.filter(x=>x!==k)].slice(0,24);AS.pos=0;anSel={k:null,r:null};anDraw()}}await geh('an','ueben');const s=S[AS.order[AS.pos]];if(!AS.ans){const c=q=>{const b=$('#anquiz '+q);if(b)b.click()};c(`[data-k="${s[3]}"]`);if(s[3]!=='0')c(`[data-r="${s[4]}"]`);await new Promise(r=>setTimeout(r,700));c('#anchk')}},ziel:'#anquiz'},
+  {t:'Probieren Sie es selbst',x:'Klicken Sie im Diagramm die gesuchten Flächen an und dann auf „Prüfen“. Die Flächen bleiben bis dahin grau, damit die Farbe nichts verrät. Es wird nichts gespeichert.',go:()=>geh('steuer','ueben'),ziel:'#tcbox'},
+  {t:'Klausur unter Zeitdruck',x:'Links klickt man Antworten an. Rechts schreibt und zeichnet man auf Papier und vergleicht danach mit der Lösung. Die Note ist nur geschätzt, denn die offizielle Skala ist nicht bekannt.',go:()=>geh('sim'),ziel:'#simintro .grid2'},
+  {t:'Der eigene Stand',x:'Die Seite merkt sich falsche Antworten und legt sie unter „Schwächen üben“ wieder vor. Die Zahlen hier sind erfundene Beispieldaten. Echte Lernstände liegen nur im Browser der Studierenden, es gibt kein Konto.',go:async()=>{if(!Object.keys(FS).length||!SIMS.hist.length)devDemo();await geh('fortschritt')},ziel:'#fosum'},
+  {t:'Quellen, KI und Grenzen',x:'Seite und Übungen wurden mit Claude erstellt, die Videos mit NotebookLM. Selbst gebaute Aufgaben tragen das Etikett „neu“. KE7 bis KE9 und der Mathe-Teil fehlen. Eine fachliche Prüfung durch den Lehrstuhl gab es bisher nicht.',go:()=>geh('info'),ziel:'#info .wrap'},
+  {t:'Abweichungen von den Musterlösungen',x:'Beim Abgleich mit den Skripten sind Stellen aufgefallen, die nicht zusammenpassen. Sie stehen hier offen mit Begründung. Im Zweifel gelten Skript und Lehrstuhl.',go:()=>geh('fehler'),ziel:'#fehler .scroll'},
+  {t:'Zwei Fragen an Sie',x:'<b>1.</b> Stimmen die Inhalte fachlich, vor allem bei den offenen Punkten unter „Über die Seite“?<br><b>2.</b> Darf der nächste Jahrgang die Seite nutzen, obwohl sie auf Ihren Skripten und Klausuren aufbaut? Was geändert oder entfernt werden soll, wird umgesetzt.',go:()=>geh('info'),ende:true}];
+ const start=()=>{ss.setItem('vwl-gast','1');ss.setItem('vwl-tour','0');['ap','xr'].forEach(k=>ss.removeItem('vwl-'+k));if(location.hash!=='#start')location.hash='start';setTimeout(()=>location.reload(),30)};
+ const ende=()=>{ss.removeItem('vwl-gast');ss.removeItem('vwl-tour');location.hash='start';setTimeout(()=>location.reload(),30)};
+ $$('[data-tour]').forEach(b=>b.addEventListener('click',()=>{if(!$('#simrun').hidden&&!confirm('Die laufende Simulation geht dabei verloren. Trotzdem starten?'))return;start()}));
+ if(GAST&&ss.getItem('vwl-tour')!==null){document.body.classList.add('tour');let i=Math.min(STEPS.length-1,+ss.getItem('vwl-tour')||0),lauf=0,ziel=null,offen=true;
+  const li=document.createElement('div');li.id='licht';const c=document.createElement('div');c.id='tour';c.setAttribute('role','dialog');c.setAttribute('aria-label','Rundgang');document.body.append(li,c);
+  // Lichtkegel folgt dem gezeigten Bereich, auch beim Scrollen
+  const folge=()=>{if(!offen)return;const r=ziel&&ziel.getClientRects().length?ziel.getBoundingClientRect():null;li.classList.toggle('aus',!r);
+   const top=$('header.top').getBoundingClientRect().bottom;const y=r?Math.max(r.top-10,top+4):0,b=r?Math.min(r.bottom+10,c.getBoundingClientRect().top-10):0;
+   Object.assign(li.style,r&&b>y?{left:Math.max(4,r.left-10)+'px',top:y+'px',width:Math.min(innerWidth-8,r.width+20)+'px',height:b-y+'px'}:{left:'50%',top:'-20px',width:'0px',height:'0px'});requestAnimationFrame(folge)};
+  const zeig=async k=>{const nr=++lauf;clearInterval(uhr);i=k;ss.setItem('vwl-tour',k);const s=STEPS[k],n=STEPS.length;ziel=null;
+   c.classList.toggle('mitte',!s.ziel);
+   c.innerHTML=`<div class="bal"><i style="width:${(k+1)/n*100}%"></i></div><div aria-live="polite"><h3>${s.t}</h3><p>${s.x}</p></div><div class="leiste"><button data-to="ende" class="leise">Beenden</button>${document.fullscreenEnabled&&!document.fullscreenElement?'<button data-to="voll" class="leise">Vollbild</button>':''}<span class="sp"></span><span class="kbd">${k+1} von ${n}</span>${k?'<button data-to="zur">Zurück</button>':''}${s.ende?'<button data-to="frei" class="pri">Frei ausprobieren</button>':'<button data-to="vor" class="pri">Weiter</button>'}</div>`;
+   c.querySelector('.pri').focus({preventScroll:true});await s.go();if(nr!==lauf)return;ziel=s.ziel?$(s.ziel):null;
+   if(ziel&&!s.fest){const h=$('header.top').getBoundingClientRect().height;scrollTo(0,Math.max(0,scrollY+ziel.getBoundingClientRect().top-h-24))}c.querySelector('.pri').focus({preventScroll:true});
+   // Ist der Bereich höher als der freie Platz, rückt danach das Ende (die Begründung) ins Bild
+   if(s.unten)setTimeout(()=>{if(nr!==lauf)return;const u=ziel.getBoundingClientRect().bottom-c.getBoundingClientRect().top+24;if(u>0)scrollBy({top:u,behavior:'smooth'})},2000)};
+  const los=a=>{if(a==='vor'&&i<STEPS.length-1)zeig(i+1);else if(a==='zur'&&i)zeig(i-1);else if(a==='ende')ende();
+   else if(a==='voll')document.documentElement.requestFullscreen().then(()=>c.querySelector('[data-to=voll]')?.remove()).catch(()=>{});
+   else if(a==='frei'){offen=false;clearInterval(uhr);ss.removeItem('vwl-tour');li.remove();c.remove();document.body.classList.remove('tour');location.hash='start'}};
+  c.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)los(b.dataset.to)});
+  addEventListener('keydown',e=>{if(!offen||e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();los('vor')}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();los('zur')}});
+  folge();zeig(i)}
+}
 
 }
 </script>
