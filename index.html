@@ -307,6 +307,12 @@ h1,h2,h3{hyphens:manual!important}
 .fresh .trav,.anim .trav{animation:wandere .9s .1s cubic-bezier(.35,0,.2,1) both}.fresh:has(.trav) :is(.guide,text){animation-delay:.9s}
 .anim .mvl{animation:schiebe .9s cubic-bezier(.35,0,.2,1) both}.mvl.z{transform-origin:46px 284px}.anim .mvt{animation:blende .3s .95s both}
 .anim polygon{animation:wische .6s .8s ease-out both}
+/* Dev-Startseite */
+.dvh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}.dvh h3{font-size:27px;margin:0 0 8px}.dvh p{margin:0 0 18px}
+.dvz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 0}.dvz>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute)}.dvz b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--ink);line-height:1.2}
+.dvk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.dvk button{display:block;text-align:left;padding:12px 14px;height:auto;font-weight:600}.dvk button span{display:block;font-weight:400;font-size:14px;margin-top:3px;opacity:.8;line-height:1.4}
+#devstart h4{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:30px 0 12px}#dev [hidden]{display:none!important}
+@media(max-width:860px){.dvh{grid-template-columns:minmax(0,1fr);padding:20px}.dvz{grid-template-columns:1fr 1fr}}
 #serie{position:fixed;top:76px;left:50%;translate:-50% 0;z-index:40;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ok);border-radius:12px;padding:10px 16px;font-weight:600;white-space:nowrap;pointer-events:none;animation:blende .2s both}
 #serie svg{width:56px;height:32px}#serie path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;animation:zeichne 1.4s ease-out both}
 /* ---------- Dev-Knopf ---------- */
@@ -928,7 +934,7 @@ body.wechsel :is(#nav,#subnav) a[aria-current]{animation:ring .55s 2;border-radi
 
 <!-- FEHLER -->
 <section data-view id="dev" hidden><div class="wrap">
- <h2>Dev</h2>
+ <h2>Dev-Startseite</h2>
  <div id="devlock" class="card" style="max-width:420px">
   <p>Passwortgeschützter Testbereich.</p>
   <form id="devform" class="row"><label for="devpw" class="kbd">Passwort</label><input id="devpw" type="password" autocomplete="off" style="flex:1;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit"><button class="pri">Öffnen</button></form>
@@ -945,7 +951,7 @@ body.wechsel :is(#nav,#subnav) a[aria-current]{animation:ring .55s 2;border-radi
   </svg></div>
  </div>
  <div id="devbody" hidden>
-  <div class="row" style="justify-content:space-between"><p class="kbd" style="margin:0">Entsperrt bis zum Schließen des Tabs.</p><button id="devlockbtn">Wieder sperren</button></div>
+  <div class="row" style="justify-content:space-between"><p class="kbd" style="margin:0">Entsperrt bis zum Schließen des Tabs.</p><button id="devlockbtn">Wieder sperren</button></div><div id="devstart"></div>
   <div class="trgrid">
    <div class="trc"><h3>Präsentation</h3><p class="kbd">Geführter Rundgang für Prof. Binder. Dein Lernstand ist dabei nicht zu sehen und bleibt unverändert.</p><div class="row"><button data-tour class="pri">Rundgang starten</button></div></div><div class="trc"><h3>Animationen</h3><p class="kbd">Nur ansehen, es wird nichts gelöscht.</p><div class="row"><button data-dv="burn">Reset-Animation</button><button data-dv="yayhi">Abschluss ≥ 90 %</button><button data-dv="yaymid">Abschluss 60–89 %</button><button data-dv="yaylo">Abschluss &lt; 60 %</button></div></div>
    <div class="trc"><h3>Passwort-Computer</h3><p class="kbd">Zeigt den alten Computer mit jeder Sorte Antwort, ohne dich auszusperren.</p><div class="row"><button data-dv="nope0">Falsches Passwort</button><button data-dv="nope1">Zweimal dasselbe</button><button data-dv="nope2">Knapp daneben</button><button data-dv="nope3">Großschreibung</button><button data-dv="nope4">„Challenger“</button></div><div id="devnope2" class="devnope" hidden></div></div>
@@ -1004,7 +1010,7 @@ body.wechsel :is(#nav,#subnav) a[aria-current]{animation:ring .55s 2;border-radi
 <footer><div class="wrap"><nav class="fl" id="fnav" aria-label="Weitere Bereiche"><a href="#fehler">Anmerkungen</a><a href="#info">Über die Seite</a><a href="#dev" class="devtab" hidden>Dev</a></nav>Quellen: Skripte „Einführung in die VWL“ KE1–6 (2026) und Musterlösungen HT2021–HT2025. Inoffizielle Lernhilfe. Aufgaben mit „neu“ sind selbst erstellt.<div><button id="dvbtn" aria-expanded="false" aria-controls="dvpan">Dev</button></div></div></footer>
 <div id="dvpan" role="dialog" aria-label="Dev-Werkzeuge" hidden><div class="kopf"><span>Dev</span><button data-dx="zu" aria-label="Schließen">×</button></div>
  <button data-tour class="pri gross">Präsentation für Prof. Binder</button><p>Geführter Rundgang, etwa drei Minuten. Dein Lernstand ist dabei nicht zu sehen und bleibt unverändert.</p>
- <h3>Werkzeuge</h3><div class="g"><button data-dx="xr">Röntgenblick</button><button data-dx="ap">Autopilot</button><button data-dx="nosave">Testmodus</button><button data-dx="zeit">Zeitlupe</button><button data-dx="zufall">Zufallstraining</button><button data-dx="alles">Alle Funktionen</button></div>
+ <h3>Werkzeuge</h3><div class="g"><button data-dx="xr">Röntgenblick</button><button data-dx="ap">Autopilot</button><button data-dx="nosave">Testmodus</button><button data-dx="zeit">Zeitlupe</button><button data-dx="zufall">Zufallstraining</button><button data-dx="alles">Dev-Startseite</button></div>
  <p>Röntgenblick umrandet die richtige Antwort. Autopilot löst ein Training allein, ohne zu speichern. Im Testmodus wird nichts gespeichert. Esc stoppt.</p>
  <h3>Effekte</h3><div class="g"><button data-dx="hand">Unsichtbare Hand</button><button data-dx="blase">Spekulationsblase</button><button data-dx="inflation">Inflation</button><button data-dx="geld">Geldregen</button><button data-dx="schwarz">Schwarzmarkt</button><button data-dx="beben">Exogener Schock</button><button data-dx="tanz">Kurventanz</button></div></div>
 
@@ -2387,7 +2393,7 @@ function serie(ok){const t=Date.now(),schnell=t-serL<250;serL=t;if(!ok){serN=0;r
 {const ss=sessionStorage,on=k=>ss.getItem('vwl-'+k)==='1',flip=(k,v)=>v?ss.setItem('vwl-'+k,'1'):ss.removeItem('vwl-'+k);
  const btn=$('#dvbtn'),pan=$('#dvpan');let zeit=false,ap=0,aufr=null;
  const mark=()=>{const x=[on('ap')&&'Autopilot',(on('nosave')||GAST)&&!on('ap')&&'Testmodus',on('xr')&&!on('ap')&&'Röntgen',zeit&&'Zeitlupe'].filter(Boolean);btn.textContent=['Dev',...x].join(' · ');btn.classList.toggle('an',x.length>0);
-  $$('#dvpan [data-dx]').forEach(b=>{const k=b.dataset.dx,v=k==='zeit'?zeit:k==='nosave'?on(k)||GAST:['ap','xr'].includes(k)?on(k):null;if(v!==null)b.setAttribute('aria-pressed',v)})};
+  $$('[data-dx]').forEach(b=>{const k=b.dataset.dx,v=k==='zeit'?zeit:k==='nosave'?on(k)||GAST:['ap','xr'].includes(k)?on(k):null;if(v!==null)b.setAttribute('aria-pressed',v)})};
  const zu=f=>{pan.hidden=true;btn.setAttribute('aria-expanded',false);if(f)btn.focus()};
  btn.onclick=()=>{if(!on('dev')){location.hash='dev';setTimeout(()=>$('#devpw')?.focus(),80);return}pan.hidden=!pan.hidden;btn.setAttribute('aria-expanded',!pan.hidden);mark()};
  addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#fx'))return aufr&&aufr();if(on('ap'))return apEnde();if(!pan.hidden)zu(true)});
@@ -2417,13 +2423,34 @@ function serie(ok){const t=Date.now(),schnell=t-serL<250;serL=t;if(!ok){serN=0;r
    f.querySelector('#blv').onclick=()=>ende(n?`Verkauft bei ${k}. Gewinn: ${k-100}. Reines Glück, aber sag das niemandem.`:'Sofort verkauft. Gewinn: 0. Sehr risikoavers.');
    f.querySelector('#blk').onclick=()=>{n++;if(Math.random()<.06+n*.045){const b=f.querySelector('#blase');b.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:220,fill:'both'});return ende(`Geplatzt bei ${k}. Kurs: 0. Hinterher haben es alle gewusst.`)}
     k=Math.round(k*(1.15+Math.random()*.3));const b=f.querySelector('#blase');b.style.setProperty('--g',Math.min(220,70+n*16)+'px');b.textContent=k;f.querySelector('#blt').textContent=['Dieses Mal ist alles anders.','Dein Taxifahrer kauft jetzt auch.','Fundamentaldaten? Welche Fundamentaldaten?','Alle sagen: steigt weiter.'][n%4]};f.querySelector('#blk').focus()}};
- pan.addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b)return;const a=b.dataset.dx;
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(!b)return;const a=b.dataset.dx;
   if(a==='zu')return zu(true);if(a==='zeit'){zeit=!zeit;brems();return mark()}
   if(a==='xr'||a==='nosave'){if(on('ap'))return apEnde();if(a==='nosave'&&GAST){flip('gast',false);return location.reload()}flip(a,!on(a));return location.reload()}
   if(a==='ap'){if(on('ap'))return apEnde();if(!$('#simrun').hidden&&!confirm('Die laufende Simulation geht dabei verloren. Trotzdem starten?'))return;['ap','xr','nosave'].forEach(k=>flip(k,true));return location.reload()}
   if(a==='zufall'){zu();const L=$$('#trlist [data-tr]');location.hash='training';return setTimeout(()=>{const T=$$('#trlist [data-tr]');T[Math.floor(Math.random()*(T.length-2))].click()},80)}
   if(a==='alles'){zu();location.hash='dev';return}
   if(FX[a]){zu();FX[a]()}});
+ // Dev-Startseite: Übersicht zuerst, die übrigen Karten nach Themen in Reitern
+ const bod=$('#devbody'),gr=bod.querySelector('.trgrid'),TAB=[['start','Start'],['test','Testen'],['spiel','Minigames'],['anim','Animationen'],['daten','Daten']],
+  WO={'Rundenende testen':'test',Klausursimulation:'test',Selbsttest:'test',Minigame:'spiel',Minesweeper:'spiel',Animationen:'anim','Passwort-Computer':'anim','Präsentation':'x','Direkt zu':'x'};
+ const K=(k,t,x)=>`<button data-dx="${k}">${t}<span>${x}</span></button>`;
+ const leiste=document.createElement('div');leiste.className='pgt';leiste.setAttribute('role','tablist');leiste.innerHTML=TAB.map(t=>`<button role="tab" data-dt="${t[0]}">${t[1]}</button>`).join('');gr.before(leiste);
+ [...gr.children].forEach(c=>c.dataset.tab=WO[c.querySelector('h3').textContent]||'daten');
+ const sta=$('#devstart');
+ sta.innerHTML=`<div class="dvh"><div><h3>Präsentation für Prof. Binder</h3><p>Geführter Rundgang in 12 Schritten. Der eigene Lernstand ist dabei nicht zu sehen und bleibt unverändert.</p><button data-tour class="pri">Rundgang starten</button></div><div id="dvdia" class="anim" aria-hidden="true"></div></div>
+  <div class="dvz" id="dvz"></div>
+  <h4>Werkzeuge</h4><div class="dvk">${K('xr','Röntgenblick','Umrandet die richtige Antwort')}${K('ap','Autopilot','Löst ein Training allein, speichert nichts')}${K('nosave','Testmodus','Antworten werden nicht gespeichert')}${K('zeit','Zeitlupe','Animationen laufen viermal langsamer')}${K('zufall','Zufallstraining','Springt in irgendein Training')}</div>
+  <h4>Effekte</h4><div class="dvk">${K('hand','Unsichtbare Hand','Schiebt den Preis ins Gleichgewicht')}${K('blase','Spekulationsblase','Mitspielen: rechtzeitig verkaufen')}${K('inflation','Inflation','Alles wird größer, nichts wird besser')}${K('geld','Geldregen','Mehr Geld, gleiche Gütermenge')}${K('schwarz','Schwarzmarkt','Licht aus, nur die Maus leuchtet')}${K('beben','Exogener Schock','Die Seite wackelt')}${K('tanz','Kurventanz','Alle Diagramme bewegen sich')}</div>
+  <h4>Direkt zu</h4>`;
+ sta.append($('#devjump'));gr.before(sta);
+ let dt='start',dk=0;const DF=['dr','dl','sr','sl'];
+ const dia=()=>{$('#dvdia').innerHTML=anDiagram(...anArgs[DF[dk++%4]])};
+ const zahl=()=>{devTest();const erg=$('#devtest b').textContent,z=(n,t)=>`<div><b>${n}</b>${t}</div>`;
+  $('#dvz').innerHTML=z(ALLKEYS.length,'Fragen in der Datenbank')+z(erg==='Alles in Ordnung'?'✓':'✗','Selbsttest: '+erg)+z(Object.values(FS).reduce((a,e)=>a+e.w+e.r,0),'Antworten in diesem Browser')+z(SIMS.hist.length,'Simulationen in diesem Browser')};
+ const reiter=k=>{dt=k;leiste.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.dt===k));sta.hidden=k!=='start';gr.hidden=k==='start';[...gr.children].forEach(c=>c.hidden=c.dataset.tab!==k);if(k==='start'){zahl();dia()}};
+ leiste.addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b)reiter(b.dataset.dt)});
+ addEventListener('hashchange',()=>{if(location.hash==='#dev')reiter(dt)});
+ setInterval(()=>{if($('#dvdia').offsetParent&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)dia()},2800);reiter('start');
  if(on('dev')&&on('ap'))apLauf();mark()}
 /* ---------- Präsentation: geführter Rundgang ---------- */
 {const ss=sessionStorage,warte=ms=>new Promise(r=>setTimeout(r,ms));
